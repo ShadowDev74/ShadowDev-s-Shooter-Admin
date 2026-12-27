@@ -94,8 +94,12 @@ h2, h3, a {
     color: var(--accent);
 }
 
-p, td {
+p, td, pre {
     overflow-wrap: anywhere;
+}
+
+pre {
+    white-space: pre-wrap;
 }
 
 .muted {
@@ -312,7 +316,8 @@ p, td {
 
 .stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    grid-template-columns:
+        repeat(auto-fit, minmax(150px, 1fr));
     gap: 15px;
     margin: 25px 0;
 }
@@ -399,7 +404,7 @@ tbody tr:hover {
 }
 
 dialog {
-    width: min(560px, 92vw);
+    width: min(620px, 92vw);
     max-height: 90vh;
     overflow-y: auto;
     background: var(--panel);
@@ -463,6 +468,56 @@ dialog::backdrop {
     background: var(--bg);
 }
 
+.profile-header {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.profile-name {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.profile-uid {
+    font-family: monospace;
+    font-size: 12px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.management-section {
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+    padding-top: 20px;
+}
+
+.management-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.danger-zone {
+    border: 1px solid #8e3045;
+    background: #25101c;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 24px;
+}
+
+.audit-details {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
 footer {
     color: var(--muted);
     font-size: 12px;
@@ -515,13 +570,15 @@ footer {
     .page-heading {
         font-size: 25px;
     }
+
+    .management-grid {
+        grid-template-columns: 1fr;
+    }
 }
 </style>
 </head>
 
 <body>
-
-<!-- LOGIN SCREEN -->
 
 <div id="authScreen">
 
@@ -573,8 +630,6 @@ footer {
 
         </section>
 
-        <!-- OWNER SECURITY -->
-
         <section id="gate" class="panel auth-panel" hidden>
 
             <h1>OWNER SECURITY</h1>
@@ -609,8 +664,6 @@ footer {
                 </p>
 
             </div>
-
-            <!-- SECOND PASSKEY -->
 
             <div id="secondSetup" hidden>
 
@@ -670,12 +723,10 @@ footer {
     </main>
 
     <footer>
-        © 2026 ShadowDev | Admin Center v0.0.10
+        © 2026 ShadowDev | Admin Center v0.0.11
     </footer>
 
 </div>
-
-<!-- ADMIN DASHBOARD -->
 
 <div id="dashboard" class="app" hidden>
 
@@ -730,8 +781,6 @@ footer {
 
         <div class="content">
 
-            <!-- OVERVIEW -->
-
             <section id="view-overview">
 
                 <h1 class="page-heading">Overview</h1>
@@ -775,6 +824,14 @@ footer {
                     </div>
 
                     <div class="stat">
+                        <div class="stat-label">Audit Logs</div>
+                        <div id="auditCount" class="stat-value">—</div>
+                        <button data-open="audit" class="small">
+                            VIEW LOGS
+                        </button>
+                    </div>
+
+                    <div class="stat">
                         <div class="stat-label">Servers</div>
                         <div class="stat-value">—</div>
                         <p class="muted">Coming soon</p>
@@ -804,8 +861,6 @@ footer {
                 </div>
 
             </section>
-
-            <!-- PLAYERS -->
 
             <section id="view-players" hidden>
 
@@ -870,8 +925,6 @@ footer {
 
             </section>
 
-            <!-- BANS -->
-
             <section id="view-bans" hidden>
 
                 <h1 class="page-heading">Bans</h1>
@@ -928,8 +981,6 @@ footer {
                 </div>
 
             </section>
-
-            <!-- REPORTS -->
 
             <section id="view-reports" hidden>
 
@@ -1005,8 +1056,6 @@ footer {
 
             </section>
 
-            <!-- SERVERS -->
-
             <section id="view-servers" hidden>
 
                 <h1 class="page-heading">Servers</h1>
@@ -1037,8 +1086,6 @@ footer {
                 </div>
 
             </section>
-
-            <!-- ANNOUNCEMENTS -->
 
             <section id="view-news" hidden>
 
@@ -1169,27 +1216,57 @@ footer {
 
                 <h1 class="page-heading">Audit Logs</h1>
 
+                <p class="muted">
+                    Review recorded player account administration actions.
+                </p>
+
                 <div class="panel">
 
                     <h2>Administration History</h2>
 
-                    <p class="muted">
-                        Full audit logging is coming soon.
-                    </p>
-
                     <div class="toolbar">
 
-                        <button data-open="bans">BAN HISTORY</button>
-                        <button data-open="reports">REPORT HISTORY</button>
-                        <button data-open="news">ANNOUNCEMENTS</button>
+                        <input id="auditTarget"
+                               placeholder="Filter by player UID..."
+                               maxlength="36">
+
+                        <button id="filterAudit">FILTER</button>
+
+                        <button id="clearAuditFilter" class="secondary">
+                            CLEAR FILTER
+                        </button>
+
+                        <button id="refreshAudit" class="secondary">
+                            REFRESH
+                        </button>
+
+                    </div>
+
+                    <p id="auditFilterLabel" class="muted"></p>
+
+                    <div id="auditBody"></div>
+
+                    <p id="auditEmpty" class="empty" hidden>
+                        No audit records found.
+                    </p>
+
+                    <div class="pagination">
+
+                        <button id="auditPrev" class="small secondary">
+                            PREVIOUS
+                        </button>
+
+                        <span id="auditPage">1</span>
+
+                        <button id="auditNext" class="small secondary">
+                            NEXT
+                        </button>
 
                     </div>
 
                 </div>
 
             </section>
-
-            <!-- SETTINGS -->
 
             <section id="view-settings" hidden>
 
@@ -1202,15 +1279,14 @@ footer {
                     <p>Access level: OWNER</p>
                     <p>Passkey verification: Required</p>
                     <p>Verification duration: 30 minutes</p>
-                    <p>Admin Center version: 0.0.10</p>
+                    <p>Sensitive actions: Fresh Passkey required</p>
+                    <p>Admin Center version: 0.0.11</p>
 
                     <button id="lockSession" class="secondary">
                         LOCK ADMIN SESSION
                     </button>
 
                 </div>
-
-                <!-- DUAL PASSKEY -->
 
                 <div class="panel">
 
@@ -1299,12 +1375,175 @@ footer {
         </div>
 
         <footer>
-            © 2026 ShadowDev | Admin Center v0.0.10
+            © 2026 ShadowDev | Admin Center v0.0.11
         </footer>
 
     </main>
 
 </div>
+
+<!-- PLAYER ACCOUNT MANAGEMENT -->
+
+<dialog id="playerDialog">
+
+    <h2>PLAYER ACCOUNT MANAGEMENT</h2>
+
+    <div class="profile-header">
+
+        <div id="profileName" class="profile-name"></div>
+
+        <p id="profileUID" class="profile-uid"></p>
+
+        <p id="profileRole" class="purple"></p>
+
+        <p id="profileStatus"></p>
+
+    </div>
+
+    <div id="profileDetails"></div>
+
+    <div class="management-section">
+
+        <h3>Change Nickname</h3>
+
+        <label for="newNickname">New nickname</label>
+
+        <input id="newNickname"
+               minlength="3"
+               maxlength="20"
+               placeholder="New nickname...">
+
+        <button id="changeNickname" class="full">
+            SAVE NICKNAME
+        </button>
+
+    </div>
+
+    <div class="management-section">
+
+        <h3>Change Role</h3>
+
+        <select id="newRole">
+            <option value="player">PLAYER</option>
+            <option value="tester">TESTER</option>
+            <option value="moderator">MODERATOR</option>
+            <option value="admin">ADMIN</option>
+        </select>
+
+        <button id="changeRole" class="full">
+            SAVE ROLE
+        </button>
+
+        <p class="muted">
+            Only OWNER can access this Admin Center.
+        </p>
+
+    </div>
+
+    <div class="management-section">
+
+        <h3>Warn Player</h3>
+
+        <textarea id="warningReason"
+                  maxlength="1000"
+                  placeholder="Enter warning reason..."></textarea>
+
+        <button id="warnPlayer" class="full">
+            ISSUE WARNING
+        </button>
+
+    </div>
+
+    <div class="management-section">
+
+        <h3>Account History</h3>
+
+        <button id="viewPlayerHistory" class="full secondary">
+            VIEW ACCOUNT HISTORY
+        </button>
+
+    </div>
+
+    <div class="danger-zone">
+
+        <h3 class="danger-text">DANGER ZONE</h3>
+
+        <div class="management-grid">
+
+            <button id="manageBan" class="danger">
+                BAN PLAYER
+            </button>
+
+            <button id="manageUnban" class="secondary">
+                UNBAN PLAYER
+            </button>
+
+        </div>
+
+        <button id="revokePlayerSessions" class="full danger">
+            REVOKE ALL SESSIONS
+        </button>
+
+        <p class="muted">
+            Existing access tokens may remain valid until expiration.
+            Fresh Passkey verification required.
+        </p>
+
+        <button id="deletePlayer" class="full danger">
+            DELETE ACCOUNT
+        </button>
+
+        <p class="muted">
+            Permanently deletes the player account.
+            This action cannot be undone.
+        </p>
+
+    </div>
+
+    <button id="closePlayer" class="full secondary">
+        CLOSE
+    </button>
+
+    <p id="playerDialogMessage" class="message" role="status"></p>
+
+</dialog>
+
+<!-- DELETE ACCOUNT CONFIRMATION -->
+
+<dialog id="deleteDialog">
+
+    <h2 class="danger-text">DELETE PLAYER ACCOUNT</h2>
+
+    <p id="deleteTarget"></p>
+
+    <p class="danger-text">
+        This action permanently deletes the selected account.
+    </p>
+
+    <p>
+        Fresh Owner Passkey verification is required.
+    </p>
+
+    <label for="deleteConfirmation">
+        Type DELETE to confirm:
+    </label>
+
+    <input id="deleteConfirmation"
+           autocomplete="off"
+           maxlength="6"
+           placeholder="DELETE">
+
+    <button id="confirmDelete" class="full danger" disabled>
+        PERMANENTLY DELETE ACCOUNT
+    </button>
+
+    <button id="cancelDelete" class="full secondary">
+        CANCEL
+    </button>
+
+    <p id="deleteDialogMessage" class="message" role="status"></p>
+
+</dialog>
 
 <!-- BAN DIALOG -->
 
@@ -1427,15 +1666,28 @@ const CATEGORIES = {
     important: "Important"
 };
 
+const AUDIT_ACTIONS = {
+    PLAYER_WARNING: "Player warned",
+    NICKNAME_CHANGED: "Nickname changed",
+    ROLE_CHANGED: "Role changed",
+    PLAYER_BANNED: "Player banned",
+    PLAYER_UNBANNED: "Player unbanned",
+    SESSIONS_REVOKED: "Sessions revoked",
+    ACCOUNT_DELETED: "Account deleted"
+};
+
 let client;
 let busy = false;
 let expires = 0;
 let securityGeneration = 0;
 let currentPage = "overview";
 let selectedPlayer = null;
+let managedPlayer = null;
+let deleteCandidate = null;
 let selectedReport = null;
 let editingAnnouncement = null;
 let playerQuery = "";
+let auditQuery = null;
 let activationValue = "";
 let activationExpires = 0;
 let registeredPasskeys = 0;
@@ -1444,15 +1696,24 @@ const offsets = {
     players: 0,
     bans: 0,
     reports: 0,
-    announcements: 0
+    announcements: 0,
+    audit: 0
 };
 
 const counts = {
     players: 0,
     bans: 0,
     reports: 0,
-    announcements: 0
+    announcements: 0,
+    audit: 0
 };
+
+const DIALOGS = [
+    "playerDialog",
+    "deleteDialog",
+    "banDialog",
+    "reportDialog"
+];
 
 // MESSAGES
 
@@ -1470,6 +1731,14 @@ function message(text, success = false) {
         success ? "message ok" : "message";
 }
 
+function dialogMessage(id, text, success = false) {
+
+    $(id).textContent = text;
+
+    $(id).className =
+        success ? "message ok" : "message";
+}
+
 function clearMessages() {
 
     [
@@ -1477,7 +1746,9 @@ function clearMessages() {
         "gateMessage",
         "adminMessage",
         "banDialogMessage",
-        "reportDialogMessage"
+        "reportDialogMessage",
+        "playerDialogMessage",
+        "deleteDialogMessage"
     ].forEach(id => $(id).textContent = "");
 }
 
@@ -1502,11 +1773,19 @@ async function run(fn) {
         message(text);
 
         if ($("banDialog").open) {
-            $("banDialogMessage").textContent = text;
+            dialogMessage("banDialogMessage", text);
         }
 
         if ($("reportDialog").open) {
-            $("reportDialogMessage").textContent = text;
+            dialogMessage("reportDialogMessage", text);
+        }
+
+        if ($("playerDialog").open) {
+            dialogMessage("playerDialogMessage", text);
+        }
+
+        if ($("deleteDialog").open) {
+            dialogMessage("deleteDialogMessage", text);
         }
 
     } finally {
@@ -1518,6 +1797,8 @@ async function run(fn) {
 
         updatePagination();
         updateReportActions();
+        updatePlayerActions();
+        updateDeleteButton();
     }
 }
 
@@ -1580,7 +1861,13 @@ function reportColor(status) {
     }[status] || "muted";
 }
 
-// CLEAR ACTIVATION CODE
+function validUUID(value) {
+
+    return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+        .test(value);
+}
+
+// CLEAR PRIVATE DATA
 
 function clearActivation() {
 
@@ -1592,8 +1879,6 @@ function clearActivation() {
     $("activationBox").hidden = true;
 }
 
-// CLEAR PRIVATE DATA
-
 function clearAdminData() {
 
     [
@@ -1603,7 +1888,9 @@ function clearAdminData() {
         "announcementsBody",
         "passkeysBody",
         "recentActivity",
-        "reportDetails"
+        "reportDetails",
+        "profileDetails",
+        "auditBody"
     ].forEach(id => $(id).replaceChildren());
 
     [
@@ -1611,6 +1898,7 @@ function clearAdminData() {
         "banCount",
         "reportCount",
         "newsCount",
+        "auditCount",
         "pendingCount",
         "reviewingCount",
         "resolvedCount",
@@ -1625,7 +1913,11 @@ function clearAdminData() {
         "banReason",
         "reportNote",
         "secret",
-        "activationInput"
+        "activationInput",
+        "newNickname",
+        "warningReason",
+        "deleteConfirmation",
+        "auditTarget"
     ].forEach(id => $(id).value = "");
 
     [
@@ -1636,13 +1928,26 @@ function clearAdminData() {
         "adminMessage",
         "banDialogMessage",
         "reportDialogMessage",
-        "passkeyHint"
+        "playerDialogMessage",
+        "deleteDialogMessage",
+        "passkeyHint",
+        "profileName",
+        "profileUID",
+        "profileRole",
+        "profileStatus",
+        "deleteTarget",
+        "auditFilterLabel"
     ].forEach(id => $(id).textContent = "");
 
     selectedPlayer = null;
+    managedPlayer = null;
+    deleteCandidate = null;
     selectedReport = null;
     playerQuery = "";
+    auditQuery = null;
     registeredPasskeys = 0;
+
+    $("newRole").value = "player";
 
     $("passkeyCount").textContent = "— / 2";
     $("generateActivation").hidden = true;
@@ -1655,7 +1960,7 @@ function clearAdminData() {
         counts[key] = 0;
     });
 
-    ["banDialog", "reportDialog"].forEach(id => {
+    DIALOGS.forEach(id => {
 
         if ($(id).open) $(id).close();
     });
@@ -1728,6 +2033,8 @@ async function api(action, extra = {}) {
 
 async function status(loadDashboard = true) {
 
+    const generation = securityGeneration;
+
     try {
 
         const { data, error } =
@@ -1744,6 +2051,10 @@ async function status(loadDashboard = true) {
         }
 
         const result = await api("status");
+
+        if (generation !== securityGeneration) {
+            return false;
+        }
 
         if (
             result.verified === true &&
@@ -1805,6 +2116,10 @@ async function status(loadDashboard = true) {
         return false;
 
     } catch (error) {
+
+        if (generation !== securityGeneration) {
+            return false;
+        }
 
         screen("gate");
 
@@ -1908,6 +2223,38 @@ async function verifyExistingPasskey() {
     return result;
 }
 
+async function freshVerification() {
+
+    assertUnlocked();
+
+    const generation = securityGeneration;
+
+    const result = await verifyExistingPasskey();
+
+    if (
+        generation !== securityGeneration ||
+        $("dashboard").hidden
+    ) {
+        throw new Error("Admin session locked.");
+    }
+
+    expires = Date.parse(result.expiresAt);
+
+    $("expiry").textContent =
+        "Verified until " +
+        new Date(expires).toLocaleTimeString();
+
+    const verified = await rpc(
+        "is_fresh_verified_owner"
+    );
+
+    if (verified !== true) {
+        throw new Error("Fresh verification required.");
+    }
+
+    assertUnlocked(generation);
+}
+
 function resetCaptcha() {
 
     try {
@@ -1970,6 +2317,11 @@ async function loadOverview() {
         { p_offset: 0 }
     );
 
+    const logs = await rpc("admin_get_audit_logs", {
+        p_target_id: null,
+        p_offset: 0
+    });
+
     $("playerCount").textContent =
         countLabel(players.length);
 
@@ -1987,13 +2339,14 @@ async function loadOverview() {
     $("newsCount").textContent =
         countLabel(announcements.length);
 
+    $("auditCount").textContent =
+        countLabel(logs.length);
+
     const activity = [];
 
-    bans.forEach(b => activity.push({
-        time: b.created_at,
-        text:
-            "BAN — " + b.nickname +
-            " — " + b.status.toUpperCase()
+    logs.forEach(log => activity.push({
+        time: log.created_at,
+        text: AUDIT_ACTIONS[log.action] || log.action
     }));
 
     reports.forEach(r => activity.push({
@@ -2076,16 +2429,13 @@ async function loadPlayers() {
             actions.textContent = "PROTECTED";
             actions.className = "gold";
 
-        } else if (player.banned) {
-
-            actions.appendChild(
-                actionButton("UNBAN", () => unban(player))
-            );
-
         } else {
 
             actions.appendChild(
-                actionButton("BAN", () => openBan(player), true)
+                actionButton(
+                    "MANAGE ACCOUNT",
+                    () => run(() => openPlayer(player))
+                )
             );
         }
 
@@ -2094,6 +2444,495 @@ async function loadPlayers() {
 
     message(players.length + " player(s) loaded.", true);
 }
+
+// PLAYER ACCOUNT MANAGEMENT
+
+async function openPlayer(player) {
+
+    assertUnlocked();
+
+    if (player.role === "owner") {
+        throw new Error("OWNER account is protected.");
+    }
+
+    const profile = await rpc(
+        "admin_get_player_profile",
+        { p_user_id: player.user_id }
+    );
+
+    if (!profile || profile.role === "owner") {
+        throw new Error("Player account unavailable.");
+    }
+
+    managedPlayer = profile;
+
+    renderPlayerProfile(profile);
+
+    $("warningReason").value = "";
+    $("playerDialogMessage").textContent = "";
+
+    if (!$("playerDialog").open) {
+        $("playerDialog").showModal();
+    }
+}
+
+function renderPlayerProfile(profile) {
+
+    $("profileName").textContent =
+        profile.nickname || "Player";
+
+    $("profileUID").textContent =
+        profile.user_id;
+
+    $("profileRole").textContent =
+        String(profile.role).toUpperCase();
+
+    $("profileStatus").textContent =
+        profile.banned ? "BANNED" : "ACTIVE";
+
+    $("profileStatus").className =
+        profile.banned ? "danger-text" : "success";
+
+    $("newNickname").value =
+        profile.nickname || "";
+
+    $("newRole").value =
+        profile.role;
+
+    const details = $("profileDetails");
+
+    details.replaceChildren();
+
+    details.appendChild(element(
+        "p",
+        "Registered: " + date(profile.created_at)
+    ));
+
+    details.appendChild(element(
+        "p",
+        "Last sign-in: " + date(profile.last_sign_in_at)
+    ));
+
+    details.appendChild(element(
+        "p",
+        "Warnings: " + String(profile.warnings ?? 0),
+        "gold"
+    ));
+
+    updatePlayerActions();
+}
+
+function updatePlayerActions() {
+
+    const unavailable =
+        busy ||
+        !managedPlayer ||
+        $("dashboard").hidden ||
+        managedPlayer.role === "owner";
+
+    $("manageBan").disabled =
+        unavailable || Boolean(managedPlayer?.banned);
+
+    $("manageUnban").disabled =
+        unavailable || !managedPlayer?.banned;
+
+    [
+        "changeNickname",
+        "changeRole",
+        "warnPlayer",
+        "viewPlayerHistory",
+        "revokePlayerSessions",
+        "deletePlayer"
+    ].forEach(id => {
+        $(id).disabled = unavailable;
+    });
+}
+
+function requireManagedPlayer() {
+
+    assertUnlocked();
+
+    if (!managedPlayer || managedPlayer.role === "owner") {
+        throw new Error("Select an available player.");
+    }
+
+    return managedPlayer;
+}
+
+async function refreshManagedPlayer() {
+
+    const player = requireManagedPlayer();
+
+    const profile = await rpc(
+        "admin_get_player_profile",
+        { p_user_id: player.user_id }
+    );
+
+    if (!profile) {
+        throw new Error("Player no longer exists.");
+    }
+
+    managedPlayer = profile;
+
+    renderPlayerProfile(profile);
+}
+
+async function refreshAfterPlayerAction(text) {
+
+    try {
+
+        await refreshManagedPlayer();
+
+        if (currentPage === "players") {
+            await loadPlayers();
+        }
+
+        dialogMessage(
+            "playerDialogMessage",
+            text,
+            true
+        );
+
+        message(text, true);
+
+    } catch {
+
+        message(
+            text + " Refresh failed. Reopen the player profile."
+        );
+
+        if ($("playerDialog").open) {
+
+            dialogMessage(
+                "playerDialogMessage",
+                text + " Refresh failed."
+            );
+        }
+    }
+}
+
+$("changeNickname").onclick = () => run(async () => {
+
+    const player = requireManagedPlayer();
+
+    const nickname = $("newNickname").value.trim();
+
+    if (nickname.length < 3 || nickname.length > 20) {
+        throw new Error(
+            "Nickname must contain 3-20 characters."
+        );
+    }
+
+    if (nickname === player.nickname) {
+        throw new Error("Nickname has not changed.");
+    }
+
+    if (!confirm(
+        "Change nickname from " +
+        player.nickname + " to " + nickname + "?"
+    )) return;
+
+    const result = await rpc(
+        "admin_change_nickname",
+        {
+            p_user_id: player.user_id,
+            p_nickname: nickname
+        }
+    );
+
+    if (result !== true) {
+        throw new Error("Nickname change failed.");
+    }
+
+    await refreshAfterPlayerAction(
+        "Nickname changed successfully."
+    );
+});
+
+$("changeRole").onclick = () => run(async () => {
+
+    const player = requireManagedPlayer();
+
+    const role = $("newRole").value;
+
+    if (!["player", "tester", "moderator", "admin"]
+        .includes(role)) {
+        throw new Error("Invalid role.");
+    }
+
+    if (role === player.role) {
+        throw new Error("Role has not changed.");
+    }
+
+    if (!confirm(
+        "Change " + player.nickname +
+        "'s role to " + role.toUpperCase() + "?"
+    )) return;
+
+    const result = await rpc(
+        "admin_change_role",
+        {
+            p_user_id: player.user_id,
+            p_role: role
+        }
+    );
+
+    if (result !== true) {
+        throw new Error("Role change failed.");
+    }
+
+    await refreshAfterPlayerAction(
+        "Player role changed successfully."
+    );
+});
+
+$("warnPlayer").onclick = () => run(async () => {
+
+    const player = requireManagedPlayer();
+
+    const reason = $("warningReason").value.trim();
+
+    if (!reason || reason.length > 1000) {
+        throw new Error(
+            "Enter a warning reason of 1-1000 characters."
+        );
+    }
+
+    if (!confirm(
+        "Issue a warning to " + player.nickname + "?"
+    )) return;
+
+    const warningId = await rpc(
+        "admin_warn_player",
+        {
+            p_user_id: player.user_id,
+            p_reason: reason
+        }
+    );
+
+    if (!warningId) {
+        throw new Error("Warning creation failed.");
+    }
+
+    $("warningReason").value = "";
+
+    await refreshAfterPlayerAction(
+        "Warning issued successfully."
+    );
+});
+
+$("viewPlayerHistory").onclick = () => run(async () => {
+
+    const player = requireManagedPlayer();
+
+    auditQuery = player.user_id;
+
+    $("auditTarget").value = auditQuery;
+
+    offsets.audit = 0;
+
+    $("playerDialog").close();
+
+    managedPlayer = null;
+
+    await openPage("audit");
+});
+
+$("manageBan").onclick = () => {
+
+    if (busy) return;
+
+    try {
+
+        const player = { ...requireManagedPlayer() };
+
+        $("playerDialog").close();
+
+        managedPlayer = null;
+
+        openBan(player);
+
+    } catch (error) {
+
+        dialogMessage(
+            "playerDialogMessage",
+            error.message
+        );
+    }
+};
+
+$("manageUnban").onclick = () => run(async () => {
+
+    const player = requireManagedPlayer();
+
+    if (!confirm("Unban " + player.nickname + "?")) {
+        return;
+    }
+
+    const count = await rpc(
+        "admin_unban_player",
+        { p_user_id: player.user_id }
+    );
+
+    await refreshAfterPlayerAction(
+        count > 0
+            ? "Player unbanned successfully."
+            : "No active ban found."
+    );
+});
+
+$("revokePlayerSessions").onclick = () => run(async () => {
+
+    const player = { ...requireManagedPlayer() };
+
+    if (!confirm(
+        "Revoke all sessions for " +
+        player.nickname +
+        "? Existing access tokens may remain valid until expiration."
+    )) return;
+
+    await freshVerification();
+
+    const count = await rpc(
+        "admin_revoke_player_sessions",
+        { p_user_id: player.user_id }
+    );
+
+    await refreshAfterPlayerAction(
+        String(count) + " session(s) revoked."
+    );
+});
+
+$("closePlayer").onclick = () => {
+
+    $("playerDialog").close();
+
+    managedPlayer = null;
+
+    $("warningReason").value = "";
+    $("newNickname").value = "";
+};
+
+$("playerDialog").addEventListener("close", () => {
+
+    managedPlayer = null;
+
+    $("profileName").textContent = "";
+    $("profileUID").textContent = "";
+    $("profileRole").textContent = "";
+    $("profileStatus").textContent = "";
+    $("profileDetails").replaceChildren();
+    $("warningReason").value = "";
+    $("newNickname").value = "";
+    $("playerDialogMessage").textContent = "";
+});
+
+// DELETE ACCOUNT
+
+function updateDeleteButton() {
+
+    $("confirmDelete").disabled =
+        busy ||
+        !deleteCandidate ||
+        $("dashboard").hidden ||
+        $("deleteConfirmation").value !== "DELETE";
+}
+
+$("deletePlayer").onclick = () => {
+
+    if (busy) return;
+
+    try {
+
+        deleteCandidate = {
+            ...requireManagedPlayer()
+        };
+
+        $("playerDialog").close();
+
+        $("deleteTarget").textContent =
+            deleteCandidate.nickname +
+            " — " + deleteCandidate.user_id;
+
+        $("deleteConfirmation").value = "";
+        $("deleteDialogMessage").textContent = "";
+
+        $("deleteDialog").showModal();
+
+        updateDeleteButton();
+
+    } catch (error) {
+
+        message(error.message);
+    }
+};
+
+$("deleteConfirmation").oninput = updateDeleteButton;
+
+$("confirmDelete").onclick = () => run(async () => {
+
+    if (!deleteCandidate) {
+        throw new Error("No account selected.");
+    }
+
+    const target = { ...deleteCandidate };
+
+    if ($("deleteConfirmation").value !== "DELETE") {
+        throw new Error("Type DELETE to confirm.");
+    }
+
+    await freshVerification();
+
+    const deleted = await rpc(
+        "admin_delete_player",
+        {
+            p_user_id: target.user_id,
+            p_confirmation: "DELETE"
+        }
+    );
+
+    if (deleted !== true) {
+        throw new Error("Account deletion failed.");
+    }
+
+    $("deleteDialog").close();
+
+    deleteCandidate = null;
+    managedPlayer = null;
+
+    offsets.players = 0;
+
+    try {
+
+        await openPage("players");
+
+        message("Player account deleted.", true);
+
+    } catch {
+
+        message("Account deleted, but refreshing failed.");
+    }
+});
+
+$("cancelDelete").onclick = () => {
+
+    $("deleteDialog").close();
+
+    deleteCandidate = null;
+
+    $("deleteConfirmation").value = "";
+};
+
+$("deleteDialog").addEventListener("close", () => {
+
+    deleteCandidate = null;
+
+    $("deleteConfirmation").value = "";
+    $("deleteTarget").textContent = "";
+    $("deleteDialogMessage").textContent = "";
+
+    updateDeleteButton();
+});
 
 // BANS
 
@@ -2183,8 +3022,8 @@ $("confirmBan").onclick = () => run(async () => {
     const reason = $("banReason").value.trim();
     const duration = $("banDuration").value;
 
-    if (!reason) {
-        throw new Error("A ban reason is required.");
+    if (!reason || reason.length > 500) {
+        throw new Error("A valid ban reason is required.");
     }
 
     if (
@@ -2338,20 +3177,21 @@ async function loadReports() {
         ));
 
         card.appendChild(
-            actionButton("OPEN REPORT", () => openReport(report))
+            actionButton(
+                "REVIEW REPORT",
+                () => openReport(report)
+            )
         );
 
         body.appendChild(card);
     }
-
-    await loadReportStats();
 
     message(reports.length + " report(s) loaded.", true);
 }
 
 function openReport(report) {
 
-    if (busy || $("dashboard").hidden) return;
+    assertUnlocked();
 
     selectedReport = report;
 
@@ -2359,23 +3199,27 @@ function openReport(report) {
 
     details.replaceChildren();
 
-    const fields = [
-        ["Report ID", report.report_id],
-        ["Reported player", report.reported_name],
-        ["Player UID", report.reported_id || "Deleted player"],
-        ["Reported by", report.reporter_name],
-        ["Reporter UID", report.reporter_id || "Deleted player"],
-        ["Reason", REASONS[report.reason] || report.reason],
-        ["Submitted", date(report.created_at)],
-        ["Last reviewed", date(report.reviewed_at)]
-    ];
+    details.appendChild(element(
+        "p",
+        "Report ID: " + report.report_id,
+        "muted"
+    ));
 
-    for (const [label, value] of fields) {
+    details.appendChild(element(
+        "p",
+        "Reported player: " + report.reported_name
+    ));
 
-        details.appendChild(
-            element("p", label + ": " + value)
-        );
-    }
+    details.appendChild(element(
+        "p",
+        "Reported by: " + report.reporter_name
+    ));
+
+    details.appendChild(element(
+        "p",
+        "Reason: " +
+        (REASONS[report.reason] || report.reason)
+    ));
 
     details.appendChild(element(
         "div",
@@ -2383,21 +3227,29 @@ function openReport(report) {
         "record-description"
     ));
 
+    details.appendChild(element(
+        "p",
+        "Submitted: " + date(report.created_at),
+        "muted"
+    ));
+
     $("reportStatus").value = report.status;
     $("reportNote").value = report.admin_note || "";
+
     $("reportDialogMessage").textContent = "";
 
-    updateReportActions();
-
     $("reportDialog").showModal();
+
+    updateReportActions();
 }
 
 function updateReportActions() {
 
     $("banReportedPlayer").disabled =
-        busy ||
-        !selectedReport ||
-        !selectedReport.reported_id;
+        busy || !selectedReport?.reported_id;
+
+    $("saveReport").disabled =
+        busy || !selectedReport;
 }
 
 $("saveReport").onclick = () => run(async () => {
@@ -2406,14 +3258,17 @@ $("saveReport").onclick = () => run(async () => {
         throw new Error("No report selected.");
     }
 
-    const updated = await rpc("admin_update_report", {
-        p_report_id: selectedReport.report_id,
-        p_status: $("reportStatus").value,
-        p_note: $("reportNote").value.trim()
-    });
+    const saved = await rpc(
+        "admin_update_report",
+        {
+            p_report_id: selectedReport.report_id,
+            p_status: $("reportStatus").value,
+            p_note: $("reportNote").value.trim()
+        }
+    );
 
-    if (updated !== true) {
-        throw new Error("Report no longer exists.");
+    if (saved !== true) {
+        throw new Error("Report update failed.");
     }
 
     $("reportDialog").close();
@@ -2422,9 +3277,10 @@ $("saveReport").onclick = () => run(async () => {
 
     try {
 
+        await loadReportStats();
         await loadReports();
 
-        message("Report updated successfully.", true);
+        message("Report updated.", true);
 
     } catch {
 
@@ -2435,10 +3291,10 @@ $("saveReport").onclick = () => run(async () => {
 $("banReportedPlayer").onclick = () => run(async () => {
 
     if (!selectedReport?.reported_id) {
-        throw new Error("Reported player no longer exists.");
+        throw new Error("Reported player unavailable.");
     }
 
-    const report = selectedReport;
+    const report = { ...selectedReport };
 
     const players = await rpc("admin_get_players", {
         p_search: report.reported_id,
@@ -2449,10 +3305,12 @@ $("banReportedPlayer").onclick = () => run(async () => {
         p => p.user_id === report.reported_id
     );
 
-    if (!player) throw new Error("Player not found.");
+    if (!player) {
+        throw new Error("Player not found.");
+    }
 
     if (player.role === "owner") {
-        throw new Error("OWNER cannot be banned.");
+        throw new Error("OWNER account is protected.");
     }
 
     if (player.banned) {
@@ -2464,12 +3322,12 @@ $("banReportedPlayer").onclick = () => run(async () => {
         $("reportNote").value !== (report.admin_note || "")
     ) {
 
-        if (!confirm("Discard unsaved report changes?")) return;
+        if (!confirm("Discard unsaved report changes?")) {
+            return;
+        }
     }
 
     $("reportDialog").close();
-
-    selectedReport = null;
 
     openBan(player);
 
@@ -2478,26 +3336,14 @@ $("banReportedPlayer").onclick = () => run(async () => {
         (REASONS[report.reason] || report.reason);
 });
 
-$("closeReport").onclick = () => {
-
-    if (
-        selectedReport &&
-        (
-            $("reportStatus").value !== selectedReport.status ||
-            $("reportNote").value !== (selectedReport.admin_note || "")
-        ) &&
-        !confirm("Discard unsaved report changes?")
-    ) return;
-
-    $("reportDialog").close();
-};
+$("closeReport").onclick = () => $("reportDialog").close();
 
 $("reportDialog").addEventListener("close", () => {
 
     selectedReport = null;
 
-    $("reportDetails").replaceChildren();
     $("reportNote").value = "";
+    $("reportDetails").replaceChildren();
 });
 
 // ANNOUNCEMENTS
@@ -2525,14 +3371,16 @@ function resetAnnouncementForm() {
 
 function editAnnouncement(post) {
 
-    if (busy || $("dashboard").hidden) return;
+    assertUnlocked();
 
     if (
         $("announcementTitle").value.trim() ||
         $("announcementContent").value.trim()
     ) {
 
-        if (!confirm("Replace the current announcement form?")) return;
+        if (!confirm("Discard unsaved announcement changes?")) {
+            return;
+        }
     }
 
     editingAnnouncement = post.id;
@@ -2567,34 +3415,20 @@ async function saveAnnouncement(published) {
     const pinned = $("announcementPinned").checked;
 
     if (!title || title.length > 150) {
-
-        throw new Error(
-            "Enter a title between 1 and 150 characters."
-        );
+        throw new Error("Enter a valid announcement title.");
     }
 
     if (!content || content.length > 10000) {
-
-        throw new Error(
-            "Enter content between 1 and 10000 characters."
-        );
+        throw new Error("Enter valid announcement content.");
     }
 
     if (!Object.hasOwn(CATEGORIES, category)) {
-
         throw new Error("Invalid category.");
     }
 
-    if (
-        published &&
-        !confirm("Publish this announcement on the public website?")
-    ) return;
-
-    if (
-        editingAnnouncement &&
-        !published &&
-        !confirm("Save this announcement and hide it from the website?")
-    ) return;
+    if (published && !confirm(
+        "Publish this announcement on the official website?"
+    )) return;
 
     const args = {
         p_title: title,
@@ -2606,7 +3440,7 @@ async function saveAnnouncement(published) {
 
     if (editingAnnouncement) {
 
-        const updated = await rpc(
+        const result = await rpc(
             "admin_update_announcement",
             {
                 p_id: editingAnnouncement,
@@ -2614,11 +3448,8 @@ async function saveAnnouncement(published) {
             }
         );
 
-        if (updated !== true) {
-
-            throw new Error(
-                "Announcement no longer exists."
-            );
+        if (result !== true) {
+            throw new Error("Announcement not found.");
         }
 
     } else {
@@ -2632,22 +3463,16 @@ async function saveAnnouncement(published) {
 
     await refreshAfterAnnouncement(
         published
-            ? "Announcement published successfully."
-            : "Draft saved successfully."
+            ? "Announcement published."
+            : "Announcement saved as draft."
     );
 }
 
 async function loadAnnouncements() {
 
-    const body = $("announcementsBody");
-
-    body.replaceChildren();
-
     const posts = await rpc(
         "admin_get_announcements",
-        {
-            p_offset: offsets.announcements
-        }
+        { p_offset: offsets.announcements }
     );
 
     counts.announcements = posts.length;
@@ -2660,6 +3485,10 @@ async function loadAnnouncements() {
     $("announcementDrafts").textContent =
         posts.filter(p => !p.published).length;
 
+    const body = $("announcementsBody");
+
+    body.replaceChildren();
+
     $("announcementsEmpty").hidden =
         posts.length !== 0;
 
@@ -2671,15 +3500,11 @@ async function loadAnnouncements() {
             "record-card" + (post.pinned ? " pinned" : "")
         );
 
-        const header = element(
-            "div",
-            "",
-            "record-header"
-        );
+        const header = element("div", "", "record-header");
 
         header.appendChild(element(
             "strong",
-            (CATEGORIES[post.category] || post.category).toUpperCase(),
+            CATEGORIES[post.category] || post.category,
             "purple"
         ));
 
@@ -2693,9 +3518,11 @@ async function loadAnnouncements() {
 
         if (post.pinned) {
 
-            card.appendChild(
-                element("p", "PINNED ANNOUNCEMENT", "gold")
-            );
+            card.appendChild(element(
+                "p",
+                "PINNED",
+                "gold"
+            ));
         }
 
         card.appendChild(element("h3", post.title));
@@ -2736,17 +3563,17 @@ async function loadAnnouncements() {
 
         actions.appendChild(actionButton(
             post.published ? "UNPUBLISH" : "PUBLISH",
-            () => toggleAnnouncementPublished(post)
+            () => run(() => toggleAnnouncementPublished(post))
         ));
 
         actions.appendChild(actionButton(
             post.pinned ? "UNPIN" : "PIN",
-            () => toggleAnnouncementPinned(post)
+            () => run(() => toggleAnnouncementPinned(post))
         ));
 
         actions.appendChild(actionButton(
             "DELETE",
-            () => deleteAnnouncement(post),
+            () => run(() => deleteAnnouncement(post)),
             true
         ));
 
@@ -2754,8 +3581,6 @@ async function loadAnnouncements() {
 
         body.appendChild(card);
     }
-
-    message(posts.length + " announcement(s) loaded.", true);
 }
 
 async function refreshAfterAnnouncement(text) {
@@ -2768,107 +3593,88 @@ async function refreshAfterAnnouncement(text) {
 
     } catch {
 
-        message(text + " Refreshing the list failed.");
+        message(text + " Refresh failed.");
     }
 }
 
-function toggleAnnouncementPublished(post) {
-
-    if (busy) return;
-
-    const published = !post.published;
+async function toggleAnnouncementPublished(post) {
 
     if (!confirm(
-        published
-            ? "Publish this announcement?"
-            : "Hide this announcement from the public website?"
+        (post.published ? "Unpublish " : "Publish ") +
+        post.title + "?"
     )) return;
 
-    run(async () => {
-
-        const changed = await rpc(
-            "admin_set_announcement_published",
-            {
-                p_id: post.id,
-                p_published: published
-            }
-        );
-
-        if (changed !== true) {
-            throw new Error("Announcement not found.");
+    const result = await rpc(
+        "admin_set_announcement_published",
+        {
+            p_id: post.id,
+            p_published: !post.published
         }
+    );
 
-        await refreshAfterAnnouncement(
-            published
-                ? "Announcement published."
-                : "Announcement unpublished."
-        );
-    });
+    if (result !== true) {
+        throw new Error("Announcement not found.");
+    }
+
+    await refreshAfterAnnouncement(
+        post.published
+            ? "Announcement unpublished."
+            : "Announcement published."
+    );
 }
 
-function toggleAnnouncementPinned(post) {
+async function toggleAnnouncementPinned(post) {
 
-    run(async () => {
-
-        const changed = await rpc(
-            "admin_set_announcement_pinned",
-            {
-                p_id: post.id,
-                p_pinned: !post.pinned
-            }
-        );
-
-        if (changed !== true) {
-            throw new Error("Announcement not found.");
+    const result = await rpc(
+        "admin_set_announcement_pinned",
+        {
+            p_id: post.id,
+            p_pinned: !post.pinned
         }
+    );
 
-        await refreshAfterAnnouncement(
-            post.pinned
-                ? "Announcement unpinned."
-                : "Announcement pinned."
-        );
-    });
+    if (result !== true) {
+        throw new Error("Announcement not found.");
+    }
+
+    await refreshAfterAnnouncement(
+        post.pinned
+            ? "Announcement unpinned."
+            : "Announcement pinned."
+    );
 }
 
-function deleteAnnouncement(post) {
-
-    if (busy) return;
+async function deleteAnnouncement(post) {
 
     if (!confirm(
-        "Permanently delete \"" + post.title + "\"?\n" +
-        "This cannot be undone."
+        "Permanently delete announcement: " +
+        post.title + "?"
     )) return;
 
-    run(async () => {
+    const result = await rpc(
+        "admin_delete_announcement",
+        { p_id: post.id }
+    );
 
-        const deleted = await rpc(
-            "admin_delete_announcement",
-            {
-                p_id: post.id
-            }
-        );
+    if (result !== true) {
+        throw new Error("Announcement not found.");
+    }
 
-        if (deleted !== true) {
-            throw new Error("Announcement not found.");
-        }
+    if (editingAnnouncement === post.id) {
+        resetAnnouncementForm();
+    }
 
-        if (editingAnnouncement === post.id) {
+    if (
+        counts.announcements === 1 &&
+        offsets.announcements > 0
+    ) {
 
-            resetAnnouncementForm();
-        }
+        offsets.announcements -= PAGE_SIZE;
+    }
 
-        if (
-            counts.announcements === 1 &&
-            offsets.announcements > 0
-        ) {
-
-            offsets.announcements -= PAGE_SIZE;
-        }
-
-        await refreshAfterAnnouncement(
-            "Announcement deleted permanently."
-        );
-    });
+    await refreshAfterAnnouncement(
+        "Announcement deleted."
+    );
 }
 
 $("publishAnnouncement").onclick =
@@ -2880,19 +3686,167 @@ $("saveAnnouncement").onclick =
 $("cancelAnnouncement").onclick = () => {
 
     if (confirm("Discard announcement changes?")) {
-
         resetAnnouncementForm();
     }
 };
 
-$("refreshAnnouncements").onclick = () => run(async () => {
+// AUDIT LOGS
 
-    offsets.announcements = 0;
+function auditColor(action) {
 
-    await loadAnnouncements();
+    if (
+        action === "ACCOUNT_DELETED" ||
+        action === "PLAYER_BANNED"
+    ) {
+        return "danger-text";
+    }
+
+    if (
+        action === "PLAYER_WARNING" ||
+        action === "SESSIONS_REVOKED"
+    ) {
+        return "gold";
+    }
+
+    if (action === "PLAYER_UNBANNED") {
+        return "success";
+    }
+
+    return "purple";
+}
+
+async function loadAudit() {
+
+    const logs = await rpc(
+        "admin_get_audit_logs",
+        {
+            p_target_id: auditQuery,
+            p_offset: offsets.audit
+        }
+    );
+
+    counts.audit = logs.length;
+
+    const body = $("auditBody");
+
+    body.replaceChildren();
+
+    $("auditEmpty").hidden =
+        logs.length !== 0;
+
+    $("auditFilterLabel").textContent =
+        auditQuery
+            ? "Player UID: " + auditQuery
+            : "Showing all recorded account actions.";
+
+    for (const log of logs) {
+
+        const card = element(
+            "article",
+            "",
+            "record-card"
+        );
+
+        const header = element(
+            "div",
+            "",
+            "record-header"
+        );
+
+        header.appendChild(element(
+            "strong",
+            AUDIT_ACTIONS[log.action] || log.action,
+            auditColor(log.action)
+        ));
+
+        header.appendChild(element(
+            "span",
+            date(log.created_at),
+            "muted"
+        ));
+
+        card.appendChild(header);
+
+        card.appendChild(element(
+            "p",
+            "Action: " + log.action
+        ));
+
+        card.appendChild(element(
+            "p",
+            "Target UID: " + (log.target_id || "—"),
+            "profile-uid"
+        ));
+
+        card.appendChild(element(
+            "p",
+            "Administrator UID: " +
+            (log.admin_id || "Deleted account"),
+            "profile-uid"
+        ));
+
+        card.appendChild(element(
+            "pre",
+            JSON.stringify(log.details || {}, null, 2),
+            "audit-details"
+        ));
+
+        if (log.target_id) {
+
+            card.appendChild(actionButton(
+                "FILTER THIS ACCOUNT",
+                () => run(async () => {
+
+                    auditQuery = log.target_id;
+
+                    $("auditTarget").value = auditQuery;
+
+                    offsets.audit = 0;
+
+                    await loadAudit();
+                })
+            ));
+        }
+
+        body.appendChild(card);
+    }
+
+    message(
+        logs.length + " audit record(s) loaded.",
+        true
+    );
+}
+
+$("filterAudit").onclick = () => run(async () => {
+
+    const value = $("auditTarget").value.trim();
+
+    if (value && !validUUID(value)) {
+        throw new Error("Enter a valid player UID.");
+    }
+
+    auditQuery = value || null;
+
+    offsets.audit = 0;
+
+    await loadAudit();
 });
 
-// DUAL PASSKEY MANAGEMENT
+$("clearAuditFilter").onclick = () => run(async () => {
+
+    auditQuery = null;
+
+    $("auditTarget").value = "";
+
+    offsets.audit = 0;
+
+    await loadAudit();
+});
+
+$("refreshAudit").onclick =
+    () => run(loadAudit);
+
+// DUAL PASSKEY
 
 async function loadPasskeys() {
 
@@ -2904,9 +3858,9 @@ async function loadPasskeys() {
 
     assertUnlocked(generation);
 
-    const passkeys = result.passkeys || [];
+    const keys = result.passkeys || [];
 
-    registeredPasskeys = passkeys.length;
+    registeredPasskeys = keys.length;
 
     $("passkeyCount").textContent =
         registeredPasskeys + " / 2";
@@ -2915,10 +3869,10 @@ async function loadPasskeys() {
 
     body.replaceChildren();
 
-    for (const slot of [1, 2]) {
+    for (let slot = 1; slot <= 2; slot++) {
 
-        const key = passkeys.find(
-            p => Number(p.slot) === slot
+        const key = keys.find(
+            item => Number(item.slot) === slot
         );
 
         const card = element(
@@ -2932,11 +3886,19 @@ async function loadPasskeys() {
             "Passkey Slot " + slot
         ));
 
-        if (key) {
+        if (!key) {
+
+            card.appendChild(element(
+                "p",
+                "AVAILABLE",
+                "muted"
+            ));
+
+        } else {
 
             card.appendChild(element(
                 "strong",
-                key.name || "Owner Passkey"
+                key.name
             ));
 
             card.appendChild(element(
@@ -2959,21 +3921,7 @@ async function loadPasskeys() {
 
             card.appendChild(actionButton(
                 "RENAME",
-                () => renamePasskey(key)
-            ));
-
-        } else {
-
-            card.appendChild(element(
-                "p",
-                "AVAILABLE",
-                "gold"
-            ));
-
-            card.appendChild(element(
-                "p",
-                "Generate an activation code to register a second device.",
-                "muted"
+                () => run(() => renamePasskey(key))
             ));
         }
 
@@ -2986,92 +3934,58 @@ async function loadPasskeys() {
     $("passkeyHint").textContent =
         registeredPasskeys >= 2
             ? "Maximum number of Passkeys reached."
-            : "One additional Passkey can be registered.";
+            : "You can register one additional Owner Passkey.";
 
     if (registeredPasskeys >= 2) {
-
         clearActivation();
     }
 }
 
-function renamePasskey(key) {
+async function renamePasskey(key) {
 
-    if (busy) return;
-
-    const name = prompt(
-        "Enter a new Passkey name:",
+    const value = prompt(
+        "Enter new Passkey name:",
         key.name
     );
 
-    if (name === null) return;
+    if (value === null) return;
 
-    if (!name.trim() || name.trim().length > 60) {
+    const name = value.trim();
 
-        message("Enter a name between 1 and 60 characters.");
-
-        return;
+    if (!name || name.length > 60) {
+        throw new Error("Invalid Passkey name.");
     }
 
-    run(async () => {
+    await freshVerification();
 
-        assertUnlocked();
-
-        const generation = securityGeneration;
-
-        const verified = await verifyExistingPasskey();
-
-        assertUnlocked(generation);
-
-        expires = Date.parse(verified.expiresAt);
-
-        $("expiry").textContent =
-            "Verified until " +
-            new Date(expires).toLocaleTimeString();
-
-        await api("rename-passkey", {
+    const result = await api(
+        "rename-passkey",
+        {
             id: key.id,
-            name: name.trim()
-        });
+            name
+        }
+    );
 
-        assertUnlocked(generation);
+    if (result.success !== true) {
+        throw new Error("Passkey rename failed.");
+    }
 
-        await loadPasskeys();
+    await loadPasskeys();
 
-        message("Passkey renamed successfully.", true);
-    });
+    message("Passkey renamed.", true);
 }
-
-$("refreshPasskeys").onclick =
-    () => run(loadPasskeys);
-
-// GENERATE ACTIVATION CODE
 
 $("generateActivation").onclick = () => run(async () => {
 
-    assertUnlocked();
-
     if (registeredPasskeys !== 1) {
-
-        throw new Error(
-            "Second Passkey slot unavailable."
-        );
+        throw new Error("Second Passkey is unavailable.");
     }
 
     clearActivation();
 
+    await freshVerification();
+
     const generation = securityGeneration;
-
-    // Require another Passkey verification before generating a code.
-
-    const verified = await verifyExistingPasskey();
-
-    assertUnlocked(generation);
-
-    expires = Date.parse(verified.expiresAt);
-
-    $("expiry").textContent =
-        "Verified until " +
-        new Date(expires).toLocaleTimeString();
 
     const result = await api("create-activation");
 
@@ -3082,31 +3996,23 @@ $("generateActivation").onclick = () => run(async () => {
         !/^[A-Za-z0-9_-]{43}$/.test(result.code) ||
         Date.parse(result.expiresAt) <= Date.now()
     ) {
-
-        throw new Error(
-            "Invalid activation response."
-        );
+        throw new Error("Invalid activation response.");
     }
 
     activationValue = result.code;
 
-    activationExpires = Date.parse(result.expiresAt);
+    activationExpires =
+        Date.parse(result.expiresAt);
 
-    $("activationCode").textContent = activationValue;
+    $("activationCode").textContent =
+        activationValue;
 
     $("activationBox").hidden = false;
 
-    updateActivationCountdown();
-
-    message(
-        "Activation code created. Use it on your second device.",
-        true
-    );
+    message("Activation code generated.", true);
 });
 
 $("copyActivation").onclick = () => run(async () => {
-
-    assertUnlocked();
 
     if (
         !activationValue ||
@@ -3118,114 +4024,86 @@ $("copyActivation").onclick = () => run(async () => {
         throw new Error("Activation code expired.");
     }
 
-    await navigator.clipboard.writeText(activationValue);
+    await navigator.clipboard.writeText(
+        activationValue
+    );
 
     message("Activation code copied.", true);
 });
 
-$("hideActivation").onclick = () => {
+$("hideActivation").onclick = clearActivation;
 
-    clearActivation();
-
-    message(
-        "Code hidden. It remains valid until used or expired.",
-        true
-    );
-};
-
-function updateActivationCountdown() {
-
-    if (!activationExpires) return;
-
-    const remaining = Math.max(
-        0,
-        Math.ceil((activationExpires - Date.now()) / 1000)
-    );
-
-    if (!remaining) {
-
-        clearActivation();
-
-        return;
-    }
-
-    const minutes = Math.floor(remaining / 60);
-    const seconds = remaining % 60;
-
-    $("activationCountdown").textContent =
-        "Code expires in " +
-        minutes + ":" +
-        String(seconds).padStart(2, "0");
-}
+$("refreshPasskeys").onclick =
+    () => run(loadPasskeys);
 
 // PAGINATION
-
-function updatePagination() {
-
-    for (const name of Object.keys(offsets)) {
-
-        $(name + "Page").textContent =
-            Math.floor(offsets[name] / PAGE_SIZE) + 1;
-
-        $(name + "Prev").disabled =
-            busy || offsets[name] === 0;
-
-        $(name + "Next").disabled =
-            busy || counts[name] < PAGE_SIZE;
-    }
-}
 
 const loaders = {
     players: loadPlayers,
     bans: loadBans,
     reports: loadReports,
-    announcements: loadAnnouncements
+    announcements: loadAnnouncements,
+    audit: loadAudit
 };
 
-for (const name of Object.keys(loaders)) {
+function updatePagination() {
 
-    $(name + "Prev").onclick = () => run(async () => {
+    Object.keys(offsets).forEach(key => {
 
-        offsets[name] = Math.max(
-            0,
-            offsets[name] - PAGE_SIZE
-        );
+        $(key + "Page").textContent =
+            String(
+                Math.floor(offsets[key] / PAGE_SIZE) + 1
+            );
 
-        await loaders[name]();
-    });
+        $(key + "Prev").disabled =
+            busy || offsets[key] === 0;
 
-    $(name + "Next").onclick = () => run(async () => {
-
-        if (counts[name] < PAGE_SIZE) return;
-
-        offsets[name] += PAGE_SIZE;
-
-        await loaders[name]();
+        $(key + "Next").disabled =
+            busy || counts[key] < PAGE_SIZE;
     });
 }
+
+Object.keys(offsets).forEach(key => {
+
+    $(key + "Prev").onclick = () => run(async () => {
+
+        offsets[key] = Math.max(
+            0,
+            offsets[key] - PAGE_SIZE
+        );
+
+        await loaders[key]();
+    });
+
+    $(key + "Next").onclick = () => run(async () => {
+
+        if (counts[key] < PAGE_SIZE) return;
+
+        offsets[key] += PAGE_SIZE;
+
+        await loaders[key]();
+    });
+});
 
 // NAVIGATION
 
 async function openPage(name) {
 
-    if (
-        $("dashboard").hidden ||
-        !PAGES.includes(name)
-    ) return;
-
     assertUnlocked();
 
-    if (name !== "settings") {
+    if (!PAGES.includes(name)) return;
 
+    if (name !== "settings") {
         clearActivation();
     }
 
     currentPage = name;
 
-    for (const page of PAGES) {
+    PAGES.forEach(page => {
 
-        $("view-" + page).hidden = page !== name;
-    }
+        $("view-" + page).hidden =
+            page !== name;
+    });
 
     document.querySelectorAll("[data-page]")
         .forEach(button => {
@@ -3238,31 +4116,403 @@ async function openPage(name) {
 
     $("adminMessage").textContent = "";
 
-    if (name === "overview") {
+    switch (name) {
 
-        await loadOverview();
+        case "overview":
+            await loadOverview();
+            break;
 
-    } else if (name === "news") {
+        case "players":
+            await loadPlayers();
+            break;
 
-        await loadAnnouncements();
+        case "bans":
+            await loadBans();
+            break;
 
-    } else if (name === "settings") {
+        case "reports":
+            await loadReportStats();
+            await loadReports();
+            break;
 
-        await loadPasskeys();
+        case "news":
+            await loadAnnouncements();
+            break;
 
-    } else if (loaders[name]) {
+        case "audit":
+            await loadAudit();
+            break;
 
-        await loaders[name]();
+        case "settings":
+            await loadPasskeys();
+            break;
+    }
+
+    updatePagination();
+}
+
+document.querySelectorAll("[data-page]")
+    .forEach(button => {
+
+        button.onclick = () => run(
+            () => openPage(button.dataset.page)
+        );
+    });
+
+document.querySelectorAll("[data-open]")
+    .forEach(button => {
+
+        button.onclick = () => run(
+            () => openPage(button.dataset.open)
+        );
+    });
+
+$("searchPlayers").onclick = () => run(async () => {
+
+    playerQuery = $("playerSearch").value.trim();
+
+    offsets.players = 0;
+
+    await loadPlayers();
+});
+
+$("playerSearch").addEventListener("keydown", event => {
+
+    if (event.key === "Enter") {
+
+        event.preventDefault();
+
+        $("searchPlayers").click();
+    }
+});
+
+$("refreshBans").onclick =
+    () => run(loadBans);
+
+$("refreshReports").onclick = () => run(async () => {
+
+    await loadReportStats();
+    await loadReports();
+});
+
+$("reportFilter").onchange = () => run(async () => {
+
+    offsets.reports = 0;
+
+    await loadReports();
+});
+
+$("refreshAnnouncements").onclick =
+    () => run(loadAnnouncements);
+
+// AUTHENTICATION
+
+$("loginForm").onsubmit = event => {
+
+    event.preventDefault();
+
+    run(async () => {
+
+        clearMessages();
+
+        const captchaToken =
+            window.hcaptcha?.getResponse();
+
+        if (!captchaToken) {
+            throw new Error("Complete the CAPTCHA first.");
+        }
+
+        try {
+
+            const { error } =
+                await client.auth.signInWithPassword({
+                    email: $("email").value.trim(),
+                    password: $("password").value,
+                    options: {
+                        captchaToken
+                    }
+                });
+
+            if (error) throw error;
+
+            $("password").value = "";
+
+            await status();
+
+        } finally {
+
+            resetCaptcha();
+        }
+    });
+};
+
+$("github").onclick = () => run(async () => {
+
+    const { error } =
+        await client.auth.signInWithOAuth({
+            provider: "github",
+            options: {
+                redirectTo: ADMIN_URL
+            }
+        });
+
+    if (error) throw error;
+});
+
+$("register").onclick = () => run(async () => {
+
+    const setupSecret = $("secret").value;
+
+    if (!setupSecret) {
+        throw new Error("Enter your setup secret.");
+    }
+
+    try {
+
+        const { options, challengeId } =
+            await api("register-options", {
+                setupSecret
+            });
+
+        const credential =
+            await passkey().startRegistration({
+                optionsJSON: options
+            });
+
+        await api("register-verify", {
+            challengeId,
+            credential,
+            name: "Primary Owner Passkey"
+        });
+
+        await status();
+
+        message(
+            "Passkey registered. Verify it to continue.",
+            true
+        );
+
+    } finally {
+
+        $("secret").value = "";
+    }
+});
+
+$("authenticate").onclick = () => run(async () => {
+
+    await verifyExistingPasskey();
+
+    const unlocked = await status();
+
+    if (unlocked) {
+        message("Owner verified.", true);
+    }
+});
+
+$("showSecondSetup").onclick = () => {
+
+    $("secondForm").hidden =
+        !$("secondForm").hidden;
+};
+
+$("registerSecond").onclick = () => run(async () => {
+
+    const code = $("activationInput").value.trim();
+
+    const name = $("secondName").value.trim();
+
+    if (!/^[A-Za-z0-9_-]{43}$/.test(code)) {
+        throw new Error("Invalid activation code.");
+    }
+
+    if (!name || name.length > 60) {
+        throw new Error("Invalid Passkey name.");
+    }
+
+    try {
+
+        const { options, challengeId } =
+            await api("second-register-options", {
+                code
+            });
+
+        const credential =
+            await passkey().startRegistration({
+                optionsJSON: options
+            });
+
+        await api("second-register-verify", {
+            challengeId,
+            credential,
+            name
+        });
+
+        await status();
+
+        message(
+            "Second Passkey registered. Verify it to continue.",
+            true
+        );
+
+    } finally {
+
+        $("activationInput").value = "";
+    }
+});
+
+$("retry").onclick = () => run(() => status());
+
+$("cancel").onclick = () => run(logout);
+
+$("logout").onclick = () => run(logout);
+
+$("lockSession").onclick = () => run(async () => {
+
+    if (!confirm("Lock the current admin session?")) {
+        return;
+    }
+
+    screen("gate");
+
+    $("setup").hidden = true;
+    $("verify").hidden = true;
+    $("secondSetup").hidden = true;
+
+    try {
+
+        await api("revoke");
+
+    } catch (error) {
+
+        $("gateText").textContent =
+            "Local session locked. Server revocation failed.";
+
+        throw error;
+    }
+
+    await status();
+
+    message("Admin session locked.", true);
+});
+
+// SECURITY TIMERS
+
+function updateTimers() {
+
+    if (!$("dashboard").hidden) {
+
+        const remaining = Math.max(
+            0,
+            Math.ceil((expires - Date.now()) / 1000)
+        );
+
+        if (remaining <= 0) {
+
+            screen("gate");
+
+            $("gateText").textContent =
+                "Your verification has expired.";
+
+            $("verify").hidden = false;
+
+            message("Verify your Passkey again.");
+
+        } else {
+
+            const minutes =
+                Math.floor(remaining / 60);
+
+            const seconds =
+                String(remaining % 60).padStart(2, "0");
+
+            $("countdown").textContent =
+                "Session expires in " +
+                minutes + ":" + seconds;
+        }
+    }
+
+    if (activationValue) {
+
+        const remaining = Math.max(
+            0,
+            Math.ceil(
+                (activationExpires - Date.now()) / 1000
+            )
+        );
+
+        if (remaining <= 0) {
+
+            clearActivation();
+
+        } else {
+
+            $("activationCountdown").textContent =
+                "Expires in " +
+                Math.floor(remaining / 60) +
+                ":" +
+                String(remaining % 60).padStart(2, "0");
+        }
     }
 }
 
+setInterval(updateTimers, 1000);
+
+setInterval(() => {
+
+    if (
+        client &&
+        !busy &&
+        !$("dashboard").hidden
+    ) {
+
+        run(async () => {
+
+            const verified = await status(false);
+
+            if (
+                verified &&
+                currentPage === "settings"
+            ) {
+                await loadPasskeys();
+            }
+        });
+    }
+
+}, 30000);
+
+document.addEventListener("visibilitychange", () => {
+
+    if (
+        document.visibilityState === "visible" &&
+        client &&
+        !busy
+    ) {
+
+        run(() => status());
+    }
+});
+
+// Prevent dialog dismissal during an operation.
+
+DIALOGS.forEach(id => {
+
+    $(id).addEventListener("cancel", event => {
+
+        if (busy) {
+            event.preventDefault();
+        }
+    });
+});
+
 // INITIALIZATION
 
-try {
+async function initialize() {
 
     if (!window.supabase) {
 
-        throw new Error("Supabase could not load.");
+        message("Supabase library failed to load.");
+
+        return;
     }
 
     client = window.supabase.createClient(
@@ -3280,354 +4530,31 @@ try {
         }
     );
 
-    // PASSWORD LOGIN
+    client.auth.onAuthStateChange((event) => {
 
-    $("loginForm").onsubmit = event => {
-
-        event.preventDefault();
-
-        run(async () => {
-
-            clearMessages();
-
-            try {
-
-                const captchaToken =
-                    window.hcaptcha?.getResponse();
-
-                if (!captchaToken) {
-
-                    throw new Error(
-                        "Complete the CAPTCHA first."
-                    );
-                }
-
-                const { error } =
-                    await client.auth.signInWithPassword({
-
-                        email: $("email").value.trim(),
-                        password: $("password").value,
-
-                        options: {
-                            captchaToken
-                        }
-                    });
-
-                if (error) throw error;
-
-                $("password").value = "";
-
-                await status();
-
-            } finally {
-
-                resetCaptcha();
-            }
-        });
-    };
-
-    // GITHUB LOGIN
-
-    $("github").onclick = () => run(async () => {
-
-        const { error } =
-            await client.auth.signInWithOAuth({
-                provider: "github",
-                options: {
-                    redirectTo: ADMIN_URL
-                }
-            });
-
-        if (error) throw error;
-    });
-
-    // REGISTER FIRST PASSKEY
-
-    $("register").onclick = () => run(async () => {
-
-        const webauthn = passkey();
-
-        const setupSecret = $("secret").value;
-
-        $("secret").value = "";
-
-        const { options, challengeId } =
-            await api("register-options", {
-                setupSecret
-            });
-
-        const credential =
-            await webauthn.startRegistration({
-                optionsJSON: options
-            });
-
-        await api("register-verify", {
-            challengeId,
-            credential,
-            name: "Primary Owner Passkey"
-        });
-
-        await status();
-
-        message(
-            "Owner Passkey created. Now verify it.",
-            true
-        );
-    });
-
-    // REGISTER SECOND PASSKEY
-
-    $("showSecondSetup").onclick = () => {
-
-        $("secondForm").hidden =
-            !$("secondForm").hidden;
-    };
-
-    $("registerSecond").onclick = () => run(async () => {
-
-        const webauthn = passkey();
-
-        const code = $("activationInput").value.trim();
-
-        const name =
-            $("secondName").value.trim() ||
-            "Secondary Owner Passkey";
-
-        if (!/^[A-Za-z0-9_-]{43}$/.test(code)) {
-
-            throw new Error(
-                "Enter a valid activation code."
-            );
-        }
-
-        if (name.length > 60) {
-
-            throw new Error("Passkey name is too long.");
-        }
-
-        $("activationInput").value = "";
-
-        const { options, challengeId } =
-            await api("second-register-options", {
-                code
-            });
-
-        const credential =
-            await webauthn.startRegistration({
-                optionsJSON: options
-            });
-
-        await api("second-register-verify", {
-            challengeId,
-            credential,
-            name
-        });
-
-        await status();
-
-        message(
-            "Second Passkey registered. Verify your new Passkey to continue.",
-            true
-        );
-    });
-
-    // VERIFY EITHER PASSKEY
-
-    $("authenticate").onclick = () => run(async () => {
-
-        await verifyExistingPasskey();
-
-        await status();
-    });
-
-    // SECURITY CONTROLS
-
-    $("retry").onclick = () => run(status);
-
-    $("cancel").onclick = () => run(logout);
-
-    $("logout").onclick = () => run(logout);
-
-    $("lockSession").onclick = () => run(async () => {
-
-        screen("gate");
-
-        $("setup").hidden = true;
-        $("verify").hidden = true;
-        $("gateText").textContent = "Locking session...";
-
-        await api("revoke");
-
-        await status(false);
-
-        message("Admin session locked.", true);
-    });
-
-    // NAVIGATION
-
-    document.querySelectorAll("[data-page]")
-        .forEach(button => {
-
-            button.onclick = () => run(
-                () => openPage(button.dataset.page)
-            );
-        });
-
-    document.querySelectorAll("[data-open]")
-        .forEach(button => {
-
-            button.onclick = () => run(
-                () => openPage(button.dataset.open)
-            );
-        });
-
-    // SEARCH AND REFRESH
-
-    $("searchPlayers").onclick = () => run(async () => {
-
-        offsets.players = 0;
-
-        playerQuery = $("playerSearch").value.trim();
-
-        await loadPlayers();
-    });
-
-    $("playerSearch").onkeydown = event => {
-
-        if (event.key === "Enter") {
-
-            $("searchPlayers").click();
-        }
-    };
-
-    $("refreshBans").onclick = () => run(async () => {
-
-        offsets.bans = 0;
-
-        await loadBans();
-    });
-
-    $("refreshReports").onclick = () => run(async () => {
-
-        offsets.reports = 0;
-
-        await loadReports();
-    });
-
-    $("reportFilter").onchange = () => run(async () => {
-
-        offsets.reports = 0;
-
-        await loadReports();
-    });
-
-    // AUTH STATE
-
-    client.auth.onAuthStateChange((event, session) => {
-
-        if (event === "SIGNED_OUT" || !session) {
+        if (event === "SIGNED_OUT") {
 
             screen("login");
         }
     });
 
-    // SECURITY COUNTDOWN
+    updatePagination();
+    updatePlayerActions();
+    updateDeleteButton();
+    updateReportActions();
 
-    setInterval(() => {
-
-        if ($("dashboard").hidden) return;
-
-        const remaining = Math.max(
-            0,
-            Math.ceil((expires - Date.now()) / 1000)
-        );
-
-        const minutes = Math.floor(remaining / 60);
-        const seconds = remaining % 60;
-
-        $("countdown").textContent =
-            "Verification expires in " +
-            minutes + ":" +
-            String(seconds).padStart(2, "0");
-
-        updateActivationCountdown();
-
-        if (remaining === 0) {
-
-            screen("gate");
-
-            $("setup").hidden = true;
-            $("verify").hidden = false;
-
-            $("gateText").textContent =
-                "Verification expired. Verify again.";
-
-            message(
-                "Passkey verification has expired."
-            );
-        }
-
-    }, 1000);
-
-    // PERIODIC SECURITY CHECK
-
-    setInterval(() => {
-
-        if (!$("dashboard").hidden && !busy) {
-
-            run(async () => {
-
-                const verified = await status(false);
-
-                if (
-                    verified &&
-                    currentPage === "settings"
-                ) {
-
-                    await loadPasskeys();
-                }
-            });
-        }
-
-    }, 30000);
-
-    document.addEventListener(
-        "visibilitychange",
-        () => {
-
-            if (
-                !document.hidden &&
-                !$("dashboard").hidden &&
-                !busy
-            ) {
-
-                run(() => status(false));
-            }
-        }
-    );
-
-    // OAUTH CALLBACK
-
-    const callbackError =
-        new URLSearchParams(location.search)
-            .get("error_description") ||
-        new URLSearchParams(location.hash.slice(1))
-            .get("error_description");
-
-    if (callbackError) {
-
-        message(callbackError);
-    }
-
-    run(status);
-
-} catch (error) {
-
-    message(error.message);
-
-    document.querySelectorAll("button")
-        .forEach(button => button.disabled = true);
+    await run(() => status());
 }
+
+initialize().catch(error => {
+
+    screen("login");
+
+    message(
+        error.message ||
+        "Admin Center initialization failed."
+    );
+});
 
 </script>
 
