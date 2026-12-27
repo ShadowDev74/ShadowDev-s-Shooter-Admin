@@ -1,24 +1,32 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<meta name="viewport"
-      content="width=device-width, initial-scale=1">
-
-<title>ShadowDevs Admin Center</title>
+<title>ShadowDev Admin Center</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.105.0"></script>
-
 <script src="https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@13.3.0/dist/bundle/index.umd.min.js"></script>
-
-<script src="https://js.hcaptcha.com/1/api.js"
-        async defer></script>
+<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
 
 <style>
+
+:root {
+    --background: #09060f;
+    --sidebar: #100919;
+    --panel: #170d25;
+    --border: #49216c;
+    --purple: #842bc7;
+    --accent: #b65cff;
+    --text: #ffffff;
+    --muted: #bdb2ca;
+    --green: #8deba2;
+    --red: #ff7777;
+    --gold: #ffd000;
+}
 
 * {
     box-sizing: border-box;
@@ -30,69 +38,25 @@
 
 body {
     margin: 0;
-    background: #09060f;
-    color: #fff;
-    font: 16px Arial, sans-serif;
-    line-height: 1.55;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
 }
 
-header {
-    background: #170d25;
-    padding: 22px;
-    border-bottom: 2px solid #842bc7;
-    color: #b65cff;
-    font-size: 24px;
-    font-weight: bold;
-}
-
-h1, h2, h3 {
-    color: #b65cff;
-    line-height: 1.2;
-}
-
-main {
-    padding: 24px;
-    min-height: 75vh;
-}
-
-.panel {
-    background: #170d25;
-    border: 1px solid #553377;
-    border-radius: 12px;
-    padding: 24px;
-}
-
-.auth {
-    max-width: 460px;
-    margin: 32px auto;
-}
-
-label {
-    display: block;
-    margin: 12px 0 6px;
-}
-
-input {
-    width: 100%;
-    padding: 14px;
-    background: #09060f;
-    color: white;
-    border: 1px solid #553377;
-    border-radius: 8px;
+button, input, select, textarea {
     font: inherit;
 }
 
 button {
-    width: 100%;
     border: 0;
-    border-radius: 8px;
-    padding: 14px;
-    margin-top: 14px;
-    background: #842bc7;
+    border-radius: 9px;
+    background: var(--purple);
     color: white;
-    font: inherit;
+    padding: 13px 18px;
     font-weight: bold;
     cursor: pointer;
+    transition: .15s;
 }
 
 button:hover {
@@ -100,456 +64,1152 @@ button:hover {
 }
 
 button:disabled {
-    opacity: .5;
-    cursor: wait;
+    opacity: .45;
+    cursor: not-allowed;
 }
 
 button:focus-visible,
-input:focus-visible {
-    outline: 2px solid #b65cff;
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
 
-.github {
-    background: #24292f;
-    border: 1px solid #666;
+input, select, textarea {
+    width: 100%;
+    background: var(--background);
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 13px;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+    color: var(--muted);
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+    line-height: 1.2;
+}
+
+h2, h3 {
+    color: var(--accent);
+}
+
+p {
+    overflow-wrap: anywhere;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.success {
+    color: var(--green);
+}
+
+.danger-text {
+    color: var(--red);
+}
+
+.gold {
+    color: var(--gold);
+}
+
+.full {
+    width: 100%;
+    margin-top: 14px;
 }
 
 .secondary {
     background: transparent;
-    border: 1px solid #b65cff;
+    border: 1px solid var(--border);
 }
 
-.logout {
+.danger {
     background: #a52d45;
 }
 
-.captcha {
-    overflow-x: auto;
-    margin-top: 18px;
+.danger:hover {
+    background: #c43b58;
 }
 
-.grid {
-    display: grid;
-    grid-template-columns:
-        repeat(auto-fit, minmax(210px, 1fr));
-    gap: 16px;
-    margin: 24px 0;
+.github {
+    background: #24292f;
+    border: 1px solid #555;
 }
 
-.grid h3 {
-    margin-top: 0;
+.github:hover {
+    background: #363b42;
 }
 
-.note, .grid p {
-    color: #bdb2ca;
+.small {
+    padding: 8px 13px;
+    font-size: 13px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.brand {
+    color: var(--accent);
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.brand-subtitle {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.auth-header {
+    padding: 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--sidebar);
+}
+
+.auth-layout {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 15px;
+}
+
+.auth-panel {
+    width: 100%;
+    max-width: 440px;
+}
+
+.auth-panel h1 {
+    color: var(--accent);
+    font-size: 27px;
+}
+
+.auth-panel .muted {
     font-size: 14px;
 }
 
-.role {
-    color: #ffd000;
-    font-weight: bold;
+.captcha {
+    margin-top: 20px;
+    overflow-x: auto;
 }
 
-#message {
-    max-width: 680px;
-    margin: 18px auto;
-    color: #ff9090;
+.separator {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 22px;
+}
+
+.separator::before,
+.separator::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: var(--border);
+}
+
+.security-symbol {
+    font-size: 38px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.message {
+    margin: 16px 0;
+    font-size: 14px;
+    color: var(--red);
     overflow-wrap: anywhere;
     white-space: pre-wrap;
 }
 
-#message.ok {
-    color: #8deba2;
+.message.ok {
+    color: var(--green);
 }
 
-footer {
-    text-align: center;
-    color: #aaa;
-    padding: 24px;
-    border-top: 1px solid #49216c;
+/* DASHBOARD */
+
+.app {
+    display: grid;
+    grid-template-columns: 235px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.sidebar {
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.sidebar-brand {
+    padding: 8px 10px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.sidebar-brand .brand {
+    font-size: 23px;
+}
+
+.nav-label {
+    color: #8b779f;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin: 8px 10px;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.nav button {
+    background: transparent;
+    color: var(--muted);
+    text-align: left;
+    font-weight: normal;
+    width: 100%;
+}
+
+.nav button:hover {
+    background: #211331;
+    color: white;
+}
+
+.nav button.selected {
+    background: #351650;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.owner-label {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.main {
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--border);
+    background: var(--sidebar);
+}
+
+.topbar-title {
+    font-weight: bold;
+}
+
+.content {
+    padding: 28px;
+}
+
+.page-heading {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(150px, 1fr)
+    );
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.stat {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 20px;
+}
+
+.stat-label {
+    color: var(--muted);
     font-size: 13px;
 }
 
-@media (max-width: 480px) {
+.stat-value {
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 10px;
+}
 
-    main {
-        padding: 12px;
+.stat button {
+    margin-top: 15px;
+    width: 100%;
+}
+
+.security-panel {
+    margin-top: 20px;
+}
+
+.security-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.toolbar input {
+    flex: 1;
+    min-width: 0;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+
+th {
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+td.uid {
+    font-family: monospace;
+    font-size: 11px;
+    color: var(--muted);
+    min-width: 130px;
+}
+
+tbody tr:hover {
+    background: #211331;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.empty {
+    padding: 25px;
+    color: var(--muted);
+    text-align: center;
+}
+
+dialog {
+    width: min(460px, 92vw);
+    background: var(--panel);
+    color: white;
+    border: 1px solid var(--purple);
+    border-radius: 16px;
+    padding: 25px;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, .8);
+}
+
+footer {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+    padding: 24px;
+}
+
+@media (max-width: 760px) {
+
+    .app {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .sidebar-brand {
+        padding: 5px;
+        border-bottom: 0;
+    }
+
+    .nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .nav button {
+        width: auto;
+        white-space: nowrap;
+    }
+
+    .nav-label {
+        display: none;
+    }
+
+    .sidebar-bottom {
+        margin-top: 0;
+    }
+
+    .content {
+        padding: 15px;
+    }
+
+    .topbar {
+        padding: 15px;
     }
 
     .panel {
         padding: 18px;
     }
 
-    header {
-        font-size: 20px;
+    .page-heading {
+        font-size: 25px;
     }
 
 }
 
 </style>
-
 </head>
-
 
 <body>
 
-<header>
+<!-- LOGIN AND SECURITY -->
 
-    SHADOWDEVS ADMIN CENTER
+<div id="authScreen">
 
-</header>
+    <header class="auth-header">
+        <div class="brand">SHADOWDEV</div>
+        <div class="brand-subtitle">ADMIN CENTER</div>
+    </header>
 
+    <main class="auth-layout">
 
-<main>
+        <!-- LOGIN -->
 
-<!-- FIRST AUTHENTICATION FACTOR -->
+        <section id="login" class="panel auth-panel">
 
-<section id="login"
-         class="panel auth">
+            <h1>ADMIN LOGIN</h1>
 
-    <h1>ADMIN LOGIN</h1>
+            <p class="muted">
+                Authorized personnel only.
+            </p>
 
-    <p>Authorized personnel only.</p>
+            <form id="loginForm">
 
-    <form id="loginForm">
+                <label for="email">Email</label>
 
-        <label for="email">
-            Email
-        </label>
+                <input id="email"
+                       type="email"
+                       autocomplete="username"
+                       required>
 
-        <input id="email"
-               type="email"
-               autocomplete="username"
-               required>
+                <label for="password">Password</label>
 
-        <label for="password">
-            Password
-        </label>
+                <input id="password"
+                       type="password"
+                       autocomplete="current-password"
+                       required>
 
-        <input id="password"
-               type="password"
-               autocomplete="current-password"
-               required>
+                <div class="captcha">
 
-        <div class="captcha">
+                    <div class="h-captcha"
+                         data-sitekey="cdd23618-dc96-4198-8b50-e3b23ed2fb06"
+                         data-theme="dark">
+                    </div>
 
-            <div class="h-captcha"
+                </div>
 
-                 data-sitekey="cdd23618-dc96-4198-8b50-e3b23ed2fb06"
+                <button class="full" type="submit">
+                    SECURE LOGIN
+                </button>
 
-                 data-theme="dark">
+            </form>
+
+            <div class="separator">
+                OR CONTINUE WITH
+            </div>
+
+            <button id="github" class="full github">
+                SIGN IN WITH GITHUB
+            </button>
+
+            <p class="muted">
+                Owner access requires additional
+                Passkey verification.
+            </p>
+
+            <p id="loginMessage"
+               class="message"
+               role="status"></p>
+
+        </section>
+
+        <!-- PASSKEY SECURITY -->
+
+        <section id="gate"
+                 class="panel auth-panel"
+                 hidden>
+
+            <div class="security-symbol">🔐</div>
+
+            <h1>OWNER SECURITY</h1>
+
+            <p id="gateText" class="muted">
+                Checking your account...
+            </p>
+
+            <div id="setup" hidden>
+
+                <label for="secret">
+                    One-time setup secret
+                </label>
+
+                <input id="secret"
+                       type="password"
+                       autocomplete="off"
+                       maxlength="256">
+
+                <button id="register" class="full">
+                    CREATE OWNER PASSKEY
+                </button>
 
             </div>
 
+            <div id="verify" hidden>
+
+                <button id="authenticate" class="full">
+                    VERIFY WITH PASSKEY
+                </button>
+
+                <p class="muted">
+                    Face ID, Touch ID, Windows Hello
+                    or security key.
+                </p>
+
+            </div>
+
+            <button id="retry" class="full secondary">
+                CHECK STATUS
+            </button>
+
+            <button id="cancel" class="full danger">
+                SIGN OUT
+            </button>
+
+            <p id="gateMessage"
+               class="message"
+               role="status"></p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 ShadowDev | Admin Center v0.0.7
+    </footer>
+
+</div>
+
+
+<!-- ADMIN APPLICATION -->
+
+<div id="dashboard" class="app" hidden>
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand">SHADOWDEV</div>
+            <div class="brand-subtitle">
+                ADMIN CENTER
+            </div>
         </div>
 
-        <button type="submit">
+        <div>
 
-            SECURE LOGIN
+            <div class="nav-label">MANAGEMENT</div>
 
-        </button>
+            <nav class="nav">
 
-    </form>
+                <button data-page="overview"
+                        class="selected">
+                    Overview
+                </button>
 
-    <button id="github"
-            class="github"
-            type="button">
+                <button data-page="players">
+                    Players
+                </button>
 
-        SIGN IN WITH GITHUB
+                <button data-page="bans">
+                    Bans
+                </button>
 
+                <button data-page="reports">
+                    Reports
+                </button>
+
+                <button data-page="servers">
+                    Servers
+                </button>
+
+                <button data-page="news">
+                    Announcements
+                </button>
+
+                <button data-page="audit">
+                    Audit Logs
+                </button>
+
+                <button data-page="settings">
+                    Settings
+                </button>
+
+            </nav>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="owner-label">OWNER</div>
+
+            <p id="ownerName" class="muted"></p>
+
+            <button id="logout" class="full danger">
+                LOG OUT
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <span class="topbar-title">
+                ShadowDev Administration
+            </span>
+
+            <span class="owner-label">OWNER</span>
+
+        </header>
+
+        <div class="content">
+
+            <!-- OVERVIEW -->
+
+            <section id="view-overview">
+
+                <h1 class="page-heading">Overview</h1>
+
+                <p class="muted">
+                    Welcome to ShadowDev Admin Center.
+                </p>
+
+                <div class="stats">
+
+                    <div class="stat">
+
+                        <div class="stat-label">
+                            Players
+                        </div>
+
+                        <div id="playerCount"
+                             class="stat-value">—</div>
+
+                        <button data-open="players"
+                                class="small">
+                            MANAGE
+                        </button>
+
+                    </div>
+
+                    <div class="stat">
+
+                        <div class="stat-label">
+                            Active bans
+                        </div>
+
+                        <div id="banCount"
+                             class="stat-value">—</div>
+
+                        <button data-open="bans"
+                                class="small">
+                            MANAGE
+                        </button>
+
+                    </div>
+
+                    <div class="stat">
+
+                        <div class="stat-label">
+                            Reports
+                        </div>
+
+                        <div class="stat-value">—</div>
+
+                        <p class="muted">
+                            Coming soon
+                        </p>
+
+                    </div>
+
+                    <div class="stat">
+
+                        <div class="stat-label">
+                            Servers
+                        </div>
+
+                        <div class="stat-value">—</div>
+
+                        <p class="muted">
+                            Coming soon
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="panel security-panel">
+
+                    <h2>Owner Security</h2>
+
+                    <div class="security-row">
+
+                        <span class="success">
+                            Passkey verified
+                        </span>
+
+                        <span id="expiry"
+                              class="muted"></span>
+
+                    </div>
+
+                    <p id="countdown"
+                       class="muted"></p>
+
+                </div>
+
+                <div class="panel security-panel">
+
+                    <h2>Recent activity</h2>
+
+                    <div id="recentActivity"
+                         class="muted">
+                        Loading...
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PLAYERS -->
+
+            <section id="view-players" hidden>
+
+                <h1 class="page-heading">Players</h1>
+
+                <p class="muted">
+                    Manage registered player accounts.
+                </p>
+
+                <div class="panel">
+
+                    <div class="toolbar">
+
+                        <input id="playerSearch"
+                               placeholder="Search nickname or UID..."
+                               maxlength="100">
+
+                        <button id="searchPlayers">
+                            SEARCH
+                        </button>
+
+                    </div>
+
+                    <div class="table-scroll">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Nickname</th>
+                                    <th>UID</th>
+                                    <th>Rank</th>
+                                    <th>Registered</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="playersBody">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p id="playersEmpty"
+                       class="empty"
+                       hidden>
+                        No players found.
+                    </p>
+
+                    <div class="pagination">
+
+                        <button id="playersPrev"
+                                class="small secondary">
+                            PREVIOUS
+                        </button>
+
+                        <span id="playersPage">1</span>
+
+                        <button id="playersNext"
+                                class="small secondary">
+                            NEXT
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- BANS -->
+
+            <section id="view-bans" hidden>
+
+                <h1 class="page-heading">Bans</h1>
+
+                <p class="muted">
+                    Manage active bans and punishment history.
+                </p>
+
+                <div class="panel">
+
+                    <div class="toolbar">
+
+                        <button id="refreshBans">
+                            REFRESH
+                        </button>
+
+                    </div>
+
+                    <div class="table-scroll">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Player</th>
+                                    <th>Reason</th>
+                                    <th>Created</th>
+                                    <th>Expires</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="bansBody">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p id="bansEmpty"
+                       class="empty"
+                       hidden>
+                        No ban records found.
+                    </p>
+
+                    <div class="pagination">
+
+                        <button id="bansPrev"
+                                class="small secondary">
+                            PREVIOUS
+                        </button>
+
+                        <span id="bansPage">1</span>
+
+                        <button id="bansNext"
+                                class="small secondary">
+                            NEXT
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FUTURE FEATURES -->
+
+            <section id="view-reports" hidden>
+
+                <h1 class="page-heading">Reports</h1>
+
+                <div class="panel">
+                    <h2>Player Reports</h2>
+                    <p class="muted">Coming soon.</p>
+                </div>
+
+            </section>
+
+            <section id="view-servers" hidden>
+
+                <h1 class="page-heading">Servers</h1>
+
+                <div class="panel">
+                    <h2>Server Management</h2>
+                    <p class="muted">Coming soon.</p>
+                </div>
+
+            </section>
+
+            <section id="view-news" hidden>
+
+                <h1 class="page-heading">
+                    Announcements
+                </h1>
+
+                <div class="panel">
+                    <h2>Game Announcements</h2>
+                    <p class="muted">Coming soon.</p>
+                </div>
+
+            </section>
+
+            <section id="view-audit" hidden>
+
+                <h1 class="page-heading">Audit Logs</h1>
+
+                <div class="panel">
+
+                    <h2>Administration History</h2>
+
+                    <p class="muted">
+                        Ban history is available in Bans.
+                        Full audit logging is coming soon.
+                    </p>
+
+                    <button data-open="bans">
+                        VIEW BAN HISTORY
+                    </button>
+
+                </div>
+
+            </section>
+
+            <section id="view-settings" hidden>
+
+                <h1 class="page-heading">Settings</h1>
+
+                <div class="panel">
+
+                    <h2>Security Settings</h2>
+
+                    <p>Access level: OWNER</p>
+
+                    <p>Passkey verification: Required</p>
+
+                    <p>Verification duration: 30 minutes</p>
+
+                    <p>Admin Center version: 0.0.7</p>
+
+                    <button id="lockSession"
+                            class="secondary">
+                        LOCK ADMIN SESSION
+                    </button>
+
+                </div>
+
+            </section>
+
+            <p id="adminMessage"
+               class="message"
+               role="status"
+               aria-live="polite"></p>
+
+        </div>
+
+        <footer>
+            © 2026 ShadowDev | Admin Center v0.0.7
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- BAN DIALOG -->
+
+<dialog id="banDialog">
+
+    <h2>BAN PLAYER</h2>
+
+    <p id="banTarget"></p>
+
+    <label for="banDuration">Duration</label>
+
+    <select id="banDuration">
+
+        <option value="1h">1 hour</option>
+        <option value="24h">24 hours</option>
+        <option value="7d">7 days</option>
+        <option value="30d">30 days</option>
+        <option value="permanent">Permanent</option>
+
+    </select>
+
+    <label for="banReason">Reason</label>
+
+    <textarea id="banReason"
+              maxlength="500"
+              placeholder="Enter ban reason..."></textarea>
+
+    <button id="confirmBan" class="full danger">
+        CONFIRM BAN
     </button>
 
-    <p class="note">
-
-        OWNER access requires a separate
-        passkey verification.
-
-    </p>
-
-</section>
-
-
-<!-- SECOND AUTHENTICATION FACTOR -->
-
-<section id="gate"
-         class="panel auth"
-         hidden>
-
-    <h1>OWNER SECURITY</h1>
-
-    <p id="gateText">
-
-        Checking your account...
-
-    </p>
-
-
-    <!-- INITIAL PASSKEY REGISTRATION -->
-
-    <div id="setup" hidden>
-
-        <label for="secret">
-
-            One-time setup secret
-
-        </label>
-
-        <input id="secret"
-               type="password"
-               autocomplete="off"
-               maxlength="256">
-
-        <button id="register"
-                type="button">
-
-            CREATE OWNER PASSKEY
-
-        </button>
-
-        <p class="note">
-
-            Only needed for the initial enrollment.
-
-        </p>
-
-    </div>
-
-
-    <!-- PASSKEY VERIFICATION -->
-
-    <div id="verify" hidden>
-
-        <button id="authenticate"
-                type="button">
-
-            VERIFY WITH PASSKEY
-
-        </button>
-
-        <p class="note">
-
-            Use Face ID, Touch ID,
-            Windows Hello or a security key.
-
-        </p>
-
-    </div>
-
-
-    <button id="retry"
-            class="secondary"
-            type="button">
-
-        CHECK STATUS
-
+    <button id="cancelBan" class="full secondary">
+        CANCEL
     </button>
 
-    <button id="cancel"
-            class="logout"
-            type="button">
+    <p id="dialogMessage"
+       class="message"
+       role="status"></p>
 
-        SIGN OUT
-
-    </button>
-
-</section>
-
-
-<!-- VERIFIED OWNER DASHBOARD -->
-
-<section id="dashboard" hidden>
-
-    <h1>ADMIN DASHBOARD</h1>
-
-    <p>
-
-        Rank:
-        <span class="role">OWNER</span>
-
-    </p>
-
-    <p id="expiry"></p>
-
-
-    <div class="grid">
-
-        <div class="panel">
-
-            <h3>PLAYERS</h3>
-
-            <p>Coming soon</p>
-
-        </div>
-
-        <div class="panel">
-
-            <h3>REPORTS</h3>
-
-            <p>Coming soon</p>
-
-        </div>
-
-        <div class="panel">
-
-            <h3>BANS</h3>
-
-            <p>Coming soon</p>
-
-        </div>
-
-        <div class="panel">
-
-            <h3>SERVERS</h3>
-
-            <p>Coming soon</p>
-
-        </div>
-
-        <div class="panel">
-
-            <h3>ADMIN ROLES</h3>
-
-            <p>Coming soon</p>
-
-        </div>
-
-        <div class="panel">
-
-            <h3>ANNOUNCEMENTS</h3>
-
-            <p>Coming soon</p>
-
-        </div>
-
-        <div class="panel">
-
-            <h3>AUDIT LOGS</h3>
-
-            <p>Coming soon</p>
-
-        </div>
-
-        <div class="panel">
-
-            <h3>GAME SETTINGS</h3>
-
-            <p>Coming soon</p>
-
-        </div>
-
-    </div>
-
-
-    <button id="logout"
-            class="logout"
-            type="button">
-
-        LOG OUT
-
-    </button>
-
-</section>
-
-
-<p id="message"
-   role="status"
-   aria-live="polite">
-</p>
-
-</main>
-
-
-<footer>
-
-    © 2026 ShadowDevs |
-    Admin Center v0.0.5
-
-</footer>
+</dialog>
 
 
 <script>
 
+"use strict";
 
 const SUPABASE_URL =
-
     "https://isktvbehzjktseinsyza.supabase.co";
 
-
 const KEY =
-
     "sb_publishable_uf1pUP6itzEg15FJc8ciKw_M0r5MMHX";
 
-
-const ADMIN =
-
+const ADMIN_URL =
     "https://shadowdev74.github.io/ShadowDev-s-Shooter-Admin/";
 
+const PAGE_SIZE = 100;
 
 const $ = id => document.getElementById(id);
 
-
-let busy = false;
-
-let expires = 0;
-
 let client;
+let busy = false;
+let expires = 0;
+let currentPage = "overview";
+let selectedPlayer = null;
+
+let playersOffset = 0;
+let bansOffset = 0;
+
+let playersCount = 0;
+let bansCount = 0;
+
+let playerQuery = "";
 
 
-// DISPLAY MESSAGES
+// MESSAGE HANDLING
 
-function message(text, ok = false) {
+function message(text, success = false) {
 
-    $("message").textContent = text;
+    let target;
 
-    $("message").className = ok
+    if (!$("dashboard").hidden) {
 
-        ? "ok"
+        target = $("adminMessage");
 
-        : "";
+    } else if (!$("gate").hidden) {
 
-}
+        target = $("gateMessage");
 
+    } else {
 
-// SWITCH PAGE
-
-function page(id) {
-
-    for (
-
-        const name of [
-            "login",
-            "gate",
-            "dashboard"
-        ]
-
-    ) {
-
-        $(name).hidden = name !== id;
-
-    }
-
-    if (id !== "dashboard") {
-
-        expires = 0;
+        target = $("loginMessage");
 
     }
 
-}
+    target.textContent = text;
 
-
-function resetCaptcha() {
-
-    try {
-
-        window.hcaptcha?.reset();
-
-    } catch {}
+    target.className =
+        success ? "message ok" : "message";
 
 }
 
 
-// PREVENT CONCURRENT UI OPERATIONS
+function clearMessages() {
+
+    for (const id of [
+        "loginMessage",
+        "gateMessage",
+        "adminMessage",
+        "dialogMessage"
+    ]) {
+
+        $(id).textContent = "";
+
+    }
+
+}
+
+
+// LOADING PROTECTION
 
 async function run(fn) {
 
@@ -557,32 +1217,113 @@ async function run(fn) {
 
     busy = true;
 
-    document.querySelectorAll("button,input")
-        .forEach(e => e.disabled = true);
+    document.querySelectorAll("button")
+        .forEach(b => b.disabled = true);
 
     try {
 
         await fn();
 
-    } catch (e) {
+    } catch (error) {
 
         message(
-            e.message || "Operation failed."
+            error.message || "Operation failed."
         );
+
+        if ($("banDialog").open) {
+
+            $("dialogMessage").textContent =
+                error.message;
+
+        }
 
     } finally {
 
         busy = false;
 
-        document.querySelectorAll("button,input")
-            .forEach(e => e.disabled = false);
+        document.querySelectorAll("button")
+            .forEach(b => b.disabled = false);
+
+        updatePagination();
 
     }
 
 }
 
 
-// CONNECT TO OWNER SECURITY
+// CLEAR ADMIN DATA
+
+function clearAdminData() {
+
+    $("playersBody").replaceChildren();
+
+    $("bansBody").replaceChildren();
+
+    $("recentActivity").replaceChildren();
+
+    $("playerCount").textContent = "—";
+
+    $("banCount").textContent = "—";
+
+    $("ownerName").textContent = "";
+
+    $("playerSearch").value = "";
+
+    $("banReason").value = "";
+
+    $("secret").value = "";
+
+    $("banTarget").textContent = "";
+
+    selectedPlayer = null;
+
+    playersOffset = 0;
+
+    bansOffset = 0;
+
+    playersCount = 0;
+
+    bansCount = 0;
+
+    playerQuery = "";
+
+    if ($("banDialog").open) {
+
+        $("banDialog").close();
+
+    }
+
+}
+
+
+// SWITCH AUTHENTICATION SCREEN
+
+function screen(name) {
+
+    $("authScreen").hidden =
+        name === "dashboard";
+
+    $("dashboard").hidden =
+        name !== "dashboard";
+
+    $("login").hidden =
+        name !== "login";
+
+    $("gate").hidden =
+        name !== "gate";
+
+    if (name !== "dashboard") {
+
+        expires = 0;
+
+        clearAdminData();
+
+    }
+
+}
+
+
+// OWNER SECURITY API
 
 async function api(action, extra = {}) {
 
@@ -597,57 +1338,47 @@ async function api(action, extra = {}) {
 
     }
 
-    const res = await fetch(
+    const response = await fetch(
 
         SUPABASE_URL +
-            "/functions/v1/owner-security",
+        "/functions/v1/owner-security",
 
         {
-
             method: "POST",
-
             cache: "no-store",
 
             headers: {
 
-                "Content-Type":
-                    "application/json",
+                "Content-Type": "application/json",
 
                 "apikey": KEY,
 
                 "Authorization":
-
                     "Bearer " +
                     data.session.access_token
 
             },
 
-            body:
-
-                JSON.stringify({
-
-                    action,
-
-                    ...extra
-
-                })
+            body: JSON.stringify({
+                action,
+                ...extra
+            })
 
         }
 
     );
 
-    const result = await res.json()
+    const result = await response.json()
         .catch(() => ({}));
 
-    if (!res.ok) {
+    if (!response.ok) {
 
         throw new Error(
 
             result.error ||
-
             result.message ||
-
-            "Owner Security error: " + res.status
+            "Owner Security error: " +
+            response.status
 
         );
 
@@ -658,9 +1389,9 @@ async function api(action, extra = {}) {
 }
 
 
-// VERIFY OWNER AND SECOND FACTOR STATUS
+// CHECK OWNER SECURITY STATUS
 
-async function status() {
+async function status(loadDashboard = true) {
 
     try {
 
@@ -671,9 +1402,9 @@ async function status() {
 
         if (!data.session) {
 
-            page("login");
+            screen("login");
 
-            return;
+            return false;
 
         }
 
@@ -683,46 +1414,50 @@ async function status() {
 
             result.verified === true &&
 
-            Date.parse(result.expiresAt) > Date.now()
+            Date.parse(result.expiresAt) >
+            Date.now()
 
         ) {
+
+            const wasLocked =
+                $("dashboard").hidden;
 
             expires =
                 Date.parse(result.expiresAt);
 
+            screen("dashboard");
+
+            $("ownerName").textContent =
+
+                data.session.user.user_metadata?.nickname ||
+
+                data.session.user.user_metadata?.user_name ||
+
+                "Owner";
+
             $("expiry").textContent =
 
-                "Passkey verified until " +
+                "Verified until " +
 
                 new Date(expires).toLocaleTimeString();
 
-            page("dashboard");
+            if (wasLocked && loadDashboard) {
 
-            message(
+                await openPage("overview");
 
-                "ACCESS GRANTED",
+            }
 
-                true
-
-            );
-
-            return;
+            return true;
 
         }
 
-
-        page("gate");
-
+        screen("gate");
 
         $("setup").hidden =
-
             result.registered !== false;
 
-
         $("verify").hidden =
-
             result.registered !== true;
-
 
         $("gateText").textContent =
 
@@ -732,29 +1467,84 @@ async function status() {
 
                 : "Register your separate owner passkey.";
 
+        return false;
 
-        message("");
+    } catch (error) {
 
-    } catch (e) {
-
-        page("gate");
+        screen("gate");
 
         $("setup").hidden = true;
 
         $("verify").hidden = true;
 
         $("gateText").textContent =
-
             "Access locked.";
 
-        message(e.message);
+        message(error.message);
+
+        return false;
 
     }
 
 }
 
 
-// BROWSER PASSKEY SUPPORT
+// PROTECTED DATABASE OPERATIONS
+
+async function rpc(name, args = {}) {
+
+    if (
+
+        $("dashboard").hidden ||
+
+        Date.now() >= expires
+
+    ) {
+
+        await status(false);
+
+        throw new Error(
+            "Owner verification required."
+        );
+
+    }
+
+    const { data: verified, error: verifyError } =
+        await client.rpc("is_verified_owner");
+
+    if (verifyError || verified !== true) {
+
+        await status(false);
+
+        throw new Error(
+            "Owner verification required."
+        );
+
+    }
+
+    const { data, error } =
+        await client.rpc(name, args);
+
+    if (error) {
+
+        throw new Error(error.message);
+
+    }
+
+    if ($("dashboard").hidden) {
+
+        throw new Error(
+            "Admin session locked."
+        );
+
+    }
+
+    return data;
+
+}
+
+
+// PASSKEY SUPPORT
 
 function passkey() {
 
@@ -769,9 +1559,7 @@ function passkey() {
     ) {
 
         throw new Error(
-
-            "Open this HTTPS page in a WebAuthn-compatible browser."
-
+            "WebAuthn is unavailable in this browser."
         );
 
     }
@@ -781,13 +1569,24 @@ function passkey() {
 }
 
 
-// REVOKE SESSION AND SIGN OUT
+// CAPTCHA
+
+function resetCaptcha() {
+
+    try {
+
+        window.hcaptcha?.reset();
+
+    } catch {}
+
+}
+
+
+// LOGOUT
 
 async function logout() {
 
-    page("login");
-
-    $("secret").value = "";
+    screen("login");
 
     try {
 
@@ -796,16 +1595,13 @@ async function logout() {
     } catch {}
 
     const { error } =
-
         await client.auth.signOut({
-
             scope: "local"
-
         });
 
     if (error) {
 
-        page("gate");
+        screen("gate");
 
         $("setup").hidden = true;
 
@@ -819,18 +1615,633 @@ async function logout() {
 
     resetCaptcha();
 
-    message(
+    clearMessages();
 
-        "Signed out.",
-
-        true
-
-    );
+    message("Signed out.", true);
 
 }
 
 
-// INITIALIZE SUPABASE
+// SAFE TABLE RENDERING
+
+function cell(row, value, className = "") {
+
+    const td = document.createElement("td");
+
+    td.textContent = String(value ?? "");
+
+    td.className = className;
+
+    row.appendChild(td);
+
+    return td;
+
+}
+
+
+function actionButton(label, fn, danger = false) {
+
+    const button =
+        document.createElement("button");
+
+    button.textContent = label;
+
+    button.className =
+
+        "small" +
+
+        (danger ? " danger" : " secondary");
+
+    button.onclick = fn;
+
+    return button;
+
+}
+
+
+function date(value) {
+
+    return value
+
+        ? new Date(value).toLocaleString()
+
+        : "—";
+
+}
+
+
+// OVERVIEW
+
+async function loadOverview() {
+
+    const players = await rpc(
+        "admin_get_players",
+        {
+            p_search: "",
+            p_offset: 0
+        }
+    );
+
+    const bans = await rpc(
+        "admin_get_bans",
+        {
+            p_offset: 0
+        }
+    );
+
+    $("playerCount").textContent =
+
+        players.length === PAGE_SIZE
+
+            ? PAGE_SIZE + "+"
+
+            : players.length;
+
+    const active = bans.filter(
+
+        ban => ban.status === "active"
+
+    ).length;
+
+    $("banCount").textContent =
+
+        bans.length === PAGE_SIZE
+
+            ? active + "+"
+
+            : active;
+
+    const recent = $("recentActivity");
+
+    recent.replaceChildren();
+
+    if (!bans.length) {
+
+        recent.textContent =
+            "No ban activity recorded.";
+
+        return;
+
+    }
+
+    for (const ban of bans.slice(0, 5)) {
+
+        const entry =
+            document.createElement("p");
+
+        entry.textContent =
+
+            ban.nickname +
+
+            " — " +
+
+            ban.status.toUpperCase() +
+
+            " — " +
+
+            ban.reason +
+
+            " — " +
+
+            date(ban.created_at);
+
+        recent.appendChild(entry);
+
+    }
+
+}
+
+
+// PLAYER MANAGEMENT
+
+async function loadPlayers() {
+
+    $("playersBody").replaceChildren();
+
+    const players = await rpc(
+
+        "admin_get_players",
+
+        {
+            p_search: playerQuery,
+            p_offset: playersOffset
+        }
+
+    );
+
+    playersCount = players.length;
+
+    $("playersEmpty").hidden =
+        players.length !== 0;
+
+    for (const player of players) {
+
+        const row =
+            document.createElement("tr");
+
+        cell(row, player.nickname);
+
+        cell(row, player.user_id, "uid");
+
+        cell(
+
+            row,
+
+            player.role.toUpperCase(),
+
+            player.role === "owner"
+                ? "gold"
+                : ""
+
+        );
+
+        cell(row, date(player.registered_at));
+
+        cell(
+
+            row,
+
+            player.banned
+                ? "BANNED"
+                : "ACTIVE",
+
+            player.banned
+                ? "danger-text"
+                : "success"
+
+        );
+
+        const actions = cell(row, "");
+
+        if (player.role === "owner") {
+
+            actions.textContent = "PROTECTED";
+
+            actions.className = "gold";
+
+        } else if (player.banned) {
+
+            actions.appendChild(
+
+                actionButton(
+
+                    "UNBAN",
+
+                    () => unban(player)
+
+                )
+
+            );
+
+        } else {
+
+            actions.appendChild(
+
+                actionButton(
+
+                    "BAN",
+
+                    () => openBan(player),
+
+                    true
+
+                )
+
+            );
+
+        }
+
+        $("playersBody").appendChild(row);
+
+    }
+
+    message(
+        players.length + " player(s) loaded.",
+        true
+    );
+
+    updatePagination();
+
+}
+
+
+// BAN HISTORY
+
+async function loadBans() {
+
+    $("bansBody").replaceChildren();
+
+    const bans = await rpc(
+
+        "admin_get_bans",
+
+        {
+            p_offset: bansOffset
+        }
+
+    );
+
+    bansCount = bans.length;
+
+    $("bansEmpty").hidden =
+        bans.length !== 0;
+
+    for (const ban of bans) {
+
+        const row =
+            document.createElement("tr");
+
+        cell(row, ban.nickname);
+
+        cell(row, ban.reason);
+
+        cell(row, date(ban.created_at));
+
+        cell(
+
+            row,
+
+            ban.expires_at
+
+                ? date(ban.expires_at)
+
+                : "PERMANENT"
+
+        );
+
+        cell(
+
+            row,
+
+            ban.status.toUpperCase(),
+
+            ban.status === "active"
+
+                ? "danger-text"
+
+                : "muted"
+
+        );
+
+        const actions = cell(row, "");
+
+        if (ban.status === "active") {
+
+            actions.appendChild(
+
+                actionButton(
+
+                    "UNBAN",
+
+                    () => unban(ban)
+
+                )
+
+            );
+
+        } else {
+
+            actions.textContent = "—";
+
+        }
+
+        $("bansBody").appendChild(row);
+
+    }
+
+    message(
+        bans.length + " ban record(s) loaded.",
+        true
+    );
+
+    updatePagination();
+
+}
+
+
+// PAGINATION
+
+function updatePagination() {
+
+    $("playersPage").textContent =
+
+        Math.floor(playersOffset / PAGE_SIZE) + 1;
+
+    $("bansPage").textContent =
+
+        Math.floor(bansOffset / PAGE_SIZE) + 1;
+
+    $("playersPrev").disabled =
+
+        busy || playersOffset === 0;
+
+    $("playersNext").disabled =
+
+        busy || playersCount < PAGE_SIZE;
+
+    $("bansPrev").disabled =
+
+        busy || bansOffset === 0;
+
+    $("bansNext").disabled =
+
+        busy || bansCount < PAGE_SIZE;
+
+}
+
+
+// NAVIGATION
+
+async function openPage(name) {
+
+    if ($("dashboard").hidden) return;
+
+    const pages = [
+
+        "overview",
+        "players",
+        "bans",
+        "reports",
+        "servers",
+        "news",
+        "audit",
+        "settings"
+
+    ];
+
+    if (!pages.includes(name)) return;
+
+    currentPage = name;
+
+    for (const page of pages) {
+
+        $("view-" + page).hidden =
+            page !== name;
+
+    }
+
+    document.querySelectorAll("[data-page]")
+
+        .forEach(button => {
+
+            button.classList.toggle(
+
+                "selected",
+
+                button.dataset.page === name
+
+            );
+
+        });
+
+    $("adminMessage").textContent = "";
+
+    if (name === "overview") {
+
+        await loadOverview();
+
+    } else if (name === "players") {
+
+        await loadPlayers();
+
+    } else if (name === "bans") {
+
+        await loadBans();
+
+    }
+
+}
+
+
+// OPEN BAN DIALOG
+
+function openBan(player) {
+
+    if (
+
+        busy ||
+
+        $("dashboard").hidden ||
+
+        player.role === "owner"
+
+    ) return;
+
+    selectedPlayer = player;
+
+    $("banTarget").textContent =
+
+        player.nickname +
+
+        " — " +
+
+        player.user_id;
+
+    $("banDuration").value = "24h";
+
+    $("banReason").value = "";
+
+    $("dialogMessage").textContent = "";
+
+    $("banDialog").showModal();
+
+}
+
+
+// CONFIRM BAN
+
+$("confirmBan").onclick = () => run(async () => {
+
+    if (!selectedPlayer) {
+
+        throw new Error(
+            "Select a player first."
+        );
+
+    }
+
+    const reason =
+        $("banReason").value.trim();
+
+    const duration =
+        $("banDuration").value;
+
+    if (!reason) {
+
+        throw new Error(
+            "A ban reason is required."
+        );
+
+    }
+
+    if (duration === "permanent") {
+
+        if (!window.confirm(
+
+            "Permanently ban " +
+
+            selectedPlayer.nickname +
+
+            "?"
+
+        )) return;
+
+    }
+
+    await rpc(
+
+        "admin_ban_player",
+
+        {
+
+            p_user_id: selectedPlayer.user_id,
+
+            p_reason: reason,
+
+            p_duration: duration
+
+        }
+
+    );
+
+    $("banDialog").close();
+
+    selectedPlayer = null;
+
+    message("Player banned successfully.", true);
+
+    try {
+
+        await openPage(currentPage);
+
+    } catch {
+
+        message(
+            "Ban saved, but refreshing the list failed."
+        );
+
+    }
+
+});
+
+
+// CANCEL BAN
+
+$("cancelBan").onclick = () => {
+
+    selectedPlayer = null;
+
+    $("banDialog").close();
+
+};
+
+$("banDialog").addEventListener(
+    "close",
+    () => {
+        selectedPlayer = null;
+        $("banReason").value = "";
+    }
+);
+
+
+// UNBAN PLAYER
+
+function unban(player) {
+
+    if (busy || $("dashboard").hidden) return;
+
+    if (!window.confirm(
+
+        "Unban " +
+
+        player.nickname +
+
+        "?"
+
+    )) return;
+
+    run(async () => {
+
+        const count = await rpc(
+
+            "admin_unban_player",
+
+            {
+                p_user_id: player.user_id
+            }
+
+        );
+
+        try {
+
+            await openPage(currentPage);
+
+            message(
+
+                count > 0
+
+                    ? "Player unbanned successfully."
+
+                    : "No active ban found.",
+
+                true
+
+            );
+
+        } catch {
+
+            message(
+                "Unban request completed, but refreshing failed."
+            );
+
+        }
+
+    });
+
+}
+
+
+// INITIALIZE APPLICATION
 
 try {
 
@@ -871,28 +2282,25 @@ try {
     );
 
 
-    // EMAIL AND PASSWORD LOGIN
+    // PASSWORD LOGIN
 
-    $("loginForm").onsubmit = e => {
+    $("loginForm").onsubmit = event => {
 
-        e.preventDefault();
+        event.preventDefault();
 
         run(async () => {
 
-            message("");
+            clearMessages();
 
             try {
 
                 const captchaToken =
-
                     window.hcaptcha?.getResponse();
 
                 if (!captchaToken) {
 
                     throw new Error(
-
                         "Complete the CAPTCHA first."
-
                     );
 
                 }
@@ -908,9 +2316,7 @@ try {
                             $("password").value,
 
                         options: {
-
                             captchaToken
-
                         }
 
                     });
@@ -934,154 +2340,287 @@ try {
 
     // GITHUB LOGIN
 
-    $("github").onclick = () =>
+    $("github").onclick = () => run(async () => {
 
-        run(async () => {
+        const { error } =
 
-            const { error } =
+            await client.auth.signInWithOAuth({
 
-                await client.auth.signInWithOAuth({
+                provider: "github",
 
-                    provider: "github",
+                options: {
 
-                    options: {
+                    redirectTo: ADMIN_URL
 
-                        redirectTo: ADMIN
+                }
 
-                    }
+            });
 
-                });
+        if (error) throw error;
 
-            if (error) throw error;
-
-        });
+    });
 
 
-    // CREATE OWNER PASSKEY
+    // REGISTER OWNER PASSKEY
 
-    $("register").onclick = () =>
+    $("register").onclick = () => run(async () => {
 
-        run(async () => {
+        const webauthn = passkey();
 
-            const webauthn = passkey();
+        const setupSecret = $("secret").value;
 
-            const setupSecret =
+        $("secret").value = "";
 
-                $("secret").value;
+        const { options, challengeId } =
 
-            $("secret").value = "";
-
-            const {
-
-                options,
-
-                challengeId
-
-            } = await api(
+            await api(
 
                 "register-options",
 
                 {
-
                     setupSecret
-
                 }
 
             );
 
-            const credential =
+        const credential =
 
-                await webauthn.startRegistration({
+            await webauthn.startRegistration({
 
-                    optionsJSON: options
+                optionsJSON: options
 
-                });
+            });
 
-            await api(
+        await api(
 
-                "register-verify",
+            "register-verify",
 
-                {
+            {
 
-                    challengeId,
+                challengeId,
 
-                    credential
+                credential
 
-                }
+            }
 
-            );
+        );
 
-            await status();
+        await status();
 
-            message(
+        message(
 
-                "Owner passkey created. Now verify it.",
+            "Owner passkey created. Now verify it.",
 
-                true
+            true
 
-            );
+        );
 
-        });
-
-
-    // VERIFY OWNER PASSKEY
-
-    $("authenticate").onclick = () =>
-
-        run(async () => {
-
-            const webauthn = passkey();
-
-            const {
-
-                options,
-
-                challengeId
-
-            } = await api("auth-options");
-
-            const credential =
-
-                await webauthn.startAuthentication({
-
-                    optionsJSON: options
-
-                });
-
-            await api(
-
-                "auth-verify",
-
-                {
-
-                    challengeId,
-
-                    credential
-
-                }
-
-            );
-
-            await status();
-
-        });
+    });
 
 
-    // STATUS AND LOGOUT BUTTONS
+    // AUTHENTICATE OWNER PASSKEY
+
+    $("authenticate").onclick = () => run(async () => {
+
+        const webauthn = passkey();
+
+        const { options, challengeId } =
+
+            await api("auth-options");
+
+        const credential =
+
+            await webauthn.startAuthentication({
+
+                optionsJSON: options
+
+            });
+
+        await api(
+
+            "auth-verify",
+
+            {
+
+                challengeId,
+
+                credential
+
+            }
+
+        );
+
+        await status();
+
+    });
+
+
+    // SECURITY BUTTONS
 
     $("retry").onclick =
 
         () => run(status);
 
-
     $("cancel").onclick =
+
+        () => run(logout);
 
     $("logout").onclick =
 
         () => run(logout);
 
 
-    // SESSION STATE
+    $("lockSession").onclick =
+
+        () => run(async () => {
+
+            await api("revoke");
+
+            screen("gate");
+
+            await status(false);
+
+            message(
+                "Admin session locked.",
+                true
+            );
+
+        });
+
+
+    // SIDEBAR NAVIGATION
+
+    document.querySelectorAll("[data-page]")
+
+        .forEach(button => {
+
+            button.onclick = () => run(
+
+                () => openPage(button.dataset.page)
+
+            );
+
+        });
+
+
+    document.querySelectorAll("[data-open]")
+
+        .forEach(button => {
+
+            button.onclick = () => run(
+
+                () => openPage(button.dataset.open)
+
+            );
+
+        });
+
+
+    // SEARCH
+
+    $("searchPlayers").onclick =
+
+        () => run(async () => {
+
+            playersOffset = 0;
+
+            playerQuery =
+                $("playerSearch").value.trim();
+
+            await loadPlayers();
+
+        });
+
+
+    $("playerSearch").onkeydown = event => {
+
+        if (event.key === "Enter") {
+
+            $("searchPlayers").click();
+
+        }
+
+    };
+
+
+    // BAN REFRESH
+
+    $("refreshBans").onclick =
+
+        () => run(async () => {
+
+            bansOffset = 0;
+
+            await loadBans();
+
+        });
+
+
+    // PLAYER PAGINATION
+
+    $("playersPrev").onclick =
+
+        () => run(async () => {
+
+            playersOffset = Math.max(
+
+                0,
+
+                playersOffset - PAGE_SIZE
+
+            );
+
+            await loadPlayers();
+
+        });
+
+
+    $("playersNext").onclick =
+
+        () => run(async () => {
+
+            if (playersCount < PAGE_SIZE) return;
+
+            playersOffset += PAGE_SIZE;
+
+            await loadPlayers();
+
+        });
+
+
+    // BAN PAGINATION
+
+    $("bansPrev").onclick =
+
+        () => run(async () => {
+
+            bansOffset = Math.max(
+
+                0,
+
+                bansOffset - PAGE_SIZE
+
+            );
+
+            await loadBans();
+
+        });
+
+
+    $("bansNext").onclick =
+
+        () => run(async () => {
+
+            if (bansCount < PAGE_SIZE) return;
+
+            bansOffset += PAGE_SIZE;
+
+            await loadBans();
+
+        });
+
+
+    // AUTHENTICATION STATE
 
     client.auth.onAuthStateChange(
 
@@ -1095,7 +2634,108 @@ try {
 
             ) {
 
-                page("login");
+                screen("login");
+
+            }
+
+        }
+
+    );
+
+
+    // SESSION COUNTDOWN
+
+    setInterval(() => {
+
+        if ($("dashboard").hidden) return;
+
+        const remaining =
+
+            Math.max(
+
+                0,
+
+                Math.ceil(
+                    (expires - Date.now()) / 1000
+                )
+
+            );
+
+        const minutes =
+            Math.floor(remaining / 60);
+
+        const seconds =
+            remaining % 60;
+
+        $("countdown").textContent =
+
+            "Verification expires in " +
+
+            minutes +
+
+            ":" +
+
+            String(seconds).padStart(2, "0");
+
+        if (remaining === 0) {
+
+            screen("gate");
+
+            $("setup").hidden = true;
+
+            $("verify").hidden = false;
+
+            $("gateText").textContent =
+
+                "Verification expired. Verify again.";
+
+            message(
+                "Passkey verification has expired."
+            );
+
+        }
+
+    }, 1000);
+
+
+    // PERIODIC SECURITY CHECK
+
+    setInterval(() => {
+
+        if (
+
+            !$("dashboard").hidden &&
+
+            !busy
+
+        ) {
+
+            run(() => status(false));
+
+        }
+
+    }, 30000);
+
+
+    // RECHECK AFTER RETURNING TO THE PAGE
+
+    document.addEventListener(
+
+        "visibilitychange",
+
+        () => {
+
+            if (
+
+                !document.hidden &&
+
+                !$("dashboard").hidden &&
+
+                !busy
+
+            ) {
+
+                run(() => status(false));
 
             }
 
@@ -1118,7 +2758,6 @@ try {
 
             .get("error_description");
 
-
     if (callbackError) {
 
         message(callbackError);
@@ -1126,96 +2765,24 @@ try {
     }
 
 
+    // START APPLICATION
+
     run(status);
 
 
-    // LOCK DASHBOARD AFTER EXPIRY
+} catch (error) {
 
-    setInterval(() => {
-
-        if (
-
-            !$("dashboard").hidden &&
-
-            Date.now() >= expires
-
-        ) {
-
-            page("gate");
-
-            $("setup").hidden = true;
-
-            $("verify").hidden = false;
-
-            $("gateText").textContent =
-
-                "Verification expired. Verify again.";
-
-            message(
-
-                "Passkey verification has expired."
-
-            );
-
-        }
-
-    }, 1000);
-
-
-    // PERIODIC SERVER-SIDE STATUS CHECK
-
-    setInterval(() => {
-
-        if (
-
-            !$("dashboard").hidden &&
-
-            !busy
-
-        ) {
-
-            run(status);
-
-        }
-
-    }, 30000);
-
-
-    document.addEventListener(
-
-        "visibilitychange",
-
-        () => {
-
-            if (
-
-                !document.hidden &&
-
-                !$("dashboard").hidden &&
-
-                !busy
-
-            ) {
-
-                run(status);
-
-            }
-
-        }
-
-    );
-
-
-} catch (e) {
-
-    message(e.message);
+    message(error.message);
 
     document.querySelectorAll("button")
 
-        .forEach(e => e.disabled = true);
+        .forEach(button => {
+
+            button.disabled = true;
+
+        });
 
 }
-
 
 </script>
 
