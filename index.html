@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ShadowDevs Admin Center</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #09060F;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #170D25;
+    padding: 22px;
+    border-bottom: 2px solid #842BC7;
+    color: #B65CFF;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.login-box {
+    width: 90%;
+    max-width: 420px;
+    margin: 70px auto;
+    background: #170D25;
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid #842BC7;
+}
+
+h1, h2 {
+    color: #B65CFF;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin: 8px 0;
+    background: #09060F;
+    border: 1px solid #553377;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #842BC7;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #B65CFF;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+#message {
+    color: #FF7777;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+#dashboard {
+    padding: 25px;
+}
+
+.role {
+    color: #FFD000;
+    font-weight: bold;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(200px, 1fr)
+    );
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.panel {
+    background: #170D25;
+    border: 1px solid #553377;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.panel h3 {
+    color: #B65CFF;
+}
+
+.panel p {
+    color: #AAAAAA;
+}
+
+.logout {
+    background: #A52D45;
+    max-width: 200px;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: #888888;
+    font-size: 13px;
+}
+
+[hidden] {
+    display: none !important;
+}
+</style>
+</head>
+
+<body>
+
+<header>SHADOWDEVS ADMIN CENTER</header>
+
+<section class="login-box" id="loginBox">
+
+    <h1>ADMIN LOGIN</h1>
+    <p>Authorized personnel only.</p>
+
+    <form id="loginForm">
+
+        <input
+            id="email"
+            type="email"
+            placeholder="Email address"
+            autocomplete="username"
+            required
+        >
+
+        <input
+            id="password"
+            type="password"
+            placeholder="Password"
+            autocomplete="current-password"
+            required
+        >
+
+        <div
+            class="h-captcha"
+            data-sitekey="cdd23618-dc96-4198-8b50-e3b23ed2fb06"
+            data-theme="dark"
+        ></div>
+
+        <button id="loginButton" type="submit">
+            SECURE LOGIN
+        </button>
+
+    </form>
+
+    <p id="message" role="status"></p>
+
+</section>
+
+<section id="dashboard" hidden>
+
+    <h1>ADMIN DASHBOARD</h1>
+
+    <p id="welcome"></p>
+    <p>Rank: <span class="role" id="role"></span></p>
+
+    <div class="grid">
+
+        <div class="panel">
+            <h3>PLAYERS</h3>
+            <p>Player management — Coming soon</p>
+        </div>
+
+        <div class="panel">
+            <h3>REPORTS</h3>
+            <p>Player reports — Coming soon</p>
+        </div>
+
+        <div class="panel">
+            <h3>BANS</h3>
+            <p>Ban management — Coming soon</p>
+        </div>
+
+        <div class="panel">
+            <h3>SERVERS</h3>
+            <p>Server management — Coming soon</p>
+        </div>
+
+        <div class="panel">
+            <h3>ADMIN ROLES</h3>
+            <p>Permission management — Coming soon</p>
+        </div>
+
+        <div class="panel">
+            <h3>ANNOUNCEMENTS</h3>
+            <p>Game announcements — Coming soon</p>
+        </div>
+
+        <div class="panel">
+            <h3>AUDIT LOGS</h3>
+            <p>Administration history — Coming soon</p>
+        </div>
+
+        <div class="panel">
+            <h3>GAME SETTINGS</h3>
+            <p>Game configuration — Coming soon</p>
+        </div>
+
+    </div>
+
+    <button class="logout" id="logoutButton">
+        LOG OUT
+    </button>
+
+</section>
+
+<footer>
+    © 2026 ShadowDevs |
+    Admin Center v0.0.1
+</footer>
+
+<script>
+
+const client = supabase.createClient(
+    "https://isktvbehzjktseinsyza.supabase.co",
+    "sb_publishable_uf1pUP6itzEg15FJc8ciKw_M0r5MMHX",
+    {
+        auth: {
+            persistSession: false,
+            autoRefreshToken: true,
+            detectSessionInUrl: false
+        }
+    }
+);
+
+const loginBox = document.getElementById("loginBox");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+const loginButton = document.getElementById("loginButton");
+
+const allowedRoles = ["admin", "owner", "moderator"];
+
+document.getElementById("loginForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+    message.textContent = "";
+    loginButton.disabled = true;
+
+    try {
+
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        const captchaToken = window.hcaptcha?.getResponse();
+
+        if (!captchaToken) {
+            throw new Error("Please complete the CAPTCHA.");
+        }
+
+        const { data, error } =
+            await client.auth.signInWithPassword({
+                email,
+                password,
+                options: {
+                    captchaToken
+                }
+            });
+
+        if (error) {
+            throw error;
+        }
+
+        const { data: roleData, error: roleError } =
+            await client
+                .from("user_roles")
+                .select("role")
+                .eq("user_id", data.user.id)
+                .maybeSingle();
+
+        if (roleError) {
+            throw new Error("Unable to verify permissions.");
+        }
+
+        const role = roleData?.role || "player";
+
+        if (!allowedRoles.includes(role)) {
+            throw new Error(
+                "ACCESS DENIED: Administrator permissions required."
+            );
+        }
+
+        document.getElementById("welcome").textContent =
+            "Welcome, " +
+            (data.user.user_metadata?.nickname ||
+             data.user.user_metadata?.username ||
+             "Administrator");
+
+        document.getElementById("role").textContent =
+            role.toUpperCase();
+
+        document.getElementById("password").value = "";
+
+        loginBox.hidden = true;
+        dashboard.hidden = false;
+
+    } catch (error) {
+
+        await client.auth.signOut({ scope: "local" });
+
+        dashboard.hidden = true;
+        loginBox.hidden = false;
+
+        message.textContent = error.message;
+
+    } finally {
+
+        window.hcaptcha?.reset();
+        loginButton.disabled = false;
+
+    }
+
+});
+
+document.getElementById("logoutButton")
+.addEventListener("click", async function() {
+
+    await client.auth.signOut({ scope: "local" });
+
+    dashboard.hidden = true;
+    loginBox.hidden = false;
+
+    document.getElementById("loginForm").reset();
+    document.getElementById("welcome").textContent = "";
+    document.getElementById("role").textContent = "";
+
+    message.textContent = "";
+
+    window.hcaptcha?.reset();
+
+});
+
+</script>
+
+</body>
+</html>
