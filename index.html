@@ -89,9 +89,49 @@ button:disabled {
     border: 1px solid #b65cff;
 }
 
+.github {
+    background: #24292f;
+    border: 1px solid #666;
+}
+
+.github:hover {
+    background: #363b42;
+}
+
+.github svg {
+    width: 22px;
+    height: 22px;
+    vertical-align: middle;
+    margin-right: 10px;
+    fill: currentColor;
+}
+
+.separator {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+    color: #aaa;
+    font-size: 12px;
+}
+
+.separator::before,
+.separator::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #553377;
+}
+
 .captcha {
     overflow-x: auto;
     margin-top: 15px;
+}
+
+.hint {
+    font-size: 13px;
+    color: #aaaaaa;
+    line-height: 1.5;
 }
 
 #message {
@@ -158,6 +198,14 @@ footer {
     display: none !important;
 }
 
+@media (max-width: 420px) {
+
+    .login-box {
+        padding: 18px;
+        margin-top: 35px;
+    }
+}
+
 </style>
 </head>
 
@@ -207,11 +255,33 @@ footer {
 
     </form>
 
+    <div class="separator">
+        OR CONTINUE WITH
+    </div>
+
+    <button id="githubLogin"
+            class="github"
+            type="button">
+
+        <svg viewBox="0 0 24 24"
+             aria-hidden="true">
+            <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.28.93.1-.73.39-1.23.71-1.51-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.65 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/>
+        </svg>
+
+        SIGN IN WITH GITHUB
+
+    </button>
+
     <button id="passkeyLogin"
             class="passkey"
             type="button">
         SIGN IN WITH PASSKEY
     </button>
+
+    <p class="hint">
+        Administration permissions are required
+        for all authentication methods.
+    </p>
 
 </section>
 
@@ -296,10 +366,13 @@ footer {
 
 <footer>
     © 2026 ShadowDevs |
-    Admin Center v0.0.2
+    Admin Center v0.0.4
 </footer>
 
 <script>
+
+const ADMIN_URL =
+    "https://shadowdev74.github.io/ShadowDev-s-Shooter-Admin/";
 
 const client = supabase.createClient(
     "https://isktvbehzjktseinsyza.supabase.co",
@@ -311,9 +384,13 @@ const client = supabase.createClient(
                 passkey: true
             },
 
-            persistSession: false,
+            flowType: "pkce",
+            persistSession: true,
             autoRefreshToken: true,
-            detectSessionInUrl: false,
+            detectSessionInUrl: true,
+
+            storage: window.sessionStorage,
+
             storageKey: "shadowdevs-admin-auth"
         }
     }
@@ -359,20 +436,36 @@ function resetCaptcha() {
     } catch (error) {}
 }
 
+function getCaptchaToken() {
+
+    const token = window.hcaptcha?.getResponse();
+
+    if (!token) {
+
+        throw new Error(
+            "Please complete the CAPTCHA first."
+        );
+    }
+
+    return token;
+}
+
 function checkPasskeySupport() {
 
     if (!window.isSecureContext ||
         !window.PublicKeyCredential) {
 
         throw new Error(
-            "Passkeys require HTTPS and a compatible browser."
+            "Passkeys require a compatible browser."
         );
     }
 
-    if (typeof client.auth.signInWithPasskey !== "function" ||
-        typeof client.auth.registerPasskey !== "function") {
+    if (
+        typeof client.auth.signInWithPasskey !== "function" ||
+        typeof client.auth.registerPasskey !== "function"
+    ) {
 
-        throw new Error("Passkey API is unavailable.");
+        throw new Error("Passkey API unavailable.");
     }
 }
 
@@ -385,12 +478,15 @@ function hideDashboard() {
     $("role").textContent = "";
 }
 
+
+// ADMIN PERMISSIONS
+
 async function verifyAdmin() {
 
     const { data, error } =
         await client.auth.getUser();
 
-    if (error || !data.user) {
+    if (error || !data?.user) {
 
         throw new Error(
             "Unable to verify your account."
@@ -425,6 +521,8 @@ async function verifyAdmin() {
         "Welcome, " +
         (
             data.user.user_metadata?.nickname ||
+            data.user.user_metadata?.user_name ||
+            data.user.user_metadata?.full_name ||
             "Administrator"
         );
 
@@ -435,6 +533,7 @@ async function verifyAdmin() {
     $("loginBox").hidden = true;
     $("dashboard").hidden = false;
 }
+
 
 async function handleLoginError(error) {
 
@@ -451,6 +550,9 @@ async function handleLoginError(error) {
     showMessage(error.message);
 }
 
+
+// PASSWORD LOGIN
+
 $("loginForm").addEventListener(
     "submit",
     async function(event) {
@@ -464,15 +566,7 @@ $("loginForm").addEventListener(
 
         try {
 
-            const captchaToken =
-                window.hcaptcha?.getResponse();
-
-            if (!captchaToken) {
-
-                throw new Error(
-                    "Please complete the CAPTCHA."
-                );
-            }
+            const captchaToken = getCaptchaToken();
 
             const { error } =
                 await client.auth.signInWithPassword({
@@ -490,7 +584,10 @@ $("loginForm").addEventListener(
 
             await verifyAdmin();
 
-            showMessage("ACCESS GRANTED", true);
+            showMessage(
+                "ACCESS GRANTED",
+                true
+            );
 
         } catch (error) {
 
@@ -504,6 +601,44 @@ $("loginForm").addEventListener(
     }
 );
 
+
+// GITHUB OAUTH
+
+$("githubLogin").onclick = async function() {
+
+    if (busy) return;
+
+    setBusy(true);
+
+    showMessage(
+        "Redirecting to GitHub...",
+        true
+    );
+
+    try {
+
+        const { error } =
+            await client.auth.signInWithOAuth({
+
+                provider: "github",
+
+                options: {
+                    redirectTo: ADMIN_URL
+                }
+            });
+
+        if (error) throw error;
+
+    } catch (error) {
+
+        showMessage(error.message);
+        setBusy(false);
+    }
+};
+
+
+// PASSKEY LOGIN
+
 $("passkeyLogin").onclick = async function() {
 
     if (busy) return;
@@ -515,10 +650,21 @@ $("passkeyLogin").onclick = async function() {
 
         checkPasskeySupport();
 
-        const { error } =
-            await client.auth.signInWithPasskey();
+        const captchaToken = getCaptchaToken();
+
+        const { data, error } =
+            await client.auth.signInWithPasskey({
+
+                options: {
+                    captchaToken
+                }
+            });
 
         if (error) throw error;
+
+        if (!data?.session) {
+            throw new Error("No session created.");
+        }
 
         await verifyAdmin();
 
@@ -538,6 +684,9 @@ $("passkeyLogin").onclick = async function() {
     }
 };
 
+
+// CREATE PASSKEY
+
 $("createPasskey").onclick = async function() {
 
     if (busy) return;
@@ -552,7 +701,9 @@ $("createPasskey").onclick = async function() {
     } catch (error) {
 
         await handleLoginError(error);
+
         setBusy(false);
+
         return;
     }
 
@@ -579,6 +730,9 @@ $("createPasskey").onclick = async function() {
         setBusy(false);
     }
 };
+
+
+// LOGOUT
 
 $("logoutButton").onclick = async function() {
 
@@ -618,15 +772,74 @@ $("logoutButton").onclick = async function() {
     }
 };
 
+
+// AUTH STATE
+
 client.auth.onAuthStateChange(
     (event, session) => {
 
-        if (event === "SIGNED_OUT" || !session) {
+        if (!session || event === "SIGNED_OUT") {
 
             hideDashboard();
         }
     }
 );
+
+
+// VERIFY SESSION AFTER OAUTH REDIRECT
+
+async function initializeAdmin() {
+
+    setBusy(true);
+
+    try {
+
+        const params = new URLSearchParams(
+            window.location.search
+        );
+
+        const hashParams = new URLSearchParams(
+            window.location.hash.substring(1)
+        );
+
+        const oauthError =
+            params.get("error_description") ||
+            hashParams.get("error_description");
+
+        if (oauthError) {
+            throw new Error(oauthError);
+        }
+
+        const { data, error } =
+            await client.auth.getSession();
+
+        if (error) throw error;
+
+        if (data.session) {
+
+            await verifyAdmin();
+
+            showMessage(
+                "ACCESS GRANTED",
+                true
+            );
+
+        } else {
+
+            hideDashboard();
+        }
+
+    } catch (error) {
+
+        await handleLoginError(error);
+
+    } finally {
+
+        setBusy(false);
+    }
+}
+
+initializeAdmin();
 
 </script>
 
