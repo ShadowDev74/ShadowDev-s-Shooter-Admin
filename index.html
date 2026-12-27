@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,22 +17,32 @@
     --border: #49216c;
     --purple: #842bc7;
     --accent: #b65cff;
-    --text: #fff;
     --muted: #bdb2ca;
     --green: #8deba2;
     --red: #ff7777;
     --gold: #ffd000;
 }
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
 body {
     margin: 0;
     background: var(--bg);
-    color: var(--text);
+    color: white;
     font-family: Arial, sans-serif;
     line-height: 1.5;
 }
-button, input, select, textarea { font: inherit; }
+
+button, input, select, textarea {
+    font: inherit;
+}
+
 button {
     border: 0;
     border-radius: 9px;
@@ -42,15 +51,17 @@ button {
     padding: 12px 18px;
     font-weight: bold;
     cursor: pointer;
-    transition: .15s;
 }
-button:hover { background: #a855f7; }
-button:disabled { opacity: .45; cursor: not-allowed; }
-button:focus-visible, input:focus-visible,
-select:focus-visible, textarea:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
+
+button:hover {
+    background: #a855f7;
 }
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
 input, select, textarea {
     width: 100%;
     padding: 12px;
@@ -59,44 +70,109 @@ input, select, textarea {
     border: 1px solid var(--border);
     border-radius: 9px;
 }
-textarea { min-height: 100px; resize: vertical; }
-label { display: block; margin: 15px 0 7px; color: var(--muted); }
-h1, h2, h3 { margin-top: 0; line-height: 1.2; }
-h2, h3 { color: var(--accent); }
-p, td { overflow-wrap: anywhere; }
-.muted { color: var(--muted); }
-.success { color: var(--green); }
-.danger-text { color: var(--red); }
-.gold { color: var(--gold); }
-.purple { color: var(--accent); }
-.full { width: 100%; margin-top: 14px; }
-.secondary { background: transparent; border: 1px solid var(--border); }
-.danger { background: #a52d45; }
-.danger:hover { background: #c43b58; }
-.github { background: #24292f; border: 1px solid #555; }
-.small { padding: 8px 13px; font-size: 13px; }
+
+input[type="checkbox"] {
+    width: auto;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+    color: var(--muted);
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+}
+
+h2, h3, a {
+    color: var(--accent);
+}
+
+p, td {
+    overflow-wrap: anywhere;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.success {
+    color: var(--green);
+}
+
+.danger-text {
+    color: var(--red);
+}
+
+.gold {
+    color: var(--gold);
+}
+
+.purple {
+    color: var(--accent);
+}
+
+.full {
+    width: 100%;
+    margin-top: 14px;
+}
+
+.secondary {
+    background: transparent;
+    border: 1px solid var(--border);
+}
+
+.danger {
+    background: #a52d45;
+}
+
+.danger:hover {
+    background: #c43b58;
+}
+
+.github {
+    background: #24292f;
+    border: 1px solid #555;
+}
+
+.small {
+    padding: 8px 13px;
+    font-size: 13px;
+}
+
 .panel {
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 24px;
+    margin-bottom: 20px;
 }
+
 .brand {
     color: var(--accent);
     font-weight: 900;
     letter-spacing: 1.5px;
     font-size: 23px;
 }
+
 .brand-subtitle {
     color: var(--muted);
     font-size: 11px;
     letter-spacing: 2px;
 }
+
 .auth-header {
     padding: 24px;
     background: var(--sidebar);
     border-bottom: 1px solid var(--border);
 }
+
 .auth-layout {
     min-height: 75vh;
     display: flex;
@@ -104,9 +180,22 @@ p, td { overflow-wrap: anywhere; }
     justify-content: center;
     padding: 25px 15px;
 }
-.auth-panel { width: 100%; max-width: 440px; }
-.auth-panel h1 { color: var(--accent); font-size: 27px; }
-.captcha { margin-top: 20px; overflow-x: auto; }
+
+.auth-panel {
+    width: 100%;
+    max-width: 440px;
+}
+
+.auth-panel h1 {
+    color: var(--accent);
+    font-size: 27px;
+}
+
+.captcha {
+    margin-top: 20px;
+    overflow-x: auto;
+}
+
 .separator {
     display: flex;
     align-items: center;
@@ -115,12 +204,15 @@ p, td { overflow-wrap: anywhere; }
     font-size: 12px;
     margin-top: 22px;
 }
-.separator::before, .separator::after {
+
+.separator::before,
+.separator::after {
     content: "";
     height: 1px;
     flex: 1;
     background: var(--border);
 }
+
 .message {
     margin: 16px 0;
     font-size: 14px;
@@ -128,12 +220,17 @@ p, td { overflow-wrap: anywhere; }
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
-.message.ok { color: var(--green); }
+
+.message.ok {
+    color: var(--green);
+}
+
 .app {
     display: grid;
     grid-template-columns: 235px minmax(0, 1fr);
     min-height: 100vh;
 }
+
 .sidebar {
     background: var(--sidebar);
     border-right: 1px solid var(--border);
@@ -142,17 +239,25 @@ p, td { overflow-wrap: anywhere; }
     flex-direction: column;
     gap: 25px;
 }
+
 .sidebar-brand {
     padding: 8px 10px 20px;
     border-bottom: 1px solid var(--border);
 }
+
 .nav-label {
     color: #8b779f;
     font-size: 11px;
     letter-spacing: 1.5px;
     margin: 8px 10px;
 }
-.nav { display: flex; flex-direction: column; gap: 5px; }
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
 .nav button {
     background: transparent;
     color: var(--muted);
@@ -160,15 +265,32 @@ p, td { overflow-wrap: anywhere; }
     font-weight: normal;
     width: 100%;
 }
-.nav button:hover { background: #211331; color: white; }
+
+.nav button:hover {
+    background: #211331;
+    color: white;
+}
+
 .nav button.selected {
     background: #351650;
     color: var(--accent);
     font-weight: bold;
 }
-.sidebar-bottom { margin-top: auto; }
-.owner-label { color: var(--gold); font-weight: bold; font-size: 13px; }
-.main { min-width: 0; }
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.owner-label {
+    color: var(--gold);
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.main {
+    min-width: 0;
+}
+
 .topbar {
     display: flex;
     justify-content: space-between;
@@ -178,41 +300,90 @@ p, td { overflow-wrap: anywhere; }
     background: var(--sidebar);
     border-bottom: 1px solid var(--border);
 }
-.content { padding: 28px; }
-.page-heading { font-size: 30px; margin-bottom: 8px; }
+
+.content {
+    padding: 28px;
+}
+
+.page-heading {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
 .stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 15px;
     margin: 25px 0;
 }
+
 .stat {
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 13px;
     padding: 20px;
 }
-.stat-label { color: var(--muted); font-size: 13px; }
-.stat-value { font-size: 30px; font-weight: bold; margin-top: 10px; }
-.stat button { margin-top: 15px; width: 100%; }
-.security-panel { margin-top: 20px; }
+
+.stat-label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stat-value {
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.stat button {
+    margin-top: 15px;
+    width: 100%;
+}
+
 .toolbar {
     display: flex;
     gap: 10px;
     margin: 20px 0;
     flex-wrap: wrap;
 }
-.toolbar input, .toolbar select { flex: 1; min-width: 140px; }
-.table-scroll { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+
+.toolbar input,
+.toolbar select {
+    flex: 1;
+    min-width: 140px;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
 th, td {
     padding: 13px;
     text-align: left;
     border-bottom: 1px solid var(--border);
 }
-th { color: var(--accent); white-space: nowrap; }
-td.uid { font-family: monospace; font-size: 11px; min-width: 130px; }
-tbody tr:hover { background: #211331; }
+
+th {
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+td.uid {
+    font-family: monospace;
+    font-size: 11px;
+    min-width: 130px;
+}
+
+tbody tr:hover {
+    background: #211331;
+}
+
 .pagination {
     display: flex;
     align-items: center;
@@ -220,7 +391,13 @@ tbody tr:hover { background: #211331; }
     gap: 12px;
     margin-top: 20px;
 }
-.empty { padding: 25px; color: var(--muted); text-align: center; }
+
+.empty {
+    padding: 25px;
+    color: var(--muted);
+    text-align: center;
+}
+
 dialog {
     width: min(560px, 92vw);
     max-height: 90vh;
@@ -231,66 +408,137 @@ dialog {
     border-radius: 16px;
     padding: 25px;
 }
-dialog::backdrop { background: rgba(0,0,0,.8); }
-.report-card {
+
+dialog::backdrop {
+    background: rgba(0,0,0,.8);
+}
+
+.record-card {
     padding: 18px;
     border: 1px solid var(--border);
     border-radius: 12px;
     background: var(--panel);
     margin-bottom: 14px;
 }
-.report-header {
+
+.record-card.pinned {
+    border-color: var(--gold);
+}
+
+.record-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
     flex-wrap: wrap;
 }
-.report-description {
+
+.record-description {
     background: var(--bg);
     border-radius: 9px;
     padding: 12px;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
-.report-status { font-weight: bold; font-size: 13px; }
-.report-details { font-size: 14px; }
+
+.activation-box {
+    border: 1px solid var(--accent);
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 20px;
+}
+
+.activation-code {
+    font-family: monospace;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+.passkey-slot {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 12px 0;
+    background: var(--bg);
+}
+
 footer {
     color: var(--muted);
     font-size: 12px;
     text-align: center;
     padding: 24px;
 }
+
 @media (max-width: 760px) {
-    .app { grid-template-columns: 1fr; }
-    .sidebar { padding: 15px; gap: 12px; border-right: 0; }
-    .sidebar-brand { padding: 5px; border-bottom: 0; }
-    .nav { flex-direction: row; overflow-x: auto; }
-    .nav button { width: auto; white-space: nowrap; }
-    .nav-label { display: none; }
-    .sidebar-bottom { margin-top: 0; }
-    .content, .topbar { padding: 15px; }
-    .panel { padding: 18px; }
-    .page-heading { font-size: 25px; }
+    .app {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        padding: 15px;
+        gap: 12px;
+        border-right: 0;
+    }
+
+    .sidebar-brand {
+        padding: 5px;
+        border-bottom: 0;
+    }
+
+    .nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .nav button {
+        width: auto;
+        white-space: nowrap;
+    }
+
+    .nav-label {
+        display: none;
+    }
+
+    .sidebar-bottom {
+        margin-top: 0;
+    }
+
+    .content, .topbar {
+        padding: 15px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .page-heading {
+        font-size: 25px;
+    }
 }
 </style>
 </head>
+
 <body>
 
-<!-- LOGIN -->
+<!-- LOGIN SCREEN -->
 
 <div id="authScreen">
+
     <header class="auth-header">
         <div class="brand">SHADOWDEV</div>
         <div class="brand-subtitle">ADMIN CENTER</div>
     </header>
 
     <main class="auth-layout">
+
         <section id="login" class="panel auth-panel">
+
             <h1>ADMIN LOGIN</h1>
             <p class="muted">Authorized personnel only.</p>
 
             <form id="loginForm">
+
                 <label for="email">Email</label>
                 <input id="email" type="email"
                        autocomplete="username" required>
@@ -305,56 +553,149 @@ footer {
                          data-theme="dark"></div>
                 </div>
 
-                <button class="full" type="submit">SECURE LOGIN</button>
+                <button class="full" type="submit">
+                    SECURE LOGIN
+                </button>
+
             </form>
 
             <div class="separator">OR CONTINUE WITH</div>
-            <button id="github" class="full github">SIGN IN WITH GITHUB</button>
 
-            <p class="muted">Owner access requires additional Passkey verification.</p>
+            <button id="github" class="full github">
+                SIGN IN WITH GITHUB
+            </button>
+
+            <p class="muted">
+                Owner access requires additional Passkey verification.
+            </p>
+
             <p id="loginMessage" class="message" role="status"></p>
+
         </section>
 
         <!-- OWNER SECURITY -->
 
         <section id="gate" class="panel auth-panel" hidden>
+
             <h1>OWNER SECURITY</h1>
-            <p id="gateText" class="muted">Checking your account...</p>
+
+            <p id="gateText" class="muted">
+                Checking your account...
+            </p>
 
             <div id="setup" hidden>
+
                 <label for="secret">One-time setup secret</label>
-                <input id="secret" type="password"
-                       autocomplete="off" maxlength="256">
-                <button id="register" class="full">CREATE OWNER PASSKEY</button>
+
+                <input id="secret"
+                       type="password"
+                       autocomplete="off"
+                       maxlength="256">
+
+                <button id="register" class="full">
+                    CREATE OWNER PASSKEY
+                </button>
+
             </div>
 
             <div id="verify" hidden>
-                <button id="authenticate" class="full">VERIFY WITH PASSKEY</button>
-                <p class="muted">Face ID, Touch ID, Windows Hello or security key.</p>
+
+                <button id="authenticate" class="full">
+                    VERIFY WITH PASSKEY
+                </button>
+
+                <p class="muted">
+                    Use one of your registered Owner Passkeys.
+                </p>
+
             </div>
 
-            <button id="retry" class="full secondary">CHECK STATUS</button>
-            <button id="cancel" class="full danger">SIGN OUT</button>
+            <!-- SECOND PASSKEY -->
+
+            <div id="secondSetup" hidden>
+
+                <div class="separator">NEW DEVICE</div>
+
+                <button id="showSecondSetup" class="full secondary">
+                    REGISTER SECOND PASSKEY
+                </button>
+
+                <div id="secondForm" hidden>
+
+                    <label for="activationInput">
+                        Activation code
+                    </label>
+
+                    <input id="activationInput"
+                           type="password"
+                           autocomplete="off"
+                           autocapitalize="none"
+                           spellcheck="false"
+                           maxlength="43">
+
+                    <label for="secondName">
+                        Passkey name
+                    </label>
+
+                    <input id="secondName"
+                           maxlength="60"
+                           value="iPhone - Apple Passwords">
+
+                    <p class="muted">
+                        Generate an activation code in Settings
+                        on your already verified device.
+                        The code is valid for 5 minutes.
+                    </p>
+
+                    <button id="registerSecond" class="full">
+                        CREATE SECOND PASSKEY
+                    </button>
+
+                </div>
+
+            </div>
+
+            <button id="retry" class="full secondary">
+                CHECK STATUS
+            </button>
+
+            <button id="cancel" class="full danger">
+                SIGN OUT
+            </button>
+
             <p id="gateMessage" class="message" role="status"></p>
+
         </section>
+
     </main>
 
-    <footer>© 2026 ShadowDev | Admin Center v0.0.8</footer>
+    <footer>
+        © 2026 ShadowDev | Admin Center v0.0.10
+    </footer>
+
 </div>
 
 <!-- ADMIN DASHBOARD -->
 
 <div id="dashboard" class="app" hidden>
+
     <aside class="sidebar">
+
         <div class="sidebar-brand">
             <div class="brand">SHADOWDEV</div>
             <div class="brand-subtitle">ADMIN CENTER</div>
         </div>
 
         <div>
+
             <div class="nav-label">MANAGEMENT</div>
+
             <nav class="nav">
-                <button data-page="overview" class="selected">Overview</button>
+
+                <button data-page="overview" class="selected">
+                    Overview
+                </button>
+
                 <button data-page="players">Players</button>
                 <button data-page="bans">Bans</button>
                 <button data-page="reports">Reports</button>
@@ -362,17 +703,26 @@ footer {
                 <button data-page="news">Announcements</button>
                 <button data-page="audit">Audit Logs</button>
                 <button data-page="settings">Settings</button>
+
             </nav>
+
         </div>
 
         <div class="sidebar-bottom">
+
             <div class="owner-label">OWNER</div>
             <p id="ownerName" class="muted"></p>
-            <button id="logout" class="full danger">LOG OUT</button>
+
+            <button id="logout" class="full danger">
+                LOG OUT
+            </button>
+
         </div>
+
     </aside>
 
     <main class="main">
+
         <header class="topbar">
             <strong>ShadowDev Administration</strong>
             <span class="owner-label">OWNER</span>
@@ -383,61 +733,104 @@ footer {
             <!-- OVERVIEW -->
 
             <section id="view-overview">
+
                 <h1 class="page-heading">Overview</h1>
-                <p class="muted">Welcome to ShadowDev Admin Center.</p>
+
+                <p class="muted">
+                    Welcome to ShadowDev Admin Center.
+                </p>
 
                 <div class="stats">
+
                     <div class="stat">
                         <div class="stat-label">Players</div>
                         <div id="playerCount" class="stat-value">—</div>
-                        <button data-open="players" class="small">MANAGE</button>
+                        <button data-open="players" class="small">
+                            MANAGE
+                        </button>
                     </div>
+
                     <div class="stat">
                         <div class="stat-label">Active bans</div>
                         <div id="banCount" class="stat-value">—</div>
-                        <button data-open="bans" class="small">MANAGE</button>
+                        <button data-open="bans" class="small">
+                            MANAGE
+                        </button>
                     </div>
+
                     <div class="stat">
                         <div class="stat-label">Pending reports</div>
                         <div id="reportCount" class="stat-value">—</div>
-                        <button data-open="reports" class="small">MANAGE</button>
+                        <button data-open="reports" class="small">
+                            MANAGE
+                        </button>
                     </div>
+
+                    <div class="stat">
+                        <div class="stat-label">Announcements</div>
+                        <div id="newsCount" class="stat-value">—</div>
+                        <button data-open="news" class="small">
+                            MANAGE
+                        </button>
+                    </div>
+
                     <div class="stat">
                         <div class="stat-label">Servers</div>
                         <div class="stat-value">—</div>
                         <p class="muted">Coming soon</p>
                     </div>
+
                 </div>
 
-                <div class="panel security-panel">
+                <div class="panel">
+
                     <h2>Owner Security</h2>
+
                     <p class="success">Passkey verified</p>
                     <p id="expiry" class="muted"></p>
                     <p id="countdown" class="muted"></p>
+
+                    <button data-open="settings" class="secondary">
+                        MANAGE PASSKEYS
+                    </button>
+
                 </div>
 
-                <div class="panel security-panel">
+                <div class="panel">
+
                     <h2>Recent activity</h2>
-                    <div id="recentActivity" class="muted">Loading...</div>
+                    <div id="recentActivity" class="muted"></div>
+
                 </div>
+
             </section>
 
             <!-- PLAYERS -->
 
             <section id="view-players" hidden>
+
                 <h1 class="page-heading">Players</h1>
-                <p class="muted">Manage registered player accounts.</p>
+
+                <p class="muted">
+                    Manage registered player accounts.
+                </p>
 
                 <div class="panel">
+
                     <div class="toolbar">
+
                         <input id="playerSearch"
                                placeholder="Search nickname or UID..."
                                maxlength="100">
+
                         <button id="searchPlayers">SEARCH</button>
+
                     </div>
 
                     <div class="table-scroll">
+
                         <table>
+
                             <thead>
                                 <tr>
                                     <th>Nickname</th>
@@ -448,33 +841,55 @@ footer {
                                     <th>Actions</th>
                                 </tr>
                             </thead>
+
                             <tbody id="playersBody"></tbody>
+
                         </table>
+
                     </div>
 
-                    <p id="playersEmpty" class="empty" hidden>No players found.</p>
+                    <p id="playersEmpty" class="empty" hidden>
+                        No players found.
+                    </p>
 
                     <div class="pagination">
-                        <button id="playersPrev" class="small secondary">PREVIOUS</button>
+
+                        <button id="playersPrev" class="small secondary">
+                            PREVIOUS
+                        </button>
+
                         <span id="playersPage">1</span>
-                        <button id="playersNext" class="small secondary">NEXT</button>
+
+                        <button id="playersNext" class="small secondary">
+                            NEXT
+                        </button>
+
                     </div>
+
                 </div>
+
             </section>
 
             <!-- BANS -->
 
             <section id="view-bans" hidden>
+
                 <h1 class="page-heading">Bans</h1>
-                <p class="muted">Manage active bans and punishment history.</p>
+
+                <p class="muted">
+                    Manage active bans and punishment history.
+                </p>
 
                 <div class="panel">
+
                     <div class="toolbar">
                         <button id="refreshBans">REFRESH</button>
                     </div>
 
                     <div class="table-scroll">
+
                         <table>
+
                             <thead>
                                 <tr>
                                     <th>Player</th>
@@ -485,49 +900,75 @@ footer {
                                     <th>Actions</th>
                                 </tr>
                             </thead>
+
                             <tbody id="bansBody"></tbody>
+
                         </table>
+
                     </div>
 
-                    <p id="bansEmpty" class="empty" hidden>No ban records found.</p>
+                    <p id="bansEmpty" class="empty" hidden>
+                        No ban records found.
+                    </p>
 
                     <div class="pagination">
-                        <button id="bansPrev" class="small secondary">PREVIOUS</button>
+
+                        <button id="bansPrev" class="small secondary">
+                            PREVIOUS
+                        </button>
+
                         <span id="bansPage">1</span>
-                        <button id="bansNext" class="small secondary">NEXT</button>
+
+                        <button id="bansNext" class="small secondary">
+                            NEXT
+                        </button>
+
                     </div>
+
                 </div>
+
             </section>
 
             <!-- REPORTS -->
 
             <section id="view-reports" hidden>
+
                 <h1 class="page-heading">Reports</h1>
-                <p class="muted">Review player reports and take moderation actions.</p>
+
+                <p class="muted">
+                    Review player reports and take moderation actions.
+                </p>
 
                 <div class="stats">
+
                     <div class="stat">
                         <div class="stat-label">Pending</div>
                         <div id="pendingCount" class="stat-value gold">—</div>
                     </div>
+
                     <div class="stat">
                         <div class="stat-label">Reviewing</div>
                         <div id="reviewingCount" class="stat-value purple">—</div>
                     </div>
+
                     <div class="stat">
                         <div class="stat-label">Resolved</div>
                         <div id="resolvedCount" class="stat-value success">—</div>
                     </div>
+
                     <div class="stat">
                         <div class="stat-label">Dismissed</div>
                         <div id="dismissedCount" class="stat-value muted">—</div>
                     </div>
+
                 </div>
 
                 <div class="panel">
+
                     <h2>Player Reports</h2>
 
                     <div class="toolbar">
+
                         <select id="reportFilter">
                             <option value="all">All reports</option>
                             <option value="pending">Pending</option>
@@ -535,88 +976,346 @@ footer {
                             <option value="resolved">Resolved</option>
                             <option value="dismissed">Dismissed</option>
                         </select>
+
                         <button id="refreshReports">REFRESH</button>
+
                     </div>
 
                     <div id="reportsBody"></div>
-                    <p id="reportsEmpty" class="empty" hidden>No reports found.</p>
+
+                    <p id="reportsEmpty" class="empty" hidden>
+                        No reports found.
+                    </p>
 
                     <div class="pagination">
-                        <button id="reportsPrev" class="small secondary">PREVIOUS</button>
+
+                        <button id="reportsPrev" class="small secondary">
+                            PREVIOUS
+                        </button>
+
                         <span id="reportsPage">1</span>
-                        <button id="reportsNext" class="small secondary">NEXT</button>
+
+                        <button id="reportsNext" class="small secondary">
+                            NEXT
+                        </button>
+
                     </div>
+
                 </div>
+
             </section>
 
             <!-- SERVERS -->
 
             <section id="view-servers" hidden>
+
                 <h1 class="page-heading">Servers</h1>
+
                 <div class="panel">
+
                     <h2>Server Management</h2>
+
                     <p class="muted">Coming soon.</p>
-                    <p class="success">RUNNING — Server available</p>
-                    <p class="gold">PAUSED — Temporary suspension</p>
-                    <p class="danger-text">CLOSED — Closed until manually reopened</p>
-                    <p class="muted">
-                        Paused or closed servers will return players to the lobby.
+
+                    <p class="success">
+                        RUNNING — Server available
                     </p>
+
+                    <p class="gold">
+                        PAUSED — Temporary suspension
+                    </p>
+
+                    <p class="danger-text">
+                        CLOSED — Closed until manually reopened
+                    </p>
+
+                    <p class="muted">
+                        Paused or closed servers will return players
+                        to the lobby.
+                    </p>
+
                 </div>
+
             </section>
 
             <!-- ANNOUNCEMENTS -->
 
             <section id="view-news" hidden>
+
                 <h1 class="page-heading">Announcements</h1>
-                <div class="panel">
-                    <h2>Game Announcements</h2>
-                    <p class="muted">Coming soon.</p>
+
+                <p class="muted">
+                    Publish announcements directly to the official
+                    ShadowDev's Shooter website.
+                </p>
+
+                <div class="stats">
+
+                    <div class="stat">
+                        <div class="stat-label">Announcements on page</div>
+                        <div id="announcementTotal" class="stat-value">—</div>
+                    </div>
+
+                    <div class="stat">
+                        <div class="stat-label">Published on page</div>
+                        <div id="announcementPublished"
+                             class="stat-value success">—</div>
+                    </div>
+
+                    <div class="stat">
+                        <div class="stat-label">Drafts on page</div>
+                        <div id="announcementDrafts"
+                             class="stat-value gold">—</div>
+                    </div>
+
                 </div>
+
+                <div class="panel">
+
+                    <h2 id="announcementFormTitle">
+                        Create Announcement
+                    </h2>
+
+                    <label for="announcementTitle">Title</label>
+
+                    <input id="announcementTitle"
+                           maxlength="150"
+                           placeholder="Announcement title...">
+
+                    <label for="announcementCategory">Category</label>
+
+                    <select id="announcementCategory">
+                        <option value="news">News</option>
+                        <option value="update">Update</option>
+                        <option value="maintenance">Maintenance</option>
+                        <option value="event">Event</option>
+                        <option value="important">Important</option>
+                    </select>
+
+                    <label for="announcementContent">Content</label>
+
+                    <textarea id="announcementContent"
+                              maxlength="10000"
+                              placeholder="Write your announcement..."
+                              style="min-height:180px"></textarea>
+
+                    <label>
+                        <input id="announcementPinned" type="checkbox">
+                        Pin announcement to the top
+                    </label>
+
+                    <div class="toolbar">
+
+                        <button id="publishAnnouncement">
+                            PUBLISH NOW
+                        </button>
+
+                        <button id="saveAnnouncement" class="secondary">
+                            SAVE AS DRAFT
+                        </button>
+
+                        <button id="cancelAnnouncement"
+                                class="secondary" hidden>
+                            CANCEL EDIT
+                        </button>
+
+                    </div>
+
+                    <a href="https://shadowdev74.github.io/ShadowDev-s-Shooter/#news"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Open public news page
+                    </a>
+
+                </div>
+
+                <div class="panel">
+
+                    <h2>Manage Announcements</h2>
+
+                    <div class="toolbar">
+                        <button id="refreshAnnouncements">REFRESH</button>
+                    </div>
+
+                    <div id="announcementsBody"></div>
+
+                    <p id="announcementsEmpty" class="empty" hidden>
+                        No announcements found.
+                    </p>
+
+                    <div class="pagination">
+
+                        <button id="announcementsPrev"
+                                class="small secondary">
+                            PREVIOUS
+                        </button>
+
+                        <span id="announcementsPage">1</span>
+
+                        <button id="announcementsNext"
+                                class="small secondary">
+                            NEXT
+                        </button>
+
+                    </div>
+
+                </div>
+
             </section>
 
             <!-- AUDIT LOGS -->
 
             <section id="view-audit" hidden>
+
                 <h1 class="page-heading">Audit Logs</h1>
+
                 <div class="panel">
+
                     <h2>Administration History</h2>
-                    <p class="muted">Full audit logging is coming soon.</p>
+
+                    <p class="muted">
+                        Full audit logging is coming soon.
+                    </p>
+
                     <div class="toolbar">
+
                         <button data-open="bans">BAN HISTORY</button>
                         <button data-open="reports">REPORT HISTORY</button>
+                        <button data-open="news">ANNOUNCEMENTS</button>
+
                     </div>
+
                 </div>
+
             </section>
 
             <!-- SETTINGS -->
 
             <section id="view-settings" hidden>
+
                 <h1 class="page-heading">Settings</h1>
+
                 <div class="panel">
+
                     <h2>Security Settings</h2>
+
                     <p>Access level: OWNER</p>
                     <p>Passkey verification: Required</p>
                     <p>Verification duration: 30 minutes</p>
-                    <p>Admin Center version: 0.0.8</p>
-                    <button id="lockSession" class="secondary">LOCK ADMIN SESSION</button>
+                    <p>Admin Center version: 0.0.10</p>
+
+                    <button id="lockSession" class="secondary">
+                        LOCK ADMIN SESSION
+                    </button>
+
                 </div>
+
+                <!-- DUAL PASSKEY -->
+
+                <div class="panel">
+
+                    <h2>Owner Passkeys</h2>
+
+                    <p class="muted">
+                        Register up to two independent Owner Passkeys.
+                        Either Passkey can verify your admin session.
+                    </p>
+
+                    <div class="stats">
+
+                        <div class="stat">
+
+                            <div class="stat-label">
+                                Registered Passkeys
+                            </div>
+
+                            <div id="passkeyCount" class="stat-value">
+                                — / 2
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div id="passkeysBody"></div>
+
+                    <div class="toolbar">
+
+                        <button id="refreshPasskeys" class="secondary">
+                            REFRESH PASSKEYS
+                        </button>
+
+                        <button id="generateActivation" hidden>
+                            GENERATE ACTIVATION CODE
+                        </button>
+
+                    </div>
+
+                    <p id="passkeyHint" class="muted"></p>
+
+                    <div id="activationBox" class="activation-box" hidden>
+
+                        <h3>Second Passkey Activation</h3>
+
+                        <p class="gold">
+                            One-time code. Valid for 5 minutes.
+                        </p>
+
+                        <p id="activationCode" class="activation-code"></p>
+
+                        <p id="activationCountdown" class="muted"></p>
+
+                        <div class="toolbar">
+
+                            <button id="copyActivation">
+                                COPY CODE
+                            </button>
+
+                            <button id="hideActivation" class="secondary">
+                                HIDE CODE
+                            </button>
+
+                        </div>
+
+                        <p class="muted">
+                            Open Admin Center on your second device.
+                            Sign in with your owner account and select
+                            REGISTER SECOND PASSKEY.
+                            Enter this code and create your Passkey.
+                            Keep the activation code private.
+                        </p>
+
+                    </div>
+
+                </div>
+
             </section>
 
-            <p id="adminMessage" class="message" role="status" aria-live="polite"></p>
+            <p id="adminMessage"
+               class="message"
+               role="status"
+               aria-live="polite"></p>
+
         </div>
 
-        <footer>© 2026 ShadowDev | Admin Center v0.0.8</footer>
+        <footer>
+            © 2026 ShadowDev | Admin Center v0.0.10
+        </footer>
+
     </main>
+
 </div>
 
 <!-- BAN DIALOG -->
 
 <dialog id="banDialog">
+
     <h2>BAN PLAYER</h2>
+
     <p id="banTarget"></p>
 
     <label for="banDuration">Duration</label>
+
     <select id="banDuration">
         <option value="1h">1 hour</option>
         <option value="24h">24 hours</option>
@@ -626,21 +1325,33 @@ footer {
     </select>
 
     <label for="banReason">Reason</label>
-    <textarea id="banReason" maxlength="500"
+
+    <textarea id="banReason"
+              maxlength="500"
               placeholder="Enter ban reason..."></textarea>
 
-    <button id="confirmBan" class="full danger">CONFIRM BAN</button>
-    <button id="cancelBan" class="full secondary">CANCEL</button>
+    <button id="confirmBan" class="full danger">
+        CONFIRM BAN
+    </button>
+
+    <button id="cancelBan" class="full secondary">
+        CANCEL
+    </button>
+
     <p id="banDialogMessage" class="message" role="status"></p>
+
 </dialog>
 
-<!-- REPORT REVIEW DIALOG -->
+<!-- REPORT DIALOG -->
 
 <dialog id="reportDialog">
+
     <h2>REVIEW REPORT</h2>
-    <div id="reportDetails" class="report-details"></div>
+
+    <div id="reportDetails"></div>
 
     <label for="reportStatus">Report status</label>
+
     <select id="reportStatus">
         <option value="pending">Pending</option>
         <option value="reviewing">Reviewing</option>
@@ -649,13 +1360,25 @@ footer {
     </select>
 
     <label for="reportNote">Private admin note</label>
-    <textarea id="reportNote" maxlength="1000"
+
+    <textarea id="reportNote"
+              maxlength="1000"
               placeholder="Enter your moderation decision..."></textarea>
 
-    <button id="saveReport" class="full">SAVE REPORT</button>
-    <button id="banReportedPlayer" class="full danger">BAN REPORTED PLAYER</button>
-    <button id="closeReport" class="full secondary">CLOSE</button>
+    <button id="saveReport" class="full">
+        SAVE REPORT
+    </button>
+
+    <button id="banReportedPlayer" class="full danger">
+        BAN REPORTED PLAYER
+    </button>
+
+    <button id="closeReport" class="full secondary">
+        CLOSE
+    </button>
+
     <p id="reportDialogMessage" class="message" role="status"></p>
+
 </dialog>
 
 <script>
@@ -663,15 +1386,28 @@ footer {
 
 // CONFIGURATION
 
-const SUPABASE_URL = "https://isktvbehzjktseinsyza.supabase.co";
-const KEY = "sb_publishable_uf1pUP6itzEg15FJc8ciKw_M0r5MMHX";
-const ADMIN_URL = "https://shadowdev74.github.io/ShadowDev-s-Shooter-Admin/";
+const SUPABASE_URL =
+    "https://isktvbehzjktseinsyza.supabase.co";
+
+const KEY =
+    "sb_publishable_uf1pUP6itzEg15FJc8ciKw_M0r5MMHX";
+
+const ADMIN_URL =
+    "https://shadowdev74.github.io/ShadowDev-s-Shooter-Admin/";
+
 const PAGE_SIZE = 100;
+
 const $ = id => document.getElementById(id);
 
 const PAGES = [
-    "overview", "players", "bans", "reports",
-    "servers", "news", "audit", "settings"
+    "overview",
+    "players",
+    "bans",
+    "reports",
+    "servers",
+    "news",
+    "audit",
+    "settings"
 ];
 
 const REASONS = {
@@ -683,21 +1419,45 @@ const REASONS = {
     other: "Other"
 };
 
+const CATEGORIES = {
+    news: "News",
+    update: "Update",
+    maintenance: "Maintenance",
+    event: "Event",
+    important: "Important"
+};
+
 let client;
 let busy = false;
 let expires = 0;
+let securityGeneration = 0;
 let currentPage = "overview";
 let selectedPlayer = null;
 let selectedReport = null;
+let editingAnnouncement = null;
 let playerQuery = "";
-let securityGeneration = 0;
+let activationValue = "";
+let activationExpires = 0;
+let registeredPasskeys = 0;
 
-const offsets = { players: 0, bans: 0, reports: 0 };
-const counts = { players: 0, bans: 0, reports: 0 };
+const offsets = {
+    players: 0,
+    bans: 0,
+    reports: 0,
+    announcements: 0
+};
+
+const counts = {
+    players: 0,
+    bans: 0,
+    reports: 0,
+    announcements: 0
+};
 
 // MESSAGES
 
 function message(text, success = false) {
+
     const target = !$("dashboard").hidden
         ? $("adminMessage")
         : !$("gate").hidden
@@ -705,86 +1465,217 @@ function message(text, success = false) {
             : $("loginMessage");
 
     target.textContent = text;
-    target.className = success ? "message ok" : "message";
+
+    target.className =
+        success ? "message ok" : "message";
 }
 
 function clearMessages() {
+
     [
-        "loginMessage", "gateMessage", "adminMessage",
-        "banDialogMessage", "reportDialogMessage"
+        "loginMessage",
+        "gateMessage",
+        "adminMessage",
+        "banDialogMessage",
+        "reportDialogMessage"
     ].forEach(id => $(id).textContent = "");
 }
 
 async function run(fn) {
+
     if (busy) return;
+
     busy = true;
-    document.querySelectorAll("button").forEach(b => b.disabled = true);
+
+    document.querySelectorAll("button")
+        .forEach(b => b.disabled = true);
 
     try {
+
         await fn();
+
     } catch (error) {
-        const text = error.message || "Operation failed.";
+
+        const text =
+            error.message || "Operation failed.";
+
         message(text);
 
-        if ($("banDialog").open)
+        if ($("banDialog").open) {
             $("banDialogMessage").textContent = text;
+        }
 
-        if ($("reportDialog").open)
+        if ($("reportDialog").open) {
             $("reportDialogMessage").textContent = text;
+        }
+
     } finally {
+
         busy = false;
-        document.querySelectorAll("button").forEach(b => b.disabled = false);
+
+        document.querySelectorAll("button")
+            .forEach(b => b.disabled = false);
+
         updatePagination();
         updateReportActions();
     }
 }
 
+// SAFE DOM RENDERING
+
+function element(tag, value = "", className = "") {
+
+    const node = document.createElement(tag);
+
+    node.textContent = String(value ?? "");
+    node.className = className;
+
+    return node;
+}
+
+function cell(row, value, className = "") {
+
+    const td = element("td", value, className);
+
+    row.appendChild(td);
+
+    return td;
+}
+
+function actionButton(label, fn, danger = false) {
+
+    const button = element(
+        "button",
+        label,
+        "small " + (danger ? "danger" : "secondary")
+    );
+
+    button.onclick = fn;
+    button.disabled = busy;
+
+    return button;
+}
+
+function date(value) {
+
+    return value
+        ? new Date(value).toLocaleString()
+        : "—";
+}
+
+function countLabel(value) {
+
+    return value >= PAGE_SIZE
+        ? PAGE_SIZE + "+"
+        : String(value);
+}
+
+function reportColor(status) {
+
+    return {
+        pending: "gold",
+        reviewing: "purple",
+        resolved: "success",
+        dismissed: "muted"
+    }[status] || "muted";
+}
+
+// CLEAR ACTIVATION CODE
+
+function clearActivation() {
+
+    activationValue = "";
+    activationExpires = 0;
+
+    $("activationCode").textContent = "";
+    $("activationCountdown").textContent = "";
+    $("activationBox").hidden = true;
+}
+
 // CLEAR PRIVATE DATA
 
 function clearAdminData() {
+
     [
-        "playersBody", "bansBody", "reportsBody",
-        "recentActivity", "reportDetails"
+        "playersBody",
+        "bansBody",
+        "reportsBody",
+        "announcementsBody",
+        "passkeysBody",
+        "recentActivity",
+        "reportDetails"
     ].forEach(id => $(id).replaceChildren());
 
     [
-        "playerCount", "banCount", "reportCount",
-        "pendingCount", "reviewingCount",
-        "resolvedCount", "dismissedCount"
+        "playerCount",
+        "banCount",
+        "reportCount",
+        "newsCount",
+        "pendingCount",
+        "reviewingCount",
+        "resolvedCount",
+        "dismissedCount",
+        "announcementTotal",
+        "announcementPublished",
+        "announcementDrafts"
     ].forEach(id => $(id).textContent = "—");
 
     [
-        "playerSearch", "banReason", "reportNote", "secret"
+        "playerSearch",
+        "banReason",
+        "reportNote",
+        "secret",
+        "activationInput"
     ].forEach(id => $(id).value = "");
 
     [
-        "ownerName", "banTarget", "expiry", "countdown",
-        "adminMessage", "banDialogMessage", "reportDialogMessage"
+        "ownerName",
+        "banTarget",
+        "expiry",
+        "countdown",
+        "adminMessage",
+        "banDialogMessage",
+        "reportDialogMessage",
+        "passkeyHint"
     ].forEach(id => $(id).textContent = "");
 
     selectedPlayer = null;
     selectedReport = null;
     playerQuery = "";
+    registeredPasskeys = 0;
+
+    $("passkeyCount").textContent = "— / 2";
+    $("generateActivation").hidden = true;
+    $("secondSetup").hidden = true;
+    $("secondForm").hidden = true;
 
     Object.keys(offsets).forEach(key => {
+
         offsets[key] = 0;
         counts[key] = 0;
     });
 
     ["banDialog", "reportDialog"].forEach(id => {
+
         if ($(id).open) $(id).close();
     });
+
+    clearActivation();
+    resetAnnouncementForm();
 }
 
 function screen(name) {
+
     $("authScreen").hidden = name === "dashboard";
     $("dashboard").hidden = name !== "dashboard";
     $("login").hidden = name !== "login";
     $("gate").hidden = name !== "gate";
 
     if (name !== "dashboard") {
+
         securityGeneration++;
         expires = 0;
+
         clearAdminData();
     }
 }
@@ -792,28 +1683,42 @@ function screen(name) {
 // OWNER SECURITY API
 
 async function api(action, extra = {}) {
-    const { data, error } = await client.auth.getSession();
-    if (error || !data.session) throw new Error("Please sign in again.");
+
+    const { data, error } =
+        await client.auth.getSession();
+
+    if (error || !data.session) {
+        throw new Error("Please sign in again.");
+    }
 
     const response = await fetch(
         SUPABASE_URL + "/functions/v1/owner-security",
         {
             method: "POST",
             cache: "no-store",
+
             headers: {
                 "Content-Type": "application/json",
                 "apikey": KEY,
-                "Authorization": "Bearer " + data.session.access_token
+                "Authorization":
+                    "Bearer " + data.session.access_token
             },
-            body: JSON.stringify({ action, ...extra })
+
+            body: JSON.stringify({
+                action,
+                ...extra
+            })
         }
     );
 
-    const result = await response.json().catch(() => ({}));
+    const result =
+        await response.json().catch(() => ({}));
 
     if (!response.ok) {
+
         throw new Error(
-            result.error || result.message ||
+            result.error ||
+            result.message ||
             "Owner Security error: " + response.status
         );
     }
@@ -822,38 +1727,49 @@ async function api(action, extra = {}) {
 }
 
 async function status(loadDashboard = true) {
-    let result;
-    let session;
 
     try {
-        const { data, error } = await client.auth.getSession();
+
+        const { data, error } =
+            await client.auth.getSession();
+
         if (error) throw error;
 
-        session = data.session;
+        const session = data.session;
 
         if (!session) {
+
             screen("login");
             return false;
         }
 
-        result = await api("status");
+        const result = await api("status");
 
         if (
             result.verified === true &&
             Date.parse(result.expiresAt) > Date.now()
         ) {
+
             const wasLocked = $("dashboard").hidden;
+
             expires = Date.parse(result.expiresAt);
+
             screen("dashboard");
+
+            registeredPasskeys =
+                Number(result.passkeyCount || 1);
 
             $("ownerName").textContent =
                 session.user.user_metadata?.nickname ||
-                session.user.user_metadata?.user_name || "Owner";
+                session.user.user_metadata?.user_name ||
+                "Owner";
 
             $("expiry").textContent =
-                "Verified until " + new Date(expires).toLocaleTimeString();
+                "Verified until " +
+                new Date(expires).toLocaleTimeString();
 
             if (wasLocked && loadDashboard) {
+
                 try {
                     await openPage("overview");
                 } catch (error) {
@@ -865,181 +1781,262 @@ async function status(loadDashboard = true) {
         }
 
         screen("gate");
-        $("setup").hidden = result.registered !== false;
-        $("verify").hidden = result.registered !== true;
-        $("gateText").textContent = result.registered
-            ? "Verify your owner passkey to continue."
-            : "Register your separate owner passkey.";
+
+        registeredPasskeys =
+            Number(
+                result.passkeyCount ??
+                (result.registered ? 1 : 0)
+            );
+
+        $("setup").hidden =
+            result.registered !== false;
+
+        $("verify").hidden =
+            result.registered !== true;
+
+        $("secondSetup").hidden =
+            registeredPasskeys !== 1;
+
+        $("gateText").textContent =
+            result.registered
+                ? "Verify your Owner Passkey to continue."
+                : "Register your separate Owner Passkey.";
 
         return false;
+
     } catch (error) {
+
         screen("gate");
+
         $("setup").hidden = true;
         $("verify").hidden = true;
+        $("secondSetup").hidden = true;
+
         $("gateText").textContent = "Access locked.";
+
         message(error.message);
+
         return false;
     }
 }
 
 // PROTECTED DATABASE OPERATIONS
 
-async function rpc(name, args = {}) {
-    if ($("dashboard").hidden || Date.now() >= expires) {
-        await status(false);
-        throw new Error("Owner verification required.");
-    }
-
-    const generation = securityGeneration;
-
-    const { data: verified, error: verifyError } =
-        await client.rpc("is_verified_owner");
-
-    if (verifyError || verified !== true) {
-        await status(false);
-        throw new Error("Owner verification required.");
-    }
-
-    if (generation !== securityGeneration || $("dashboard").hidden)
-        throw new Error("Admin session locked.");
-
-    const { data, error } = await client.rpc(name, args);
-
-    if (error) throw new Error(error.message);
+function assertUnlocked(generation = securityGeneration) {
 
     if (
-        generation !== securityGeneration ||
         $("dashboard").hidden ||
-        Date.now() >= expires
+        Date.now() >= expires ||
+        generation !== securityGeneration
     ) {
         throw new Error("Admin session locked.");
     }
+}
+
+async function rpc(name, args = {}) {
+
+    assertUnlocked();
+
+    const generation = securityGeneration;
+
+    const {
+        data: verified,
+        error: verifyError
+    } = await client.rpc("is_verified_owner");
+
+    if (verifyError || verified !== true) {
+
+        await status(false);
+
+        throw new Error(
+            "Owner verification required."
+        );
+    }
+
+    assertUnlocked(generation);
+
+    const { data, error } =
+        await client.rpc(name, args);
+
+    if (error) throw new Error(error.message);
+
+    assertUnlocked(generation);
 
     return data;
 }
 
 function passkey() {
+
     if (
         !window.isSecureContext ||
         !window.PublicKeyCredential ||
         !window.SimpleWebAuthnBrowser
     ) {
-        throw new Error("WebAuthn is unavailable in this browser.");
+
+        throw new Error(
+            "WebAuthn is unavailable in this browser."
+        );
     }
 
     return window.SimpleWebAuthnBrowser;
 }
 
+async function verifyExistingPasskey() {
+
+    const webauthn = passkey();
+
+    const { options, challengeId } =
+        await api("auth-options");
+
+    const credential =
+        await webauthn.startAuthentication({
+            optionsJSON: options
+        });
+
+    const result = await api("auth-verify", {
+        challengeId,
+        credential
+    });
+
+    if (
+        result.verified !== true ||
+        Date.parse(result.expiresAt) <= Date.now()
+    ) {
+        throw new Error("Passkey verification failed.");
+    }
+
+    return result;
+}
+
 function resetCaptcha() {
-    try { window.hcaptcha?.reset(); } catch {}
+
+    try {
+        window.hcaptcha?.reset();
+    } catch {}
 }
 
 async function logout() {
+
     screen("login");
 
-    try { await api("revoke"); } catch {}
+    try {
+        await api("revoke");
+    } catch {}
 
-    const { error } = await client.auth.signOut({ scope: "local" });
+    const { error } =
+        await client.auth.signOut({
+            scope: "local"
+        });
 
     if (error) {
+
         screen("gate");
+
         $("setup").hidden = true;
         $("verify").hidden = true;
+        $("secondSetup").hidden = true;
+
         throw error;
     }
 
     $("loginForm").reset();
+
     resetCaptcha();
     clearMessages();
+
     message("Signed out.", true);
-}
-
-// SAFE HTML RENDERING
-
-function element(tag, value = "", className = "") {
-    const node = document.createElement(tag);
-    node.textContent = String(value ?? "");
-    node.className = className;
-    return node;
-}
-
-function cell(row, value, className = "") {
-    const td = element("td", value, className);
-    row.appendChild(td);
-    return td;
-}
-
-function actionButton(label, fn, danger = false) {
-    const button = element(
-        "button", label,
-        "small " + (danger ? "danger" : "secondary")
-    );
-    button.onclick = fn;
-    button.disabled = busy;
-    return button;
-}
-
-function date(value) {
-    return value ? new Date(value).toLocaleString() : "—";
-}
-
-function countLabel(value) {
-    return value >= PAGE_SIZE ? PAGE_SIZE + "+" : String(value);
-}
-
-function reportColor(status) {
-    return {
-        pending: "gold",
-        reviewing: "purple",
-        resolved: "success",
-        dismissed: "muted"
-    }[status] || "muted";
 }
 
 // OVERVIEW
 
 async function loadOverview() {
+
     const players = await rpc("admin_get_players", {
-        p_search: "", p_offset: 0
+        p_search: "",
+        p_offset: 0
     });
 
-    const bans = await rpc("admin_get_bans", { p_offset: 0 });
+    const bans = await rpc("admin_get_bans", {
+        p_offset: 0
+    });
 
-    $("playerCount").textContent = countLabel(players.length);
+    const reports = await rpc("admin_get_reports", {
+        p_status: "pending",
+        p_offset: 0
+    });
 
-    const active = bans.filter(b => b.status === "active").length;
+    const announcements = await rpc(
+        "admin_get_announcements",
+        { p_offset: 0 }
+    );
+
+    $("playerCount").textContent =
+        countLabel(players.length);
+
+    const active =
+        bans.filter(b => b.status === "active").length;
 
     $("banCount").textContent =
-        bans.length === PAGE_SIZE ? active + "+" : active;
+        bans.length === PAGE_SIZE
+            ? active + "+"
+            : active;
+
+    $("reportCount").textContent =
+        countLabel(reports.length);
+
+    $("newsCount").textContent =
+        countLabel(announcements.length);
+
+    const activity = [];
+
+    bans.forEach(b => activity.push({
+        time: b.created_at,
+        text:
+            "BAN — " + b.nickname +
+            " — " + b.status.toUpperCase()
+    }));
+
+    reports.forEach(r => activity.push({
+        time: r.created_at,
+        text:
+            "REPORT — " + r.reported_name +
+            " — " + r.reason
+    }));
+
+    announcements.forEach(a => activity.push({
+        time: a.updated_at || a.created_at,
+        text:
+            "ANNOUNCEMENT — " + a.title +
+            " — " + (a.published ? "PUBLISHED" : "DRAFT")
+    }));
+
+    activity.sort(
+        (a, b) => Date.parse(b.time) - Date.parse(a.time)
+    );
 
     const recent = $("recentActivity");
+
     recent.replaceChildren();
 
-    for (const ban of bans.slice(0, 5)) {
+    for (const item of activity.slice(0, 5)) {
+
         recent.appendChild(element(
             "p",
-            ban.nickname + " — " + ban.status.toUpperCase() +
-            " — " + ban.reason + " — " + date(ban.created_at)
+            item.text + " — " + date(item.time)
         ));
     }
 
-    if (!bans.length) recent.textContent = "No ban activity recorded.";
-
-    try {
-        const reports = await rpc("admin_get_reports", {
-            p_status: "pending", p_offset: 0
-        });
-        $("reportCount").textContent = countLabel(reports.length);
-    } catch (error) {
-        $("reportCount").textContent = "—";
-        message("Reports unavailable: " + error.message);
+    if (!activity.length) {
+        recent.textContent = "No activity recorded.";
     }
 }
 
 // PLAYERS
 
 async function loadPlayers() {
+
     const body = $("playersBody");
+
     body.replaceChildren();
 
     const players = await rpc("admin_get_players", {
@@ -1048,27 +2045,48 @@ async function loadPlayers() {
     });
 
     counts.players = players.length;
+
     $("playersEmpty").hidden = players.length !== 0;
 
     for (const player of players) {
+
         const row = document.createElement("tr");
 
         cell(row, player.nickname);
         cell(row, player.user_id, "uid muted");
-        cell(row, player.role.toUpperCase(), player.role === "owner" ? "gold" : "");
+
+        cell(
+            row,
+            player.role.toUpperCase(),
+            player.role === "owner" ? "gold" : ""
+        );
+
         cell(row, date(player.registered_at));
-        cell(row, player.banned ? "BANNED" : "ACTIVE",
-            player.banned ? "danger-text" : "success");
+
+        cell(
+            row,
+            player.banned ? "BANNED" : "ACTIVE",
+            player.banned ? "danger-text" : "success"
+        );
 
         const actions = cell(row, "");
 
         if (player.role === "owner") {
+
             actions.textContent = "PROTECTED";
             actions.className = "gold";
+
         } else if (player.banned) {
-            actions.appendChild(actionButton("UNBAN", () => unban(player)));
+
+            actions.appendChild(
+                actionButton("UNBAN", () => unban(player))
+            );
+
         } else {
-            actions.appendChild(actionButton("BAN", () => openBan(player), true));
+
+            actions.appendChild(
+                actionButton("BAN", () => openBan(player), true)
+            );
         }
 
         body.appendChild(row);
@@ -1080,7 +2098,9 @@ async function loadPlayers() {
 // BANS
 
 async function loadBans() {
+
     const body = $("bansBody");
+
     body.replaceChildren();
 
     const bans = await rpc("admin_get_bans", {
@@ -1088,23 +2108,42 @@ async function loadBans() {
     });
 
     counts.bans = bans.length;
+
     $("bansEmpty").hidden = bans.length !== 0;
 
     for (const ban of bans) {
+
         const row = document.createElement("tr");
 
         cell(row, ban.nickname);
         cell(row, ban.reason);
         cell(row, date(ban.created_at));
-        cell(row, ban.expires_at ? date(ban.expires_at) : "PERMANENT");
-        cell(row, ban.status.toUpperCase(),
-            ban.status === "active" ? "danger-text" : "muted");
+
+        cell(
+            row,
+            ban.expires_at
+                ? date(ban.expires_at)
+                : "PERMANENT"
+        );
+
+        cell(
+            row,
+            ban.status.toUpperCase(),
+            ban.status === "active"
+                ? "danger-text"
+                : "muted"
+        );
 
         const actions = cell(row, "");
 
         if (ban.status === "active") {
-            actions.appendChild(actionButton("UNBAN", () => unban(ban)));
+
+            actions.appendChild(
+                actionButton("UNBAN", () => unban(ban))
+            );
+
         } else {
+
             actions.textContent = "—";
         }
 
@@ -1115,24 +2154,38 @@ async function loadBans() {
 }
 
 function openBan(player) {
-    if ($("dashboard").hidden || player.role === "owner") return;
+
+    if (
+        $("dashboard").hidden ||
+        player.role === "owner"
+    ) return;
 
     selectedPlayer = player;
-    $("banTarget").textContent = player.nickname + " — " + player.user_id;
+
+    $("banTarget").textContent =
+        player.nickname + " — " + player.user_id;
+
     $("banDuration").value = "24h";
     $("banReason").value = "";
     $("banDialogMessage").textContent = "";
 
-    if (!$("banDialog").open) $("banDialog").showModal();
+    if (!$("banDialog").open) {
+        $("banDialog").showModal();
+    }
 }
 
 $("confirmBan").onclick = () => run(async () => {
-    if (!selectedPlayer) throw new Error("Select a player first.");
+
+    if (!selectedPlayer) {
+        throw new Error("Select a player first.");
+    }
 
     const reason = $("banReason").value.trim();
     const duration = $("banDuration").value;
 
-    if (!reason) throw new Error("A ban reason is required.");
+    if (!reason) {
+        throw new Error("A ban reason is required.");
+    }
 
     if (
         duration === "permanent" &&
@@ -1146,60 +2199,85 @@ $("confirmBan").onclick = () => run(async () => {
     });
 
     $("banDialog").close();
+
     selectedPlayer = null;
 
     try {
+
         await openPage(currentPage);
+
         message("Player banned successfully.", true);
+
     } catch {
-        message("Ban saved, but refreshing the list failed.");
+
+        message("Ban saved, but refreshing failed.");
     }
 });
 
 $("cancelBan").onclick = () => $("banDialog").close();
 
 $("banDialog").addEventListener("close", () => {
+
     selectedPlayer = null;
+
     $("banReason").value = "";
 });
 
 function unban(player) {
+
     if (busy || $("dashboard").hidden) return;
+
     if (!confirm("Unban " + player.nickname + "?")) return;
 
     run(async () => {
+
         const count = await rpc("admin_unban_player", {
             p_user_id: player.user_id
         });
 
         try {
+
             await openPage(currentPage);
-            message(count > 0
-                ? "Player unbanned successfully."
-                : "No active ban found.", true);
+
+            message(
+                count > 0
+                    ? "Player unbanned successfully."
+                    : "No active ban found.",
+                true
+            );
+
         } catch {
-            message("Unban request completed, but refreshing failed.");
+
+            message("Unban completed, but refreshing failed.");
         }
     });
 }
 
-// REPORT STATISTICS
+// REPORTS
 
 async function loadReportStats() {
-    for (const state of ["pending", "reviewing", "resolved", "dismissed"]) {
+
+    for (const state of [
+        "pending",
+        "reviewing",
+        "resolved",
+        "dismissed"
+    ]) {
+
         const reports = await rpc("admin_get_reports", {
             p_status: state,
             p_offset: 0
         });
 
-        $(state + "Count").textContent = countLabel(reports.length);
+        $(state + "Count").textContent =
+            countLabel(reports.length);
     }
 }
 
-// REPORT MANAGEMENT
-
 async function loadReports() {
+
     const body = $("reportsBody");
+
     body.replaceChildren();
 
     const reports = await rpc("admin_get_reports", {
@@ -1208,65 +2286,77 @@ async function loadReports() {
     });
 
     counts.reports = reports.length;
+
     $("reportsEmpty").hidden = reports.length !== 0;
 
     for (const report of reports) {
-        const card = element("article", "", "report-card");
-        const header = element("div", "", "report-header");
+
+        const card = element("article", "", "record-card");
+        const header = element("div", "", "record-header");
 
         header.appendChild(element(
             "strong",
-            "REPORT #" + report.report_id.slice(0, 8).toUpperCase()
+            "REPORT #" +
+            report.report_id.slice(0, 8).toUpperCase()
         ));
 
         header.appendChild(element(
-            "span",
+            "strong",
             report.status.toUpperCase(),
-            "report-status " + reportColor(report.status)
+            reportColor(report.status)
         ));
 
         card.appendChild(header);
 
         card.appendChild(element(
-            "p", "Reported player: " + report.reported_name
+            "p",
+            "Reported player: " + report.reported_name
         ));
 
         card.appendChild(element(
-            "p", "Reported by: " + report.reporter_name, "muted"
+            "p",
+            "Reported by: " + report.reporter_name,
+            "muted"
         ));
 
         card.appendChild(element(
-            "p", "Reason: " + (REASONS[report.reason] || report.reason)
+            "p",
+            "Reason: " +
+            (REASONS[report.reason] || report.reason)
         ));
 
         card.appendChild(element(
             "div",
             report.description || "No description provided.",
-            "report-description"
+            "record-description"
         ));
 
         card.appendChild(element(
-            "p", "Submitted: " + date(report.created_at), "muted"
+            "p",
+            "Submitted: " + date(report.created_at),
+            "muted"
         ));
 
-        card.appendChild(actionButton(
-            "OPEN REPORT", () => openReport(report)
-        ));
+        card.appendChild(
+            actionButton("OPEN REPORT", () => openReport(report))
+        );
 
         body.appendChild(card);
     }
 
     await loadReportStats();
+
     message(reports.length + " report(s) loaded.", true);
 }
 
-// REPORT DETAILS
-
 function openReport(report) {
+
     if (busy || $("dashboard").hidden) return;
 
     selectedReport = report;
+
     const details = $("reportDetails");
+
     details.replaceChildren();
 
     const fields = [
@@ -1281,13 +2371,16 @@ function openReport(report) {
     ];
 
     for (const [label, value] of fields) {
-        details.appendChild(element("p", label + ": " + value));
+
+        details.appendChild(
+            element("p", label + ": " + value)
+        );
     }
 
     details.appendChild(element(
         "div",
         report.description || "No description provided.",
-        "report-description"
+        "record-description"
     ));
 
     $("reportStatus").value = report.status;
@@ -1295,16 +2388,23 @@ function openReport(report) {
     $("reportDialogMessage").textContent = "";
 
     updateReportActions();
+
     $("reportDialog").showModal();
 }
 
 function updateReportActions() {
+
     $("banReportedPlayer").disabled =
-        busy || !selectedReport || !selectedReport.reported_id;
+        busy ||
+        !selectedReport ||
+        !selectedReport.reported_id;
 }
 
 $("saveReport").onclick = () => run(async () => {
-    if (!selectedReport) throw new Error("No report selected.");
+
+    if (!selectedReport) {
+        throw new Error("No report selected.");
+    }
 
     const updated = await rpc("admin_update_report", {
         p_report_id: selectedReport.report_id,
@@ -1312,46 +2412,63 @@ $("saveReport").onclick = () => run(async () => {
         p_note: $("reportNote").value.trim()
     });
 
-    if (updated !== true) throw new Error("Report no longer exists.");
+    if (updated !== true) {
+        throw new Error("Report no longer exists.");
+    }
 
     $("reportDialog").close();
+
     selectedReport = null;
 
     try {
+
         await loadReports();
+
         message("Report updated successfully.", true);
+
     } catch {
+
         message("Report saved, but refreshing failed.");
     }
 });
 
 $("banReportedPlayer").onclick = () => run(async () => {
-    if (!selectedReport?.reported_id)
+
+    if (!selectedReport?.reported_id) {
         throw new Error("Reported player no longer exists.");
+    }
 
     const report = selectedReport;
 
-    // Retrieve the current player record, not an assumed role.
     const players = await rpc("admin_get_players", {
         p_search: report.reported_id,
         p_offset: 0
     });
 
-    const player = players.find(p => p.user_id === report.reported_id);
+    const player = players.find(
+        p => p.user_id === report.reported_id
+    );
 
     if (!player) throw new Error("Player not found.");
-    if (player.role === "owner") throw new Error("OWNER cannot be banned.");
-    if (player.banned) throw new Error("Player is already banned.");
+
+    if (player.role === "owner") {
+        throw new Error("OWNER cannot be banned.");
+    }
+
+    if (player.banned) {
+        throw new Error("Player is already banned.");
+    }
 
     if (
         $("reportStatus").value !== report.status ||
         $("reportNote").value !== (report.admin_note || "")
     ) {
-        if (!confirm("Unsaved report changes will be discarded. Continue?"))
-            return;
+
+        if (!confirm("Discard unsaved report changes?")) return;
     }
 
     $("reportDialog").close();
+
     selectedReport = null;
 
     openBan(player);
@@ -1362,6 +2479,7 @@ $("banReportedPlayer").onclick = () => run(async () => {
 });
 
 $("closeReport").onclick = () => {
+
     if (
         selectedReport &&
         (
@@ -1375,38 +2493,713 @@ $("closeReport").onclick = () => {
 };
 
 $("reportDialog").addEventListener("close", () => {
+
     selectedReport = null;
+
     $("reportDetails").replaceChildren();
     $("reportNote").value = "";
 });
 
+// ANNOUNCEMENTS
+
+function resetAnnouncementForm() {
+
+    editingAnnouncement = null;
+
+    $("announcementTitle").value = "";
+    $("announcementContent").value = "";
+    $("announcementCategory").value = "news";
+    $("announcementPinned").checked = false;
+
+    $("announcementFormTitle").textContent =
+        "Create Announcement";
+
+    $("publishAnnouncement").textContent =
+        "PUBLISH NOW";
+
+    $("saveAnnouncement").textContent =
+        "SAVE AS DRAFT";
+
+    $("cancelAnnouncement").hidden = true;
+}
+
+function editAnnouncement(post) {
+
+    if (busy || $("dashboard").hidden) return;
+
+    if (
+        $("announcementTitle").value.trim() ||
+        $("announcementContent").value.trim()
+    ) {
+
+        if (!confirm("Replace the current announcement form?")) return;
+    }
+
+    editingAnnouncement = post.id;
+
+    $("announcementTitle").value = post.title;
+    $("announcementContent").value = post.content;
+    $("announcementCategory").value = post.category;
+    $("announcementPinned").checked = post.pinned;
+
+    $("announcementFormTitle").textContent =
+        "Edit Announcement";
+
+    $("publishAnnouncement").textContent =
+        "SAVE AND PUBLISH";
+
+    $("saveAnnouncement").textContent =
+        "SAVE AND HIDE";
+
+    $("cancelAnnouncement").hidden = false;
+
+    $("announcementFormTitle").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+async function saveAnnouncement(published) {
+
+    const title = $("announcementTitle").value.trim();
+    const content = $("announcementContent").value.trim();
+    const category = $("announcementCategory").value;
+    const pinned = $("announcementPinned").checked;
+
+    if (!title || title.length > 150) {
+
+        throw new Error(
+            "Enter a title between 1 and 150 characters."
+        );
+    }
+
+    if (!content || content.length > 10000) {
+
+        throw new Error(
+            "Enter content between 1 and 10000 characters."
+        );
+    }
+
+    if (!Object.hasOwn(CATEGORIES, category)) {
+
+        throw new Error("Invalid category.");
+    }
+
+    if (
+        published &&
+        !confirm("Publish this announcement on the public website?")
+    ) return;
+
+    if (
+        editingAnnouncement &&
+        !published &&
+        !confirm("Save this announcement and hide it from the website?")
+    ) return;
+
+    const args = {
+        p_title: title,
+        p_content: content,
+        p_category: category,
+        p_published: published,
+        p_pinned: pinned
+    };
+
+    if (editingAnnouncement) {
+
+        const updated = await rpc(
+            "admin_update_announcement",
+            {
+                p_id: editingAnnouncement,
+                ...args
+            }
+        );
+
+        if (updated !== true) {
+
+            throw new Error(
+                "Announcement no longer exists."
+            );
+        }
+
+    } else {
+
+        await rpc("admin_create_announcement", args);
+    }
+
+    resetAnnouncementForm();
+
+    offsets.announcements = 0;
+
+    await refreshAfterAnnouncement(
+        published
+            ? "Announcement published successfully."
+            : "Draft saved successfully."
+    );
+}
+
+async function loadAnnouncements() {
+
+    const body = $("announcementsBody");
+
+    body.replaceChildren();
+
+    const posts = await rpc(
+        "admin_get_announcements",
+        {
+            p_offset: offsets.announcements
+        }
+    );
+
+    counts.announcements = posts.length;
+
+    $("announcementTotal").textContent = posts.length;
+
+    $("announcementPublished").textContent =
+        posts.filter(p => p.published).length;
+
+    $("announcementDrafts").textContent =
+        posts.filter(p => !p.published).length;
+
+    $("announcementsEmpty").hidden =
+        posts.length !== 0;
+
+    for (const post of posts) {
+
+        const card = element(
+            "article",
+            "",
+            "record-card" + (post.pinned ? " pinned" : "")
+        );
+
+        const header = element(
+            "div",
+            "",
+            "record-header"
+        );
+
+        header.appendChild(element(
+            "strong",
+            (CATEGORIES[post.category] || post.category).toUpperCase(),
+            "purple"
+        ));
+
+        header.appendChild(element(
+            "strong",
+            post.published ? "PUBLISHED" : "DRAFT",
+            post.published ? "success" : "gold"
+        ));
+
+        card.appendChild(header);
+
+        if (post.pinned) {
+
+            card.appendChild(
+                element("p", "PINNED ANNOUNCEMENT", "gold")
+            );
+        }
+
+        card.appendChild(element("h3", post.title));
+
+        card.appendChild(element(
+            "div",
+            post.content,
+            "record-description"
+        ));
+
+        card.appendChild(element(
+            "p",
+            "Created: " + date(post.created_at),
+            "muted"
+        ));
+
+        card.appendChild(element(
+            "p",
+            "Updated: " + date(post.updated_at),
+            "muted"
+        ));
+
+        if (post.published_at) {
+
+            card.appendChild(element(
+                "p",
+                "Published: " + date(post.published_at),
+                "muted"
+            ));
+        }
+
+        const actions = element("div", "", "toolbar");
+
+        actions.appendChild(actionButton(
+            "EDIT",
+            () => editAnnouncement(post)
+        ));
+
+        actions.appendChild(actionButton(
+            post.published ? "UNPUBLISH" : "PUBLISH",
+            () => toggleAnnouncementPublished(post)
+        ));
+
+        actions.appendChild(actionButton(
+            post.pinned ? "UNPIN" : "PIN",
+            () => toggleAnnouncementPinned(post)
+        ));
+
+        actions.appendChild(actionButton(
+            "DELETE",
+            () => deleteAnnouncement(post),
+            true
+        ));
+
+        card.appendChild(actions);
+
+        body.appendChild(card);
+    }
+
+    message(posts.length + " announcement(s) loaded.", true);
+}
+
+async function refreshAfterAnnouncement(text) {
+
+    try {
+
+        await loadAnnouncements();
+
+        message(text, true);
+
+    } catch {
+
+        message(text + " Refreshing the list failed.");
+    }
+}
+
+function toggleAnnouncementPublished(post) {
+
+    if (busy) return;
+
+    const published = !post.published;
+
+    if (!confirm(
+        published
+            ? "Publish this announcement?"
+            : "Hide this announcement from the public website?"
+    )) return;
+
+    run(async () => {
+
+        const changed = await rpc(
+            "admin_set_announcement_published",
+            {
+                p_id: post.id,
+                p_published: published
+            }
+        );
+
+        if (changed !== true) {
+            throw new Error("Announcement not found.");
+        }
+
+        await refreshAfterAnnouncement(
+            published
+                ? "Announcement published."
+                : "Announcement unpublished."
+        );
+    });
+}
+
+function toggleAnnouncementPinned(post) {
+
+    run(async () => {
+
+        const changed = await rpc(
+            "admin_set_announcement_pinned",
+            {
+                p_id: post.id,
+                p_pinned: !post.pinned
+            }
+        );
+
+        if (changed !== true) {
+            throw new Error("Announcement not found.");
+        }
+
+        await refreshAfterAnnouncement(
+            post.pinned
+                ? "Announcement unpinned."
+                : "Announcement pinned."
+        );
+    });
+}
+
+function deleteAnnouncement(post) {
+
+    if (busy) return;
+
+    if (!confirm(
+        "Permanently delete \"" + post.title + "\"?\n" +
+        "This cannot be undone."
+    )) return;
+
+    run(async () => {
+
+        const deleted = await rpc(
+            "admin_delete_announcement",
+            {
+                p_id: post.id
+            }
+        );
+
+        if (deleted !== true) {
+            throw new Error("Announcement not found.");
+        }
+
+        if (editingAnnouncement === post.id) {
+
+            resetAnnouncementForm();
+        }
+
+        if (
+            counts.announcements === 1 &&
+            offsets.announcements > 0
+        ) {
+
+            offsets.announcements -= PAGE_SIZE;
+        }
+
+        await refreshAfterAnnouncement(
+            "Announcement deleted permanently."
+        );
+    });
+}
+
+$("publishAnnouncement").onclick =
+    () => run(() => saveAnnouncement(true));
+
+$("saveAnnouncement").onclick =
+    () => run(() => saveAnnouncement(false));
+
+$("cancelAnnouncement").onclick = () => {
+
+    if (confirm("Discard announcement changes?")) {
+
+        resetAnnouncementForm();
+    }
+};
+
+$("refreshAnnouncements").onclick = () => run(async () => {
+
+    offsets.announcements = 0;
+
+    await loadAnnouncements();
+});
+
+// DUAL PASSKEY MANAGEMENT
+
+async function loadPasskeys() {
+
+    assertUnlocked();
+
+    const generation = securityGeneration;
+
+    const result = await api("list-passkeys");
+
+    assertUnlocked(generation);
+
+    const passkeys = result.passkeys || [];
+
+    registeredPasskeys = passkeys.length;
+
+    $("passkeyCount").textContent =
+        registeredPasskeys + " / 2";
+
+    const body = $("passkeysBody");
+
+    body.replaceChildren();
+
+    for (const slot of [1, 2]) {
+
+        const key = passkeys.find(
+            p => Number(p.slot) === slot
+        );
+
+        const card = element(
+            "div",
+            "",
+            "passkey-slot"
+        );
+
+        card.appendChild(element(
+            "h3",
+            "Passkey Slot " + slot
+        ));
+
+        if (key) {
+
+            card.appendChild(element(
+                "strong",
+                key.name || "Owner Passkey"
+            ));
+
+            card.appendChild(element(
+                "p",
+                "REGISTERED",
+                "success"
+            ));
+
+            card.appendChild(element(
+                "p",
+                "Created: " + date(key.createdAt),
+                "muted"
+            ));
+
+            card.appendChild(element(
+                "p",
+                "Last used: " + date(key.lastUsedAt),
+                "muted"
+            ));
+
+            card.appendChild(actionButton(
+                "RENAME",
+                () => renamePasskey(key)
+            ));
+
+        } else {
+
+            card.appendChild(element(
+                "p",
+                "AVAILABLE",
+                "gold"
+            ));
+
+            card.appendChild(element(
+                "p",
+                "Generate an activation code to register a second device.",
+                "muted"
+            ));
+        }
+
+        body.appendChild(card);
+    }
+
+    $("generateActivation").hidden =
+        registeredPasskeys !== 1;
+
+    $("passkeyHint").textContent =
+        registeredPasskeys >= 2
+            ? "Maximum number of Passkeys reached."
+            : "One additional Passkey can be registered.";
+
+    if (registeredPasskeys >= 2) {
+
+        clearActivation();
+    }
+}
+
+function renamePasskey(key) {
+
+    if (busy) return;
+
+    const name = prompt(
+        "Enter a new Passkey name:",
+        key.name
+    );
+
+    if (name === null) return;
+
+    if (!name.trim() || name.trim().length > 60) {
+
+        message("Enter a name between 1 and 60 characters.");
+
+        return;
+    }
+
+    run(async () => {
+
+        assertUnlocked();
+
+        const generation = securityGeneration;
+
+        const verified = await verifyExistingPasskey();
+
+        assertUnlocked(generation);
+
+        expires = Date.parse(verified.expiresAt);
+
+        $("expiry").textContent =
+            "Verified until " +
+            new Date(expires).toLocaleTimeString();
+
+        await api("rename-passkey", {
+            id: key.id,
+            name: name.trim()
+        });
+
+        assertUnlocked(generation);
+
+        await loadPasskeys();
+
+        message("Passkey renamed successfully.", true);
+    });
+}
+
+$("refreshPasskeys").onclick =
+    () => run(loadPasskeys);
+
+// GENERATE ACTIVATION CODE
+
+$("generateActivation").onclick = () => run(async () => {
+
+    assertUnlocked();
+
+    if (registeredPasskeys !== 1) {
+
+        throw new Error(
+            "Second Passkey slot unavailable."
+        );
+    }
+
+    clearActivation();
+
+    const generation = securityGeneration;
+
+    // Require another Passkey verification before generating a code.
+
+    const verified = await verifyExistingPasskey();
+
+    assertUnlocked(generation);
+
+    expires = Date.parse(verified.expiresAt);
+
+    $("expiry").textContent =
+        "Verified until " +
+        new Date(expires).toLocaleTimeString();
+
+    const result = await api("create-activation");
+
+    assertUnlocked(generation);
+
+    if (
+        typeof result.code !== "string" ||
+        !/^[A-Za-z0-9_-]{43}$/.test(result.code) ||
+        Date.parse(result.expiresAt) <= Date.now()
+    ) {
+
+        throw new Error(
+            "Invalid activation response."
+        );
+    }
+
+    activationValue = result.code;
+
+    activationExpires = Date.parse(result.expiresAt);
+
+    $("activationCode").textContent = activationValue;
+
+    $("activationBox").hidden = false;
+
+    updateActivationCountdown();
+
+    message(
+        "Activation code created. Use it on your second device.",
+        true
+    );
+});
+
+$("copyActivation").onclick = () => run(async () => {
+
+    assertUnlocked();
+
+    if (
+        !activationValue ||
+        Date.now() >= activationExpires
+    ) {
+
+        clearActivation();
+
+        throw new Error("Activation code expired.");
+    }
+
+    await navigator.clipboard.writeText(activationValue);
+
+    message("Activation code copied.", true);
+});
+
+$("hideActivation").onclick = () => {
+
+    clearActivation();
+
+    message(
+        "Code hidden. It remains valid until used or expired.",
+        true
+    );
+};
+
+function updateActivationCountdown() {
+
+    if (!activationExpires) return;
+
+    const remaining = Math.max(
+        0,
+        Math.ceil((activationExpires - Date.now()) / 1000)
+    );
+
+    if (!remaining) {
+
+        clearActivation();
+
+        return;
+    }
+
+    const minutes = Math.floor(remaining / 60);
+    const seconds = remaining % 60;
+
+    $("activationCountdown").textContent =
+        "Code expires in " +
+        minutes + ":" +
+        String(seconds).padStart(2, "0");
+}
+
 // PAGINATION
 
 function updatePagination() {
-    for (const name of ["players", "bans", "reports"]) {
+
+    for (const name of Object.keys(offsets)) {
+
         $(name + "Page").textContent =
             Math.floor(offsets[name] / PAGE_SIZE) + 1;
 
-        $(name + "Prev").disabled = busy || offsets[name] === 0;
-        $(name + "Next").disabled = busy || counts[name] < PAGE_SIZE;
+        $(name + "Prev").disabled =
+            busy || offsets[name] === 0;
+
+        $(name + "Next").disabled =
+            busy || counts[name] < PAGE_SIZE;
     }
 }
 
 const loaders = {
     players: loadPlayers,
     bans: loadBans,
-    reports: loadReports
+    reports: loadReports,
+    announcements: loadAnnouncements
 };
 
 for (const name of Object.keys(loaders)) {
+
     $(name + "Prev").onclick = () => run(async () => {
-        offsets[name] = Math.max(0, offsets[name] - PAGE_SIZE);
+
+        offsets[name] = Math.max(
+            0,
+            offsets[name] - PAGE_SIZE
+        );
+
         await loaders[name]();
     });
 
     $(name + "Next").onclick = () => run(async () => {
+
         if (counts[name] < PAGE_SIZE) return;
+
         offsets[name] += PAGE_SIZE;
+
         await loaders[name]();
     });
 }
@@ -1414,64 +3207,120 @@ for (const name of Object.keys(loaders)) {
 // NAVIGATION
 
 async function openPage(name) {
-    if ($("dashboard").hidden || !PAGES.includes(name)) return;
+
+    if (
+        $("dashboard").hidden ||
+        !PAGES.includes(name)
+    ) return;
+
+    assertUnlocked();
+
+    if (name !== "settings") {
+
+        clearActivation();
+    }
 
     currentPage = name;
 
-    for (const page of PAGES)
-        $("view-" + page).hidden = page !== name;
+    for (const page of PAGES) {
 
-    document.querySelectorAll("[data-page]").forEach(button => {
-        button.classList.toggle("selected", button.dataset.page === name);
-    });
+        $("view-" + page).hidden = page !== name;
+    }
+
+    document.querySelectorAll("[data-page]")
+        .forEach(button => {
+
+            button.classList.toggle(
+                "selected",
+                button.dataset.page === name
+            );
+        });
 
     $("adminMessage").textContent = "";
 
-    if (name === "overview") await loadOverview();
-    else if (loaders[name]) await loaders[name]();
+    if (name === "overview") {
+
+        await loadOverview();
+
+    } else if (name === "news") {
+
+        await loadAnnouncements();
+
+    } else if (name === "settings") {
+
+        await loadPasskeys();
+
+    } else if (loaders[name]) {
+
+        await loaders[name]();
+    }
 }
 
 // INITIALIZATION
 
 try {
-    if (!window.supabase) throw new Error("Supabase could not load.");
 
-    client = window.supabase.createClient(SUPABASE_URL, KEY, {
-        auth: {
-            flowType: "pkce",
-            persistSession: true,
-            autoRefreshToken: true,
-            detectSessionInUrl: true,
-            storage: window.sessionStorage,
-            storageKey: "shadowdevs-owner-v5"
+    if (!window.supabase) {
+
+        throw new Error("Supabase could not load.");
+    }
+
+    client = window.supabase.createClient(
+        SUPABASE_URL,
+        KEY,
+        {
+            auth: {
+                flowType: "pkce",
+                persistSession: true,
+                autoRefreshToken: true,
+                detectSessionInUrl: true,
+                storage: window.sessionStorage,
+                storageKey: "shadowdevs-owner-v5"
+            }
         }
-    });
+    );
 
     // PASSWORD LOGIN
 
     $("loginForm").onsubmit = event => {
+
         event.preventDefault();
 
         run(async () => {
+
             clearMessages();
 
             try {
-                const captchaToken = window.hcaptcha?.getResponse();
 
-                if (!captchaToken)
-                    throw new Error("Complete the CAPTCHA first.");
+                const captchaToken =
+                    window.hcaptcha?.getResponse();
 
-                const { error } = await client.auth.signInWithPassword({
-                    email: $("email").value.trim(),
-                    password: $("password").value,
-                    options: { captchaToken }
-                });
+                if (!captchaToken) {
+
+                    throw new Error(
+                        "Complete the CAPTCHA first."
+                    );
+                }
+
+                const { error } =
+                    await client.auth.signInWithPassword({
+
+                        email: $("email").value.trim(),
+                        password: $("password").value,
+
+                        options: {
+                            captchaToken
+                        }
+                    });
 
                 if (error) throw error;
 
                 $("password").value = "";
+
                 await status();
+
             } finally {
+
                 resetCaptcha();
             }
         });
@@ -1480,155 +3329,307 @@ try {
     // GITHUB LOGIN
 
     $("github").onclick = () => run(async () => {
-        const { error } = await client.auth.signInWithOAuth({
-            provider: "github",
-            options: { redirectTo: ADMIN_URL }
-        });
+
+        const { error } =
+            await client.auth.signInWithOAuth({
+                provider: "github",
+                options: {
+                    redirectTo: ADMIN_URL
+                }
+            });
 
         if (error) throw error;
     });
 
-    // REGISTER OWNER PASSKEY
+    // REGISTER FIRST PASSKEY
 
     $("register").onclick = () => run(async () => {
+
         const webauthn = passkey();
+
         const setupSecret = $("secret").value;
+
         $("secret").value = "";
 
-        const { options, challengeId } = await api(
-            "register-options", { setupSecret }
-        );
+        const { options, challengeId } =
+            await api("register-options", {
+                setupSecret
+            });
 
-        const credential = await webauthn.startRegistration({
-            optionsJSON: options
+        const credential =
+            await webauthn.startRegistration({
+                optionsJSON: options
+            });
+
+        await api("register-verify", {
+            challengeId,
+            credential,
+            name: "Primary Owner Passkey"
         });
 
-        await api("register-verify", { challengeId, credential });
         await status();
-        message("Owner passkey created. Now verify it.", true);
+
+        message(
+            "Owner Passkey created. Now verify it.",
+            true
+        );
     });
 
-    // VERIFY OWNER PASSKEY
+    // REGISTER SECOND PASSKEY
 
-    $("authenticate").onclick = () => run(async () => {
+    $("showSecondSetup").onclick = () => {
+
+        $("secondForm").hidden =
+            !$("secondForm").hidden;
+    };
+
+    $("registerSecond").onclick = () => run(async () => {
+
         const webauthn = passkey();
-        const { options, challengeId } = await api("auth-options");
 
-        const credential = await webauthn.startAuthentication({
-            optionsJSON: options
+        const code = $("activationInput").value.trim();
+
+        const name =
+            $("secondName").value.trim() ||
+            "Secondary Owner Passkey";
+
+        if (!/^[A-Za-z0-9_-]{43}$/.test(code)) {
+
+            throw new Error(
+                "Enter a valid activation code."
+            );
+        }
+
+        if (name.length > 60) {
+
+            throw new Error("Passkey name is too long.");
+        }
+
+        $("activationInput").value = "";
+
+        const { options, challengeId } =
+            await api("second-register-options", {
+                code
+            });
+
+        const credential =
+            await webauthn.startRegistration({
+                optionsJSON: options
+            });
+
+        await api("second-register-verify", {
+            challengeId,
+            credential,
+            name
         });
 
-        await api("auth-verify", { challengeId, credential });
+        await status();
+
+        message(
+            "Second Passkey registered. Verify your new Passkey to continue.",
+            true
+        );
+    });
+
+    // VERIFY EITHER PASSKEY
+
+    $("authenticate").onclick = () => run(async () => {
+
+        await verifyExistingPasskey();
+
         await status();
     });
 
     // SECURITY CONTROLS
 
     $("retry").onclick = () => run(status);
+
     $("cancel").onclick = () => run(logout);
+
     $("logout").onclick = () => run(logout);
 
     $("lockSession").onclick = () => run(async () => {
-        await api("revoke");
+
         screen("gate");
+
+        $("setup").hidden = true;
+        $("verify").hidden = true;
+        $("gateText").textContent = "Locking session...";
+
+        await api("revoke");
+
         await status(false);
+
         message("Admin session locked.", true);
     });
 
-    // NAVIGATION BUTTONS
+    // NAVIGATION
 
-    document.querySelectorAll("[data-page]").forEach(button => {
-        button.onclick = () => run(() => openPage(button.dataset.page));
-    });
+    document.querySelectorAll("[data-page]")
+        .forEach(button => {
 
-    document.querySelectorAll("[data-open]").forEach(button => {
-        button.onclick = () => run(() => openPage(button.dataset.open));
-    });
+            button.onclick = () => run(
+                () => openPage(button.dataset.page)
+            );
+        });
+
+    document.querySelectorAll("[data-open]")
+        .forEach(button => {
+
+            button.onclick = () => run(
+                () => openPage(button.dataset.open)
+            );
+        });
 
     // SEARCH AND REFRESH
 
     $("searchPlayers").onclick = () => run(async () => {
+
         offsets.players = 0;
+
         playerQuery = $("playerSearch").value.trim();
+
         await loadPlayers();
     });
 
     $("playerSearch").onkeydown = event => {
-        if (event.key === "Enter") $("searchPlayers").click();
+
+        if (event.key === "Enter") {
+
+            $("searchPlayers").click();
+        }
     };
 
     $("refreshBans").onclick = () => run(async () => {
+
         offsets.bans = 0;
+
         await loadBans();
     });
 
     $("refreshReports").onclick = () => run(async () => {
+
         offsets.reports = 0;
+
         await loadReports();
     });
 
     $("reportFilter").onchange = () => run(async () => {
+
         offsets.reports = 0;
+
         await loadReports();
     });
 
     // AUTH STATE
 
     client.auth.onAuthStateChange((event, session) => {
-        if (event === "SIGNED_OUT" || !session) screen("login");
+
+        if (event === "SIGNED_OUT" || !session) {
+
+            screen("login");
+        }
     });
 
     // SECURITY COUNTDOWN
 
     setInterval(() => {
+
         if ($("dashboard").hidden) return;
 
         const remaining = Math.max(
-            0, Math.ceil((expires - Date.now()) / 1000)
+            0,
+            Math.ceil((expires - Date.now()) / 1000)
         );
 
         const minutes = Math.floor(remaining / 60);
         const seconds = remaining % 60;
 
         $("countdown").textContent =
-            "Verification expires in " + minutes + ":" +
+            "Verification expires in " +
+            minutes + ":" +
             String(seconds).padStart(2, "0");
 
+        updateActivationCountdown();
+
         if (remaining === 0) {
+
             screen("gate");
+
             $("setup").hidden = true;
             $("verify").hidden = false;
-            $("gateText").textContent = "Verification expired. Verify again.";
-            message("Passkey verification has expired.");
+
+            $("gateText").textContent =
+                "Verification expired. Verify again.";
+
+            message(
+                "Passkey verification has expired."
+            );
         }
+
     }, 1000);
 
     // PERIODIC SECURITY CHECK
 
     setInterval(() => {
-        if (!$("dashboard").hidden && !busy)
-            run(() => status(false));
+
+        if (!$("dashboard").hidden && !busy) {
+
+            run(async () => {
+
+                const verified = await status(false);
+
+                if (
+                    verified &&
+                    currentPage === "settings"
+                ) {
+
+                    await loadPasskeys();
+                }
+            });
+        }
+
     }, 30000);
 
-    document.addEventListener("visibilitychange", () => {
-        if (!document.hidden && !$("dashboard").hidden && !busy)
-            run(() => status(false));
-    });
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+
+            if (
+                !document.hidden &&
+                !$("dashboard").hidden &&
+                !busy
+            ) {
+
+                run(() => status(false));
+            }
+        }
+    );
 
     // OAUTH CALLBACK
 
     const callbackError =
-        new URLSearchParams(location.search).get("error_description") ||
-        new URLSearchParams(location.hash.slice(1)).get("error_description");
+        new URLSearchParams(location.search)
+            .get("error_description") ||
+        new URLSearchParams(location.hash.slice(1))
+            .get("error_description");
 
-    if (callbackError) message(callbackError);
+    if (callbackError) {
+
+        message(callbackError);
+    }
 
     run(status);
 
 } catch (error) {
+
     message(error.message);
-    document.querySelectorAll("button").forEach(b => b.disabled = true);
+
+    document.querySelectorAll("button")
+        .forEach(button => button.disabled = true);
 }
+
 </script>
+
 </body>
 </html>
