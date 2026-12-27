@@ -1,14 +1,22 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
 
 <title>ShadowDevs Admin Center</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.105.0"></script>
-<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@13.3.0/dist/bundle/index.umd.min.js"></script>
+
+<script src="https://js.hcaptcha.com/1/api.js"
+        async defer></script>
 
 <style>
 
@@ -16,11 +24,16 @@
     box-sizing: border-box;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 body {
     margin: 0;
     background: #09060f;
-    color: white;
-    font-family: Arial, sans-serif;
+    color: #fff;
+    font: 16px Arial, sans-serif;
+    line-height: 1.55;
 }
 
 header {
@@ -32,45 +45,52 @@ header {
     font-weight: bold;
 }
 
-.login-box {
-    width: 90%;
-    max-width: 420px;
-    margin: 70px auto 20px;
-    background: #170d25;
-    padding: 30px;
-    border-radius: 18px;
-    border: 1px solid #842bc7;
+h1, h2, h3 {
+    color: #b65cff;
+    line-height: 1.2;
 }
 
-h1, h2 {
-    color: #b65cff;
+main {
+    padding: 24px;
+    min-height: 75vh;
+}
+
+.panel {
+    background: #170d25;
+    border: 1px solid #553377;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.auth {
+    max-width: 460px;
+    margin: 32px auto;
 }
 
 label {
     display: block;
-    margin-top: 10px;
+    margin: 12px 0 6px;
 }
 
 input {
     width: 100%;
-    padding: 15px;
-    margin: 8px 0;
+    padding: 14px;
     background: #09060f;
+    color: white;
     border: 1px solid #553377;
     border-radius: 8px;
-    color: white;
-    font-size: 16px;
+    font: inherit;
 }
 
 button {
     width: 100%;
-    padding: 15px;
-    margin-top: 15px;
-    border: none;
+    border: 0;
     border-radius: 8px;
+    padding: 14px;
+    margin-top: 14px;
     background: #842bc7;
     color: white;
-    font-size: 16px;
+    font: inherit;
     font-weight: bold;
     cursor: pointer;
 }
@@ -80,13 +100,14 @@ button:hover {
 }
 
 button:disabled {
-    opacity: 0.5;
+    opacity: .5;
     cursor: wait;
 }
 
-.passkey {
-    background: transparent;
-    border: 1px solid #b65cff;
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid #b65cff;
+    outline-offset: 3px;
 }
 
 .github {
@@ -94,59 +115,35 @@ button:disabled {
     border: 1px solid #666;
 }
 
-.github:hover {
-    background: #363b42;
+.secondary {
+    background: transparent;
+    border: 1px solid #b65cff;
 }
 
-.github svg {
-    width: 22px;
-    height: 22px;
-    vertical-align: middle;
-    margin-right: 10px;
-    fill: currentColor;
-}
-
-.separator {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 25px;
-    color: #aaa;
-    font-size: 12px;
-}
-
-.separator::before,
-.separator::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: #553377;
+.logout {
+    background: #a52d45;
 }
 
 .captcha {
     overflow-x: auto;
-    margin-top: 15px;
+    margin-top: 18px;
 }
 
-.hint {
-    font-size: 13px;
-    color: #aaaaaa;
-    line-height: 1.5;
+.grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
 }
 
-#message {
-    padding: 0 20px;
-    text-align: center;
-    color: #ff7777;
-    overflow-wrap: anywhere;
+.grid h3 {
+    margin-top: 0;
 }
 
-#message.success {
-    color: #8deba2;
-}
-
-#dashboard {
-    padding: 25px;
+.note, .grid p {
+    color: #bdb2ca;
+    font-size: 14px;
 }
 
 .role {
@@ -154,68 +151,62 @@ button:disabled {
     font-weight: bold;
 }
 
-.grid {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fit, minmax(200px, 1fr)
-    );
-    gap: 15px;
-    margin-top: 25px;
+#message {
+    max-width: 680px;
+    margin: 18px auto;
+    color: #ff9090;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
 }
 
-.panel {
-    background: #170d25;
-    border: 1px solid #553377;
-    border-radius: 12px;
-    padding: 25px;
-}
-
-.panel h3 {
-    color: #b65cff;
-}
-
-.panel p {
-    color: #aaaaaa;
-}
-
-.security {
-    margin-top: 25px;
-    max-width: 450px;
-}
-
-.logout {
-    background: #a52d45;
+#message.ok {
+    color: #8deba2;
 }
 
 footer {
-    padding: 25px;
     text-align: center;
-    color: #888888;
+    color: #aaa;
+    padding: 24px;
+    border-top: 1px solid #49216c;
     font-size: 13px;
 }
 
-[hidden] {
-    display: none !important;
-}
+@media (max-width: 480px) {
 
-@media (max-width: 420px) {
-
-    .login-box {
-        padding: 18px;
-        margin-top: 35px;
+    main {
+        padding: 12px;
     }
+
+    .panel {
+        padding: 18px;
+    }
+
+    header {
+        font-size: 20px;
+    }
+
 }
 
 </style>
+
 </head>
+
 
 <body>
 
 <header>
+
     SHADOWDEVS ADMIN CENTER
+
 </header>
 
-<section class="login-box" id="loginBox">
+
+<main>
+
+<!-- FIRST AUTHENTICATION FACTOR -->
+
+<section id="login"
+         class="panel auth">
 
     <h1>ADMIN LOGIN</h1>
 
@@ -223,623 +214,1008 @@ footer {
 
     <form id="loginForm">
 
-        <label for="email">Email</label>
+        <label for="email">
+            Email
+        </label>
 
         <input id="email"
                type="email"
-               placeholder="Email address"
                autocomplete="username"
                required>
 
-        <label for="password">Password</label>
+        <label for="password">
+            Password
+        </label>
 
         <input id="password"
                type="password"
-               placeholder="Password"
                autocomplete="current-password"
                required>
 
         <div class="captcha">
 
             <div class="h-captcha"
+
                  data-sitekey="cdd23618-dc96-4198-8b50-e3b23ed2fb06"
+
                  data-theme="dark">
+
             </div>
 
         </div>
 
-        <button id="loginButton"
-                type="submit">
+        <button type="submit">
+
             SECURE LOGIN
+
         </button>
 
     </form>
 
-    <div class="separator">
-        OR CONTINUE WITH
-    </div>
-
-    <button id="githubLogin"
+    <button id="github"
             class="github"
             type="button">
-
-        <svg viewBox="0 0 24 24"
-             aria-hidden="true">
-            <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.28.93.1-.73.39-1.23.71-1.51-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.65 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/>
-        </svg>
 
         SIGN IN WITH GITHUB
 
     </button>
 
-    <button id="passkeyLogin"
-            class="passkey"
-            type="button">
-        SIGN IN WITH PASSKEY
-    </button>
+    <p class="note">
 
-    <p class="hint">
-        Administration permissions are required
-        for all authentication methods.
+        OWNER access requires a separate
+        passkey verification.
+
     </p>
 
 </section>
+
+
+<!-- SECOND AUTHENTICATION FACTOR -->
+
+<section id="gate"
+         class="panel auth"
+         hidden>
+
+    <h1>OWNER SECURITY</h1>
+
+    <p id="gateText">
+
+        Checking your account...
+
+    </p>
+
+
+    <!-- INITIAL PASSKEY REGISTRATION -->
+
+    <div id="setup" hidden>
+
+        <label for="secret">
+
+            One-time setup secret
+
+        </label>
+
+        <input id="secret"
+               type="password"
+               autocomplete="off"
+               maxlength="256">
+
+        <button id="register"
+                type="button">
+
+            CREATE OWNER PASSKEY
+
+        </button>
+
+        <p class="note">
+
+            Only needed for the initial enrollment.
+
+        </p>
+
+    </div>
+
+
+    <!-- PASSKEY VERIFICATION -->
+
+    <div id="verify" hidden>
+
+        <button id="authenticate"
+                type="button">
+
+            VERIFY WITH PASSKEY
+
+        </button>
+
+        <p class="note">
+
+            Use Face ID, Touch ID,
+            Windows Hello or a security key.
+
+        </p>
+
+    </div>
+
+
+    <button id="retry"
+            class="secondary"
+            type="button">
+
+        CHECK STATUS
+
+    </button>
+
+    <button id="cancel"
+            class="logout"
+            type="button">
+
+        SIGN OUT
+
+    </button>
+
+</section>
+
+
+<!-- VERIFIED OWNER DASHBOARD -->
 
 <section id="dashboard" hidden>
 
     <h1>ADMIN DASHBOARD</h1>
 
-    <p id="welcome"></p>
-
     <p>
+
         Rank:
-        <span class="role" id="role"></span>
+        <span class="role">OWNER</span>
+
     </p>
+
+    <p id="expiry"></p>
+
 
     <div class="grid">
 
         <div class="panel">
+
             <h3>PLAYERS</h3>
-            <p>Player management — Coming soon</p>
+
+            <p>Coming soon</p>
+
         </div>
 
         <div class="panel">
+
             <h3>REPORTS</h3>
-            <p>Player reports — Coming soon</p>
+
+            <p>Coming soon</p>
+
         </div>
 
         <div class="panel">
+
             <h3>BANS</h3>
-            <p>Ban management — Coming soon</p>
+
+            <p>Coming soon</p>
+
         </div>
 
         <div class="panel">
+
             <h3>SERVERS</h3>
-            <p>Server management — Coming soon</p>
+
+            <p>Coming soon</p>
+
         </div>
 
         <div class="panel">
+
             <h3>ADMIN ROLES</h3>
-            <p>Permission management — Coming soon</p>
+
+            <p>Coming soon</p>
+
         </div>
 
         <div class="panel">
+
             <h3>ANNOUNCEMENTS</h3>
-            <p>Game announcements — Coming soon</p>
+
+            <p>Coming soon</p>
+
         </div>
 
         <div class="panel">
+
             <h3>AUDIT LOGS</h3>
-            <p>Administration history — Coming soon</p>
+
+            <p>Coming soon</p>
+
         </div>
 
         <div class="panel">
+
             <h3>GAME SETTINGS</h3>
-            <p>Game configuration — Coming soon</p>
+
+            <p>Coming soon</p>
+
         </div>
 
     </div>
 
-    <div class="panel security">
 
-        <h3>ACCOUNT SECURITY</h3>
+    <button id="logout"
+            class="logout"
+            type="button">
 
-        <button id="createPasskey"
-                class="passkey"
-                type="button">
-            CREATE PASSKEY
-        </button>
+        LOG OUT
 
-        <button id="logoutButton"
-                class="logout"
-                type="button">
-            LOG OUT
-        </button>
-
-    </div>
+    </button>
 
 </section>
 
+
 <p id="message"
    role="status"
-   aria-live="polite"></p>
+   aria-live="polite">
+</p>
+
+</main>
+
 
 <footer>
+
     © 2026 ShadowDevs |
-    Admin Center v0.0.4
+    Admin Center v0.0.5
+
 </footer>
+
 
 <script>
 
-const ADMIN_URL =
+
+const SUPABASE_URL =
+
+    "https://isktvbehzjktseinsyza.supabase.co";
+
+
+const KEY =
+
+    "sb_publishable_uf1pUP6itzEg15FJc8ciKw_M0r5MMHX";
+
+
+const ADMIN =
+
     "https://shadowdev74.github.io/ShadowDev-s-Shooter-Admin/";
 
-const client = supabase.createClient(
-    "https://isktvbehzjktseinsyza.supabase.co",
-    "sb_publishable_uf1pUP6itzEg15FJc8ciKw_M0r5MMHX",
-    {
-        auth: {
-
-            experimental: {
-                passkey: true
-            },
-
-            flowType: "pkce",
-            persistSession: true,
-            autoRefreshToken: true,
-            detectSessionInUrl: true,
-
-            storage: window.sessionStorage,
-
-            storageKey: "shadowdevs-admin-auth"
-        }
-    }
-);
 
 const $ = id => document.getElementById(id);
 
-const allowedRoles = [
-    "admin",
-    "owner",
-    "moderator"
-];
 
 let busy = false;
 
-function showMessage(text, success = false) {
+let expires = 0;
+
+let client;
+
+
+// DISPLAY MESSAGES
+
+function message(text, ok = false) {
 
     $("message").textContent = text;
 
-    $("message").className = success
-        ? "success"
+    $("message").className = ok
+
+        ? "ok"
+
         : "";
+
 }
 
-function setBusy(value) {
 
-    busy = value;
+// SWITCH PAGE
 
-    document.querySelectorAll("button, input")
-        .forEach(element => {
-            element.disabled = value;
-        });
+function page(id) {
 
-    $("loginButton").textContent = value
-        ? "PLEASE WAIT..."
-        : "SECURE LOGIN";
+    for (
+
+        const name of [
+            "login",
+            "gate",
+            "dashboard"
+        ]
+
+    ) {
+
+        $(name).hidden = name !== id;
+
+    }
+
+    if (id !== "dashboard") {
+
+        expires = 0;
+
+    }
+
 }
+
 
 function resetCaptcha() {
 
     try {
+
         window.hcaptcha?.reset();
-    } catch (error) {}
+
+    } catch {}
+
 }
 
-function getCaptchaToken() {
 
-    const token = window.hcaptcha?.getResponse();
+// PREVENT CONCURRENT UI OPERATIONS
 
-    if (!token) {
+async function run(fn) {
 
-        throw new Error(
-            "Please complete the CAPTCHA first."
+    if (busy) return;
+
+    busy = true;
+
+    document.querySelectorAll("button,input")
+        .forEach(e => e.disabled = true);
+
+    try {
+
+        await fn();
+
+    } catch (e) {
+
+        message(
+            e.message || "Operation failed."
         );
+
+    } finally {
+
+        busy = false;
+
+        document.querySelectorAll("button,input")
+            .forEach(e => e.disabled = false);
+
     }
 
-    return token;
-}
-
-function checkPasskeySupport() {
-
-    if (!window.isSecureContext ||
-        !window.PublicKeyCredential) {
-
-        throw new Error(
-            "Passkeys require a compatible browser."
-        );
-    }
-
-    if (
-        typeof client.auth.signInWithPasskey !== "function" ||
-        typeof client.auth.registerPasskey !== "function"
-    ) {
-
-        throw new Error("Passkey API unavailable.");
-    }
-}
-
-function hideDashboard() {
-
-    $("dashboard").hidden = true;
-    $("loginBox").hidden = false;
-
-    $("welcome").textContent = "";
-    $("role").textContent = "";
 }
 
 
-// ADMIN PERMISSIONS
+// CONNECT TO OWNER SECURITY
 
-async function verifyAdmin() {
+async function api(action, extra = {}) {
 
     const { data, error } =
-        await client.auth.getUser();
+        await client.auth.getSession();
 
-    if (error || !data?.user) {
-
-        throw new Error(
-            "Unable to verify your account."
-        );
-    }
-
-    const { data: roleData, error: roleError } =
-        await client
-
-            .from("user_roles")
-            .select("role")
-            .eq("user_id", data.user.id)
-            .maybeSingle();
-
-    if (roleError) {
+    if (error || !data.session) {
 
         throw new Error(
-            "Unable to verify permissions."
+            "Please sign in again."
         );
+
     }
 
-    const role = roleData?.role || "player";
+    const res = await fetch(
 
-    if (!allowedRoles.includes(role)) {
+        SUPABASE_URL +
+            "/functions/v1/owner-security",
 
-        throw new Error(
-            "ACCESS DENIED: Administration permissions required."
-        );
-    }
+        {
 
-    $("welcome").textContent =
-        "Welcome, " +
-        (
-            data.user.user_metadata?.nickname ||
-            data.user.user_metadata?.user_name ||
-            data.user.user_metadata?.full_name ||
-            "Administrator"
-        );
+            method: "POST",
 
-    $("role").textContent = role.toUpperCase();
+            cache: "no-store",
 
-    $("password").value = "";
+            headers: {
 
-    $("loginBox").hidden = true;
-    $("dashboard").hidden = false;
-}
+                "Content-Type":
+                    "application/json",
 
+                "apikey": KEY,
 
-async function handleLoginError(error) {
+                "Authorization":
 
-    hideDashboard();
+                    "Bearer " +
+                    data.session.access_token
 
-    try {
+            },
 
-        await client.auth.signOut({
-            scope: "local"
-        });
+            body:
 
-    } catch (logoutError) {}
+                JSON.stringify({
 
-    showMessage(error.message);
-}
+                    action,
 
+                    ...extra
 
-// PASSWORD LOGIN
+                })
 
-$("loginForm").addEventListener(
-    "submit",
-    async function(event) {
-
-        event.preventDefault();
-
-        if (busy) return;
-
-        setBusy(true);
-        showMessage("");
-
-        try {
-
-            const captchaToken = getCaptchaToken();
-
-            const { error } =
-                await client.auth.signInWithPassword({
-
-                    email: $("email").value.trim(),
-
-                    password: $("password").value,
-
-                    options: {
-                        captchaToken
-                    }
-                });
-
-            if (error) throw error;
-
-            await verifyAdmin();
-
-            showMessage(
-                "ACCESS GRANTED",
-                true
-            );
-
-        } catch (error) {
-
-            await handleLoginError(error);
-
-        } finally {
-
-            resetCaptcha();
-            setBusy(false);
         }
-    }
-);
 
-
-// GITHUB OAUTH
-
-$("githubLogin").onclick = async function() {
-
-    if (busy) return;
-
-    setBusy(true);
-
-    showMessage(
-        "Redirecting to GitHub...",
-        true
     );
 
-    try {
+    const result = await res.json()
+        .catch(() => ({}));
 
-        const { error } =
-            await client.auth.signInWithOAuth({
+    if (!res.ok) {
 
-                provider: "github",
+        throw new Error(
 
-                options: {
-                    redirectTo: ADMIN_URL
-                }
-            });
+            result.error ||
 
-        if (error) throw error;
+            result.message ||
 
-    } catch (error) {
+            "Owner Security error: " + res.status
 
-        showMessage(error.message);
-        setBusy(false);
-    }
-};
-
-
-// PASSKEY LOGIN
-
-$("passkeyLogin").onclick = async function() {
-
-    if (busy) return;
-
-    setBusy(true);
-    showMessage("");
-
-    try {
-
-        checkPasskeySupport();
-
-        const captchaToken = getCaptchaToken();
-
-        const { data, error } =
-            await client.auth.signInWithPasskey({
-
-                options: {
-                    captchaToken
-                }
-            });
-
-        if (error) throw error;
-
-        if (!data?.session) {
-            throw new Error("No session created.");
-        }
-
-        await verifyAdmin();
-
-        showMessage(
-            "ACCESS GRANTED — PASSKEY VERIFIED",
-            true
         );
 
-    } catch (error) {
-
-        await handleLoginError(error);
-
-    } finally {
-
-        resetCaptcha();
-        setBusy(false);
     }
-};
+
+    return result;
+
+}
 
 
-// CREATE PASSKEY
+// VERIFY OWNER AND SECOND FACTOR STATUS
 
-$("createPasskey").onclick = async function() {
-
-    if (busy) return;
-
-    setBusy(true);
-    showMessage("");
+async function status() {
 
     try {
-
-        await verifyAdmin();
-
-    } catch (error) {
-
-        await handleLoginError(error);
-
-        setBusy(false);
-
-        return;
-    }
-
-    try {
-
-        checkPasskeySupport();
-
-        const { error } =
-            await client.auth.registerPasskey();
-
-        if (error) throw error;
-
-        showMessage(
-            "PASSKEY CREATED SUCCESSFULLY!",
-            true
-        );
-
-    } catch (error) {
-
-        showMessage(error.message);
-
-    } finally {
-
-        setBusy(false);
-    }
-};
-
-
-// LOGOUT
-
-$("logoutButton").onclick = async function() {
-
-    if (busy) return;
-
-    setBusy(true);
-
-    try {
-
-        const { error } =
-            await client.auth.signOut({
-                scope: "local"
-            });
-
-        if (error) throw error;
-
-        hideDashboard();
-
-        $("loginForm").reset();
-
-        resetCaptcha();
-
-        showMessage(
-            "Successfully signed out.",
-            true
-        );
-
-    } catch (error) {
-
-        hideDashboard();
-
-        showMessage(error.message);
-
-    } finally {
-
-        setBusy(false);
-    }
-};
-
-
-// AUTH STATE
-
-client.auth.onAuthStateChange(
-    (event, session) => {
-
-        if (!session || event === "SIGNED_OUT") {
-
-            hideDashboard();
-        }
-    }
-);
-
-
-// VERIFY SESSION AFTER OAUTH REDIRECT
-
-async function initializeAdmin() {
-
-    setBusy(true);
-
-    try {
-
-        const params = new URLSearchParams(
-            window.location.search
-        );
-
-        const hashParams = new URLSearchParams(
-            window.location.hash.substring(1)
-        );
-
-        const oauthError =
-            params.get("error_description") ||
-            hashParams.get("error_description");
-
-        if (oauthError) {
-            throw new Error(oauthError);
-        }
 
         const { data, error } =
             await client.auth.getSession();
 
         if (error) throw error;
 
-        if (data.session) {
+        if (!data.session) {
 
-            await verifyAdmin();
+            page("login");
 
-            showMessage(
-                "ACCESS GRANTED",
-                true
-            );
+            return;
 
-        } else {
-
-            hideDashboard();
         }
 
-    } catch (error) {
+        const result = await api("status");
 
-        await handleLoginError(error);
+        if (
 
-    } finally {
+            result.verified === true &&
 
-        setBusy(false);
+            Date.parse(result.expiresAt) > Date.now()
+
+        ) {
+
+            expires =
+                Date.parse(result.expiresAt);
+
+            $("expiry").textContent =
+
+                "Passkey verified until " +
+
+                new Date(expires).toLocaleTimeString();
+
+            page("dashboard");
+
+            message(
+
+                "ACCESS GRANTED",
+
+                true
+
+            );
+
+            return;
+
+        }
+
+
+        page("gate");
+
+
+        $("setup").hidden =
+
+            result.registered !== false;
+
+
+        $("verify").hidden =
+
+            result.registered !== true;
+
+
+        $("gateText").textContent =
+
+            result.registered
+
+                ? "Verify your owner passkey to continue."
+
+                : "Register your separate owner passkey.";
+
+
+        message("");
+
+    } catch (e) {
+
+        page("gate");
+
+        $("setup").hidden = true;
+
+        $("verify").hidden = true;
+
+        $("gateText").textContent =
+
+            "Access locked.";
+
+        message(e.message);
+
     }
+
 }
 
-initializeAdmin();
+
+// BROWSER PASSKEY SUPPORT
+
+function passkey() {
+
+    if (
+
+        !window.isSecureContext ||
+
+        !window.PublicKeyCredential ||
+
+        !window.SimpleWebAuthnBrowser
+
+    ) {
+
+        throw new Error(
+
+            "Open this HTTPS page in a WebAuthn-compatible browser."
+
+        );
+
+    }
+
+    return window.SimpleWebAuthnBrowser;
+
+}
+
+
+// REVOKE SESSION AND SIGN OUT
+
+async function logout() {
+
+    page("login");
+
+    $("secret").value = "";
+
+    try {
+
+        await api("revoke");
+
+    } catch {}
+
+    const { error } =
+
+        await client.auth.signOut({
+
+            scope: "local"
+
+        });
+
+    if (error) {
+
+        page("gate");
+
+        $("setup").hidden = true;
+
+        $("verify").hidden = true;
+
+        throw error;
+
+    }
+
+    $("loginForm").reset();
+
+    resetCaptcha();
+
+    message(
+
+        "Signed out.",
+
+        true
+
+    );
+
+}
+
+
+// INITIALIZE SUPABASE
+
+try {
+
+    if (!window.supabase) {
+
+        throw new Error(
+            "Supabase could not load."
+        );
+
+    }
+
+    client = window.supabase.createClient(
+
+        SUPABASE_URL,
+
+        KEY,
+
+        {
+
+            auth: {
+
+                flowType: "pkce",
+
+                persistSession: true,
+
+                autoRefreshToken: true,
+
+                detectSessionInUrl: true,
+
+                storage: window.sessionStorage,
+
+                storageKey: "shadowdevs-owner-v5"
+
+            }
+
+        }
+
+    );
+
+
+    // EMAIL AND PASSWORD LOGIN
+
+    $("loginForm").onsubmit = e => {
+
+        e.preventDefault();
+
+        run(async () => {
+
+            message("");
+
+            try {
+
+                const captchaToken =
+
+                    window.hcaptcha?.getResponse();
+
+                if (!captchaToken) {
+
+                    throw new Error(
+
+                        "Complete the CAPTCHA first."
+
+                    );
+
+                }
+
+                const { error } =
+
+                    await client.auth.signInWithPassword({
+
+                        email:
+                            $("email").value.trim(),
+
+                        password:
+                            $("password").value,
+
+                        options: {
+
+                            captchaToken
+
+                        }
+
+                    });
+
+                if (error) throw error;
+
+                $("password").value = "";
+
+                await status();
+
+            } finally {
+
+                resetCaptcha();
+
+            }
+
+        });
+
+    };
+
+
+    // GITHUB LOGIN
+
+    $("github").onclick = () =>
+
+        run(async () => {
+
+            const { error } =
+
+                await client.auth.signInWithOAuth({
+
+                    provider: "github",
+
+                    options: {
+
+                        redirectTo: ADMIN
+
+                    }
+
+                });
+
+            if (error) throw error;
+
+        });
+
+
+    // CREATE OWNER PASSKEY
+
+    $("register").onclick = () =>
+
+        run(async () => {
+
+            const webauthn = passkey();
+
+            const setupSecret =
+
+                $("secret").value;
+
+            $("secret").value = "";
+
+            const {
+
+                options,
+
+                challengeId
+
+            } = await api(
+
+                "register-options",
+
+                {
+
+                    setupSecret
+
+                }
+
+            );
+
+            const credential =
+
+                await webauthn.startRegistration({
+
+                    optionsJSON: options
+
+                });
+
+            await api(
+
+                "register-verify",
+
+                {
+
+                    challengeId,
+
+                    credential
+
+                }
+
+            );
+
+            await status();
+
+            message(
+
+                "Owner passkey created. Now verify it.",
+
+                true
+
+            );
+
+        });
+
+
+    // VERIFY OWNER PASSKEY
+
+    $("authenticate").onclick = () =>
+
+        run(async () => {
+
+            const webauthn = passkey();
+
+            const {
+
+                options,
+
+                challengeId
+
+            } = await api("auth-options");
+
+            const credential =
+
+                await webauthn.startAuthentication({
+
+                    optionsJSON: options
+
+                });
+
+            await api(
+
+                "auth-verify",
+
+                {
+
+                    challengeId,
+
+                    credential
+
+                }
+
+            );
+
+            await status();
+
+        });
+
+
+    // STATUS AND LOGOUT BUTTONS
+
+    $("retry").onclick =
+
+        () => run(status);
+
+
+    $("cancel").onclick =
+
+    $("logout").onclick =
+
+        () => run(logout);
+
+
+    // SESSION STATE
+
+    client.auth.onAuthStateChange(
+
+        (event, session) => {
+
+            if (
+
+                event === "SIGNED_OUT" ||
+
+                !session
+
+            ) {
+
+                page("login");
+
+            }
+
+        }
+
+    );
+
+
+    // OAUTH CALLBACK
+
+    const callbackError =
+
+        new URLSearchParams(location.search)
+
+            .get("error_description")
+
+        ||
+
+        new URLSearchParams(location.hash.slice(1))
+
+            .get("error_description");
+
+
+    if (callbackError) {
+
+        message(callbackError);
+
+    }
+
+
+    run(status);
+
+
+    // LOCK DASHBOARD AFTER EXPIRY
+
+    setInterval(() => {
+
+        if (
+
+            !$("dashboard").hidden &&
+
+            Date.now() >= expires
+
+        ) {
+
+            page("gate");
+
+            $("setup").hidden = true;
+
+            $("verify").hidden = false;
+
+            $("gateText").textContent =
+
+                "Verification expired. Verify again.";
+
+            message(
+
+                "Passkey verification has expired."
+
+            );
+
+        }
+
+    }, 1000);
+
+
+    // PERIODIC SERVER-SIDE STATUS CHECK
+
+    setInterval(() => {
+
+        if (
+
+            !$("dashboard").hidden &&
+
+            !busy
+
+        ) {
+
+            run(status);
+
+        }
+
+    }, 30000);
+
+
+    document.addEventListener(
+
+        "visibilitychange",
+
+        () => {
+
+            if (
+
+                !document.hidden &&
+
+                !$("dashboard").hidden &&
+
+                !busy
+
+            ) {
+
+                run(status);
+
+            }
+
+        }
+
+    );
+
+
+} catch (e) {
+
+    message(e.message);
+
+    document.querySelectorAll("button")
+
+        .forEach(e => e.disabled = true);
+
+}
+
 
 </script>
 
