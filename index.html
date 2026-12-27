@@ -23,13 +23,9 @@
     --gold: #ffd000;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-[hidden] {
-    display: none !important;
-}
+[hidden] { display: none !important; }
 
 body {
     margin: 0;
@@ -39,9 +35,7 @@ body {
     line-height: 1.5;
 }
 
-button, input, select, textarea {
-    font: inherit;
-}
+button, input, select, textarea { font: inherit; }
 
 button {
     border: 0;
@@ -53,9 +47,7 @@ button {
     cursor: pointer;
 }
 
-button:hover {
-    background: #a855f7;
-}
+button:hover { background: #a855f7; }
 
 button:disabled {
     opacity: .45;
@@ -71,9 +63,7 @@ input, select, textarea {
     border-radius: 9px;
 }
 
-input[type="checkbox"] {
-    width: auto;
-}
+input[type="checkbox"] { width: auto; }
 
 textarea {
     min-height: 110px;
@@ -86,41 +76,19 @@ label {
     color: var(--muted);
 }
 
-h1, h2, h3 {
-    margin-top: 0;
-}
+h1, h2, h3 { margin-top: 0; }
 
-h2, h3, a {
-    color: var(--accent);
-}
+h2, h3, a { color: var(--accent); }
 
-p, td, pre {
-    overflow-wrap: anywhere;
-}
+p, td, pre { overflow-wrap: anywhere; }
 
-pre {
-    white-space: pre-wrap;
-}
+pre { white-space: pre-wrap; }
 
-.muted {
-    color: var(--muted);
-}
-
-.success {
-    color: var(--green);
-}
-
-.danger-text {
-    color: var(--red);
-}
-
-.gold {
-    color: var(--gold);
-}
-
-.purple {
-    color: var(--accent);
-}
+.muted { color: var(--muted); }
+.success { color: var(--green); }
+.danger-text { color: var(--red); }
+.gold { color: var(--gold); }
+.purple { color: var(--accent); }
 
 .full {
     width: 100%;
@@ -132,13 +100,8 @@ pre {
     border: 1px solid var(--border);
 }
 
-.danger {
-    background: #a52d45;
-}
-
-.danger:hover {
-    background: #c43b58;
-}
+.danger { background: #a52d45; }
+.danger:hover { background: #c43b58; }
 
 .github {
     background: #24292f;
@@ -225,9 +188,7 @@ pre {
     overflow-wrap: anywhere;
 }
 
-.message.ok {
-    color: var(--green);
-}
+.message.ok { color: var(--green); }
 
 .app {
     display: grid;
@@ -281,9 +242,7 @@ pre {
     font-weight: bold;
 }
 
-.sidebar-bottom {
-    margin-top: auto;
-}
+.sidebar-bottom { margin-top: auto; }
 
 .owner-label {
     color: var(--gold);
@@ -291,9 +250,7 @@ pre {
     font-size: 13px;
 }
 
-.main {
-    min-width: 0;
-}
+.main { min-width: 0; }
 
 .topbar {
     display: flex;
@@ -305,9 +262,7 @@ pre {
     border-bottom: 1px solid var(--border);
 }
 
-.content {
-    padding: 28px;
-}
+.content { padding: 28px; }
 
 .page-heading {
     font-size: 30px;
@@ -358,9 +313,7 @@ pre {
     min-width: 140px;
 }
 
-.table-scroll {
-    overflow-x: auto;
-}
+.table-scroll { overflow-x: auto; }
 
 table {
     width: 100%;
@@ -385,9 +338,7 @@ td.uid {
     min-width: 130px;
 }
 
-tbody tr:hover {
-    background: #211331;
-}
+tbody tr:hover { background: #211331; }
 
 .pagination {
     display: flex;
@@ -403,6 +354,8 @@ tbody tr:hover {
     text-align: center;
 }
 
+/* NORTON PASSKEY COMPATIBILITY */
+
 dialog {
     width: min(620px, 92vw);
     max-height: 90vh;
@@ -414,8 +367,35 @@ dialog {
     padding: 25px;
 }
 
-dialog::backdrop {
+dialog[open] {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    z-index: 1000;
+}
+
+#dialogBackdrop {
+    position: fixed;
+    inset: 0;
     background: rgba(0,0,0,.8);
+    z-index: 999;
+}
+
+#passkeyNotice {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(480px, 90vw);
+    padding: 20px;
+    background: var(--panel);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    z-index: 900;
+    text-align: center;
+    pointer-events: none;
 }
 
 .record-card {
@@ -426,9 +406,7 @@ dialog::backdrop {
     margin-bottom: 14px;
 }
 
-.record-card.pinned {
-    border-color: var(--gold);
-}
+.record-card.pinned { border-color: var(--gold); }
 
 .record-header {
     display: flex;
@@ -526,9 +504,7 @@ footer {
 }
 
 @media (max-width: 760px) {
-    .app {
-        grid-template-columns: 1fr;
-    }
+    .app { grid-template-columns: 1fr; }
 
     .sidebar {
         padding: 15px;
@@ -551,29 +527,12 @@ footer {
         white-space: nowrap;
     }
 
-    .nav-label {
-        display: none;
-    }
-
-    .sidebar-bottom {
-        margin-top: 0;
-    }
-
-    .content, .topbar {
-        padding: 15px;
-    }
-
-    .panel {
-        padding: 18px;
-    }
-
-    .page-heading {
-        font-size: 25px;
-    }
-
-    .management-grid {
-        grid-template-columns: 1fr;
-    }
+    .nav-label { display: none; }
+    .sidebar-bottom { margin-top: 0; }
+    .content, .topbar { padding: 15px; }
+    .panel { padding: 18px; }
+    .page-heading { font-size: 25px; }
+    .management-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -642,10 +601,8 @@ footer {
 
                 <label for="secret">One-time setup secret</label>
 
-                <input id="secret"
-                       type="password"
-                       autocomplete="off"
-                       maxlength="256">
+                <input id="secret" type="password"
+                       autocomplete="off" maxlength="256">
 
                 <button id="register" class="full">
                     CREATE OWNER PASSKEY
@@ -675,9 +632,7 @@ footer {
 
                 <div id="secondForm" hidden>
 
-                    <label for="activationInput">
-                        Activation code
-                    </label>
+                    <label for="activationInput">Activation code</label>
 
                     <input id="activationInput"
                            type="password"
@@ -686,9 +641,7 @@ footer {
                            spellcheck="false"
                            maxlength="43">
 
-                    <label for="secondName">
-                        Passkey name
-                    </label>
+                    <label for="secondName">Passkey name</label>
 
                     <input id="secondName"
                            maxlength="60"
@@ -696,7 +649,7 @@ footer {
 
                     <p class="muted">
                         Generate an activation code in Settings
-                        on your already verified device.
+                        on your verified device.
                         The code is valid for 5 minutes.
                     </p>
 
@@ -723,7 +676,7 @@ footer {
     </main>
 
     <footer>
-        © 2026 ShadowDev | Admin Center v0.0.11
+        © 2026 ShadowDev | Admin Center v0.0.11.1
     </footer>
 
 </div>
@@ -854,10 +807,8 @@ footer {
                 </div>
 
                 <div class="panel">
-
                     <h2>Recent activity</h2>
                     <div id="recentActivity" class="muted"></div>
-
                 </div>
 
             </section>
@@ -1169,8 +1120,7 @@ footer {
                     </div>
 
                     <a href="https://shadowdev74.github.io/ShadowDev-s-Shooter/#news"
-                       target="_blank"
-                       rel="noopener noreferrer">
+                       target="_blank" rel="noopener noreferrer">
                         Open public news page
                     </a>
 
@@ -1192,15 +1142,13 @@ footer {
 
                     <div class="pagination">
 
-                        <button id="announcementsPrev"
-                                class="small secondary">
+                        <button id="announcementsPrev" class="small secondary">
                             PREVIOUS
                         </button>
 
                         <span id="announcementsPage">1</span>
 
-                        <button id="announcementsNext"
-                                class="small secondary">
+                        <button id="announcementsNext" class="small secondary">
                             NEXT
                         </button>
 
@@ -1209,8 +1157,6 @@ footer {
                 </div>
 
             </section>
-
-            <!-- AUDIT LOGS -->
 
             <section id="view-audit" hidden>
 
@@ -1280,7 +1226,7 @@ footer {
                     <p>Passkey verification: Required</p>
                     <p>Verification duration: 30 minutes</p>
                     <p>Sensitive actions: Fresh Passkey required</p>
-                    <p>Admin Center version: 0.0.11</p>
+                    <p>Admin Center version: 0.0.11.1</p>
 
                     <button id="lockSession" class="secondary">
                         LOCK ADMIN SESSION
@@ -1375,10 +1321,33 @@ footer {
         </div>
 
         <footer>
-            © 2026 ShadowDev | Admin Center v0.0.11
+            © 2026 ShadowDev | Admin Center v0.0.11.1
         </footer>
 
     </main>
+
+</div>
+
+<!-- CUSTOM DIALOG BACKDROP -->
+
+<div id="dialogBackdrop" hidden></div>
+
+<!-- PASSKEY VERIFICATION NOTICE -->
+
+<div id="passkeyNotice" role="status" hidden>
+
+    <strong class="purple">
+        OWNER PASSKEY VERIFICATION
+    </strong>
+
+    <p>
+        Complete authentication in your password manager
+        or device security window.
+    </p>
+
+    <p class="muted">
+        Waiting for verification...
+    </p>
 
 </div>
 
@@ -1393,9 +1362,7 @@ footer {
         <div id="profileName" class="profile-name"></div>
 
         <p id="profileUID" class="profile-uid"></p>
-
         <p id="profileRole" class="purple"></p>
-
         <p id="profileStatus"></p>
 
     </div>
@@ -1508,7 +1475,7 @@ footer {
 
 </dialog>
 
-<!-- DELETE ACCOUNT CONFIRMATION -->
+<!-- DELETE ACCOUNT -->
 
 <dialog id="deleteDialog">
 
@@ -1520,9 +1487,7 @@ footer {
         This action permanently deletes the selected account.
     </p>
 
-    <p>
-        Fresh Owner Passkey verification is required.
-    </p>
+    <p>Fresh Owner Passkey verification is required.</p>
 
     <label for="deleteConfirmation">
         Type DELETE to confirm:
@@ -1649,6 +1614,13 @@ const PAGES = [
     "settings"
 ];
 
+const DIALOGS = [
+    "playerDialog",
+    "deleteDialog",
+    "banDialog",
+    "reportDialog"
+];
+
 const REASONS = {
     cheating: "Cheating",
     exploiting: "Bug exploiting",
@@ -1691,6 +1663,7 @@ let auditQuery = null;
 let activationValue = "";
 let activationExpires = 0;
 let registeredPasskeys = 0;
+let passkeyInProgress = false;
 
 const offsets = {
     players: 0,
@@ -1708,12 +1681,144 @@ const counts = {
     audit: 0
 };
 
-const DIALOGS = [
-    "playerDialog",
-    "deleteDialog",
-    "banDialog",
-    "reportDialog"
-];
+// CUSTOM DIALOG SYSTEM
+
+function syncDialogs() {
+
+    const visible = DIALOGS.some(id =>
+        $(id).open && !$(id).hidden
+    );
+
+    $("dialogBackdrop").hidden =
+        !visible || passkeyInProgress;
+
+    document.body.style.overflow =
+        visible && !passkeyInProgress
+            ? "hidden"
+            : "";
+}
+
+function showDialog(id) {
+
+    assertUnlocked();
+
+    const dialog = $(id);
+
+    dialog.hidden = false;
+
+    if (!dialog.open) {
+        dialog.show();
+    }
+
+    syncDialogs();
+}
+
+function closeDialog(id) {
+
+    const dialog = $(id);
+
+    if (dialog.open) {
+        dialog.close();
+    }
+
+    dialog.hidden = false;
+
+    syncDialogs();
+}
+
+DIALOGS.forEach(id => {
+
+    $(id).addEventListener("close", syncDialogs);
+
+    $(id).addEventListener("cancel", event => {
+
+        if (busy) {
+            event.preventDefault();
+        }
+    });
+});
+
+document.addEventListener("keydown", event => {
+
+    if (
+        event.key === "Escape" &&
+        !busy &&
+        !passkeyInProgress
+    ) {
+
+        const opened = DIALOGS.find(id =>
+            $(id).open && !$(id).hidden
+        );
+
+        if (opened) {
+            closeDialog(opened);
+        }
+    }
+});
+
+// PASSKEY WINDOW COMPATIBILITY
+
+async function withPasskeyWindow(operation) {
+
+    if (passkeyInProgress) {
+        throw new Error("Passkey verification already running.");
+    }
+
+    const generation = securityGeneration;
+
+    const opened = DIALOGS.filter(id =>
+        $(id).open && !$(id).hidden
+    );
+
+    passkeyInProgress = true;
+
+    opened.forEach(id => {
+        $(id).hidden = true;
+    });
+
+    $("dialogBackdrop").hidden = true;
+    $("passkeyNotice").hidden = false;
+
+    document.body.style.overflow = "";
+
+    try {
+
+        // Allow the browser to remove the dialog
+        // and backdrop before WebAuthn starts.
+
+        await new Promise(resolve => {
+            setTimeout(resolve, 100);
+        });
+
+        if (generation !== securityGeneration) {
+            throw new Error("Session changed.");
+        }
+
+        return await operation();
+
+    } finally {
+
+        passkeyInProgress = false;
+
+        $("passkeyNotice").hidden = true;
+
+        if (
+            generation === securityGeneration &&
+            !$("dashboard").hidden &&
+            Date.now() < expires
+        ) {
+
+            opened.forEach(id => {
+
+                if ($(id).open) {
+                    $(id).hidden = false;
+                }
+            });
+        }
+
+        syncDialogs();
+    }
+}
 
 // MESSAGES
 
@@ -1758,8 +1863,13 @@ async function run(fn) {
 
     busy = true;
 
-    document.querySelectorAll("button")
-        .forEach(b => b.disabled = true);
+    // Disable only Admin Center controls,
+    // not controls injected by password managers.
+
+    document.querySelectorAll(
+        "#authScreen button, #dashboard button, " +
+        DIALOGS.map(id => "#" + id + " button").join(", ")
+    ).forEach(button => button.disabled = true);
 
     try {
 
@@ -1772,33 +1882,28 @@ async function run(fn) {
 
         message(text);
 
-        if ($("banDialog").open) {
-            dialogMessage("banDialogMessage", text);
-        }
+        DIALOGS.forEach(id => {
 
-        if ($("reportDialog").open) {
-            dialogMessage("reportDialogMessage", text);
-        }
-
-        if ($("playerDialog").open) {
-            dialogMessage("playerDialogMessage", text);
-        }
-
-        if ($("deleteDialog").open) {
-            dialogMessage("deleteDialogMessage", text);
-        }
+            if ($(id).open) {
+                dialogMessage(id + "Message", text);
+            }
+        });
 
     } finally {
 
         busy = false;
 
-        document.querySelectorAll("button")
-            .forEach(b => b.disabled = false);
+        document.querySelectorAll(
+            "#authScreen button, #dashboard button, " +
+            DIALOGS.map(id => "#" + id + " button").join(", ")
+        ).forEach(button => button.disabled = false);
 
         updatePagination();
         updateReportActions();
         updatePlayerActions();
         updateDeleteButton();
+
+        syncDialogs();
     }
 }
 
@@ -1881,6 +1986,8 @@ function clearActivation() {
 
 function clearAdminData() {
 
+    DIALOGS.forEach(id => closeDialog(id));
+
     [
         "playersBody",
         "bansBody",
@@ -1953,6 +2060,7 @@ function clearAdminData() {
     $("generateActivation").hidden = true;
     $("secondSetup").hidden = true;
     $("secondForm").hidden = true;
+    $("passkeyNotice").hidden = true;
 
     Object.keys(offsets).forEach(key => {
 
@@ -1960,13 +2068,9 @@ function clearAdminData() {
         counts[key] = 0;
     });
 
-    DIALOGS.forEach(id => {
-
-        if ($(id).open) $(id).close();
-    });
-
     clearActivation();
     resetAnnouncementForm();
+    syncDialogs();
 }
 
 function screen(name) {
@@ -2042,6 +2146,10 @@ async function status(loadDashboard = true) {
 
         if (error) throw error;
 
+        if (generation !== securityGeneration) {
+            return false;
+        }
+
         const session = data.session;
 
         if (!session) {
@@ -2093,11 +2201,10 @@ async function status(loadDashboard = true) {
 
         screen("gate");
 
-        registeredPasskeys =
-            Number(
-                result.passkeyCount ??
-                (result.registered ? 1 : 0)
-            );
+        registeredPasskeys = Number(
+            result.passkeyCount ??
+            (result.registered ? 1 : 0)
+        );
 
         $("setup").hidden =
             result.registered !== false;
@@ -2163,9 +2270,7 @@ async function rpc(name, args = {}) {
 
         await status(false);
 
-        throw new Error(
-            "Owner verification required."
-        );
+        throw new Error("Owner verification required.");
     }
 
     assertUnlocked(generation);
@@ -2187,7 +2292,6 @@ function passkey() {
         !window.PublicKeyCredential ||
         !window.SimpleWebAuthnBrowser
     ) {
-
         throw new Error(
             "WebAuthn is unavailable in this browser."
         );
@@ -2198,29 +2302,32 @@ function passkey() {
 
 async function verifyExistingPasskey() {
 
-    const webauthn = passkey();
+    return withPasskeyWindow(async () => {
 
-    const { options, challengeId } =
-        await api("auth-options");
+        const webauthn = passkey();
 
-    const credential =
-        await webauthn.startAuthentication({
-            optionsJSON: options
+        const { options, challengeId } =
+            await api("auth-options");
+
+        const credential =
+            await webauthn.startAuthentication({
+                optionsJSON: options
+            });
+
+        const result = await api("auth-verify", {
+            challengeId,
+            credential
         });
 
-    const result = await api("auth-verify", {
-        challengeId,
-        credential
+        if (
+            result.verified !== true ||
+            Date.parse(result.expiresAt) <= Date.now()
+        ) {
+            throw new Error("Passkey verification failed.");
+        }
+
+        return result;
     });
-
-    if (
-        result.verified !== true ||
-        Date.parse(result.expiresAt) <= Date.now()
-    ) {
-        throw new Error("Passkey verification failed.");
-    }
-
-    return result;
 }
 
 async function freshVerification() {
@@ -2471,9 +2578,7 @@ async function openPlayer(player) {
     $("warningReason").value = "";
     $("playerDialogMessage").textContent = "";
 
-    if (!$("playerDialog").open) {
-        $("playerDialog").showModal();
-    }
+    showDialog("playerDialog");
 }
 
 function renderPlayerProfile(profile) {
@@ -2496,8 +2601,7 @@ function renderPlayerProfile(profile) {
     $("newNickname").value =
         profile.nickname || "";
 
-    $("newRole").value =
-        profile.role;
+    $("newRole").value = profile.role;
 
     const details = $("profileDetails");
 
@@ -2568,8 +2672,8 @@ async function refreshManagedPlayer() {
         { p_user_id: player.user_id }
     );
 
-    if (!profile) {
-        throw new Error("Player no longer exists.");
+    if (!profile || profile.role === "owner") {
+        throw new Error("Player no longer available.");
     }
 
     managedPlayer = profile;
@@ -2587,11 +2691,7 @@ async function refreshAfterPlayerAction(text) {
             await loadPlayers();
         }
 
-        dialogMessage(
-            "playerDialogMessage",
-            text,
-            true
-        );
+        dialogMessage("playerDialogMessage", text, true);
 
         message(text, true);
 
@@ -2731,7 +2831,7 @@ $("viewPlayerHistory").onclick = () => run(async () => {
 
     offsets.audit = 0;
 
-    $("playerDialog").close();
+    closeDialog("playerDialog");
 
     managedPlayer = null;
 
@@ -2746,7 +2846,7 @@ $("manageBan").onclick = () => {
 
         const player = { ...requireManagedPlayer() };
 
-        $("playerDialog").close();
+        closeDialog("playerDialog");
 
         managedPlayer = null;
 
@@ -2754,10 +2854,7 @@ $("manageBan").onclick = () => {
 
     } catch (error) {
 
-        dialogMessage(
-            "playerDialogMessage",
-            error.message
-        );
+        message(error.message);
     }
 };
 
@@ -2781,6 +2878,8 @@ $("manageUnban").onclick = () => run(async () => {
     );
 });
 
+// REVOKE SESSIONS WITH NORTON FIX
+
 $("revokePlayerSessions").onclick = () => run(async () => {
 
     const player = { ...requireManagedPlayer() };
@@ -2790,6 +2889,8 @@ $("revokePlayerSessions").onclick = () => run(async () => {
         player.nickname +
         "? Existing access tokens may remain valid until expiration."
     )) return;
+
+    // Dialogs are temporarily hidden during WebAuthn.
 
     await freshVerification();
 
@@ -2803,17 +2904,12 @@ $("revokePlayerSessions").onclick = () => run(async () => {
     );
 });
 
-$("closePlayer").onclick = () => {
-
-    $("playerDialog").close();
-
-    managedPlayer = null;
-
-    $("warningReason").value = "";
-    $("newNickname").value = "";
-};
+$("closePlayer").onclick =
+    () => closeDialog("playerDialog");
 
 $("playerDialog").addEventListener("close", () => {
+
+    if ($("playerDialog").open) return;
 
     managedPlayer = null;
 
@@ -2848,7 +2944,7 @@ $("deletePlayer").onclick = () => {
             ...requireManagedPlayer()
         };
 
-        $("playerDialog").close();
+        closeDialog("playerDialog");
 
         $("deleteTarget").textContent =
             deleteCandidate.nickname +
@@ -2857,7 +2953,7 @@ $("deletePlayer").onclick = () => {
         $("deleteConfirmation").value = "";
         $("deleteDialogMessage").textContent = "";
 
-        $("deleteDialog").showModal();
+        showDialog("deleteDialog");
 
         updateDeleteButton();
 
@@ -2881,6 +2977,8 @@ $("confirmDelete").onclick = () => run(async () => {
         throw new Error("Type DELETE to confirm.");
     }
 
+    // Norton-compatible fresh verification.
+
     await freshVerification();
 
     const deleted = await rpc(
@@ -2895,7 +2993,7 @@ $("confirmDelete").onclick = () => run(async () => {
         throw new Error("Account deletion failed.");
     }
 
-    $("deleteDialog").close();
+    closeDialog("deleteDialog");
 
     deleteCandidate = null;
     managedPlayer = null;
@@ -2914,16 +3012,12 @@ $("confirmDelete").onclick = () => run(async () => {
     }
 });
 
-$("cancelDelete").onclick = () => {
-
-    $("deleteDialog").close();
-
-    deleteCandidate = null;
-
-    $("deleteConfirmation").value = "";
-};
+$("cancelDelete").onclick =
+    () => closeDialog("deleteDialog");
 
 $("deleteDialog").addEventListener("close", () => {
+
+    if ($("deleteDialog").open) return;
 
     deleteCandidate = null;
 
@@ -2994,10 +3088,11 @@ async function loadBans() {
 
 function openBan(player) {
 
-    if (
-        $("dashboard").hidden ||
-        player.role === "owner"
-    ) return;
+    assertUnlocked();
+
+    if (player.role === "owner") {
+        throw new Error("OWNER account is protected.");
+    }
 
     selectedPlayer = player;
 
@@ -3008,9 +3103,7 @@ function openBan(player) {
     $("banReason").value = "";
     $("banDialogMessage").textContent = "";
 
-    if (!$("banDialog").open) {
-        $("banDialog").showModal();
-    }
+    showDialog("banDialog");
 }
 
 $("confirmBan").onclick = () => run(async () => {
@@ -3018,6 +3111,8 @@ $("confirmBan").onclick = () => run(async () => {
     if (!selectedPlayer) {
         throw new Error("Select a player first.");
     }
+
+    const player = { ...selectedPlayer };
 
     const reason = $("banReason").value.trim();
     const duration = $("banDuration").value;
@@ -3028,16 +3123,16 @@ $("confirmBan").onclick = () => run(async () => {
 
     if (
         duration === "permanent" &&
-        !confirm("Permanently ban " + selectedPlayer.nickname + "?")
+        !confirm("Permanently ban " + player.nickname + "?")
     ) return;
 
     await rpc("admin_ban_player", {
-        p_user_id: selectedPlayer.user_id,
+        p_user_id: player.user_id,
         p_reason: reason,
         p_duration: duration
     });
 
-    $("banDialog").close();
+    closeDialog("banDialog");
 
     selectedPlayer = null;
 
@@ -3053,9 +3148,12 @@ $("confirmBan").onclick = () => run(async () => {
     }
 });
 
-$("cancelBan").onclick = () => $("banDialog").close();
+$("cancelBan").onclick =
+    () => closeDialog("banDialog");
 
 $("banDialog").addEventListener("close", () => {
+
+    if ($("banDialog").open) return;
 
     selectedPlayer = null;
 
@@ -3176,12 +3274,10 @@ async function loadReports() {
             "muted"
         ));
 
-        card.appendChild(
-            actionButton(
-                "REVIEW REPORT",
-                () => openReport(report)
-            )
-        );
+        card.appendChild(actionButton(
+            "REVIEW REPORT",
+            () => openReport(report)
+        ));
 
         body.appendChild(card);
     }
@@ -3238,7 +3334,7 @@ function openReport(report) {
 
     $("reportDialogMessage").textContent = "";
 
-    $("reportDialog").showModal();
+    showDialog("reportDialog");
 
     updateReportActions();
 }
@@ -3271,7 +3367,7 @@ $("saveReport").onclick = () => run(async () => {
         throw new Error("Report update failed.");
     }
 
-    $("reportDialog").close();
+    closeDialog("reportDialog");
 
     selectedReport = null;
 
@@ -3327,7 +3423,7 @@ $("banReportedPlayer").onclick = () => run(async () => {
         }
     }
 
-    $("reportDialog").close();
+    closeDialog("reportDialog");
 
     openBan(player);
 
@@ -3336,9 +3432,12 @@ $("banReportedPlayer").onclick = () => run(async () => {
         (REASONS[report.reason] || report.reason);
 });
 
-$("closeReport").onclick = () => $("reportDialog").close();
+$("closeReport").onclick =
+    () => closeDialog("reportDialog");
 
 $("reportDialog").addEventListener("close", () => {
+
+    if ($("reportDialog").open) return;
 
     selectedReport = null;
 
@@ -4269,20 +4368,23 @@ $("register").onclick = () => run(async () => {
 
     try {
 
-        const { options, challengeId } =
-            await api("register-options", {
-                setupSecret
-            });
+        await withPasskeyWindow(async () => {
 
-        const credential =
-            await passkey().startRegistration({
-                optionsJSON: options
-            });
+            const { options, challengeId } =
+                await api("register-options", {
+                    setupSecret
+                });
 
-        await api("register-verify", {
-            challengeId,
-            credential,
-            name: "Primary Owner Passkey"
+            const credential =
+                await passkey().startRegistration({
+                    optionsJSON: options
+                });
+
+            await api("register-verify", {
+                challengeId,
+                credential,
+                name: "Primary Owner Passkey"
+            });
         });
 
         await status();
@@ -4331,20 +4433,23 @@ $("registerSecond").onclick = () => run(async () => {
 
     try {
 
-        const { options, challengeId } =
-            await api("second-register-options", {
-                code
-            });
+        await withPasskeyWindow(async () => {
 
-        const credential =
-            await passkey().startRegistration({
-                optionsJSON: options
-            });
+            const { options, challengeId } =
+                await api("second-register-options", {
+                    code
+                });
 
-        await api("second-register-verify", {
-            challengeId,
-            credential,
-            name
+            const credential =
+                await passkey().startRegistration({
+                    optionsJSON: options
+                });
+
+            await api("second-register-verify", {
+                challengeId,
+                credential,
+                name
+            });
         });
 
         await status();
@@ -4462,6 +4567,7 @@ setInterval(() => {
     if (
         client &&
         !busy &&
+        !passkeyInProgress &&
         !$("dashboard").hidden
     ) {
 
@@ -4485,23 +4591,12 @@ document.addEventListener("visibilitychange", () => {
     if (
         document.visibilityState === "visible" &&
         client &&
-        !busy
+        !busy &&
+        !passkeyInProgress
     ) {
 
         run(() => status());
     }
-});
-
-// Prevent dialog dismissal during an operation.
-
-DIALOGS.forEach(id => {
-
-    $(id).addEventListener("cancel", event => {
-
-        if (busy) {
-            event.preventDefault();
-        }
-    });
 });
 
 // INITIALIZATION
@@ -4530,7 +4625,7 @@ async function initialize() {
         }
     );
 
-    client.auth.onAuthStateChange((event) => {
+    client.auth.onAuthStateChange(event => {
 
         if (event === "SIGNED_OUT") {
 
