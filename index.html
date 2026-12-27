@@ -7,26 +7,27 @@
 
 <title>ShadowDevs Admin Center</title>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.105.0"></script>
 <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
 
 <style>
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    background: #09060F;
+    background: #09060f;
     color: white;
     font-family: Arial, sans-serif;
 }
 
 header {
-    background: #170D25;
+    background: #170d25;
     padding: 22px;
-    border-bottom: 2px solid #842BC7;
-    color: #B65CFF;
+    border-bottom: 2px solid #842bc7;
+    color: #b65cff;
     font-size: 24px;
     font-weight: bold;
 }
@@ -34,22 +35,27 @@ header {
 .login-box {
     width: 90%;
     max-width: 420px;
-    margin: 70px auto;
-    background: #170D25;
+    margin: 70px auto 20px;
+    background: #170d25;
     padding: 30px;
     border-radius: 18px;
-    border: 1px solid #842BC7;
+    border: 1px solid #842bc7;
 }
 
 h1, h2 {
-    color: #B65CFF;
+    color: #b65cff;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
 }
 
 input {
     width: 100%;
     padding: 15px;
     margin: 8px 0;
-    background: #09060F;
+    background: #09060f;
     border: 1px solid #553377;
     border-radius: 8px;
     color: white;
@@ -62,7 +68,7 @@ button {
     margin-top: 15px;
     border: none;
     border-radius: 8px;
-    background: #842BC7;
+    background: #842bc7;
     color: white;
     font-size: 16px;
     font-weight: bold;
@@ -70,7 +76,7 @@ button {
 }
 
 button:hover {
-    background: #B65CFF;
+    background: #a855f7;
 }
 
 button:disabled {
@@ -78,10 +84,25 @@ button:disabled {
     cursor: wait;
 }
 
-#message {
-    color: #FF7777;
+.passkey {
+    background: transparent;
+    border: 1px solid #b65cff;
+}
+
+.captcha {
+    overflow-x: auto;
     margin-top: 15px;
+}
+
+#message {
+    padding: 0 20px;
+    text-align: center;
+    color: #ff7777;
     overflow-wrap: anywhere;
+}
+
+#message.success {
+    color: #8deba2;
 }
 
 #dashboard {
@@ -89,7 +110,7 @@ button:disabled {
 }
 
 .role {
-    color: #FFD000;
+    color: #ffd000;
     font-weight: bold;
 }
 
@@ -103,23 +124,27 @@ button:disabled {
 }
 
 .panel {
-    background: #170D25;
+    background: #170d25;
     border: 1px solid #553377;
     border-radius: 12px;
     padding: 25px;
 }
 
 .panel h3 {
-    color: #B65CFF;
+    color: #b65cff;
 }
 
 .panel p {
-    color: #AAAAAA;
+    color: #aaaaaa;
+}
+
+.security {
+    margin-top: 25px;
+    max-width: 450px;
 }
 
 .logout {
-    background: #A52D45;
-    max-width: 200px;
+    background: #a52d45;
 }
 
 footer {
@@ -132,49 +157,61 @@ footer {
 [hidden] {
     display: none !important;
 }
+
 </style>
 </head>
 
 <body>
 
-<header>SHADOWDEVS ADMIN CENTER</header>
+<header>
+    SHADOWDEVS ADMIN CENTER
+</header>
 
 <section class="login-box" id="loginBox">
 
     <h1>ADMIN LOGIN</h1>
+
     <p>Authorized personnel only.</p>
 
     <form id="loginForm">
 
-        <input
-            id="email"
-            type="email"
-            placeholder="Email address"
-            autocomplete="username"
-            required
-        >
+        <label for="email">Email</label>
 
-        <input
-            id="password"
-            type="password"
-            placeholder="Password"
-            autocomplete="current-password"
-            required
-        >
+        <input id="email"
+               type="email"
+               placeholder="Email address"
+               autocomplete="username"
+               required>
 
-        <div
-            class="h-captcha"
-            data-sitekey="cdd23618-dc96-4198-8b50-e3b23ed2fb06"
-            data-theme="dark"
-        ></div>
+        <label for="password">Password</label>
 
-        <button id="loginButton" type="submit">
+        <input id="password"
+               type="password"
+               placeholder="Password"
+               autocomplete="current-password"
+               required>
+
+        <div class="captcha">
+
+            <div class="h-captcha"
+                 data-sitekey="cdd23618-dc96-4198-8b50-e3b23ed2fb06"
+                 data-theme="dark">
+            </div>
+
+        </div>
+
+        <button id="loginButton"
+                type="submit">
             SECURE LOGIN
         </button>
 
     </form>
 
-    <p id="message" role="status"></p>
+    <button id="passkeyLogin"
+            class="passkey"
+            type="button">
+        SIGN IN WITH PASSKEY
+    </button>
 
 </section>
 
@@ -183,7 +220,11 @@ footer {
     <h1>ADMIN DASHBOARD</h1>
 
     <p id="welcome"></p>
-    <p>Rank: <span class="role" id="role"></span></p>
+
+    <p>
+        Rank:
+        <span class="role" id="role"></span>
+    </p>
 
     <div class="grid">
 
@@ -229,15 +270,33 @@ footer {
 
     </div>
 
-    <button class="logout" id="logoutButton">
-        LOG OUT
-    </button>
+    <div class="panel security">
+
+        <h3>ACCOUNT SECURITY</h3>
+
+        <button id="createPasskey"
+                class="passkey"
+                type="button">
+            CREATE PASSKEY
+        </button>
+
+        <button id="logoutButton"
+                class="logout"
+                type="button">
+            LOG OUT
+        </button>
+
+    </div>
 
 </section>
 
+<p id="message"
+   role="status"
+   aria-live="polite"></p>
+
 <footer>
     © 2026 ShadowDevs |
-    Admin Center v0.0.1
+    Admin Center v0.0.2
 </footer>
 
 <script>
@@ -247,119 +306,327 @@ const client = supabase.createClient(
     "sb_publishable_uf1pUP6itzEg15FJc8ciKw_M0r5MMHX",
     {
         auth: {
+
+            experimental: {
+                passkey: true
+            },
+
             persistSession: false,
             autoRefreshToken: true,
-            detectSessionInUrl: false
+            detectSessionInUrl: false,
+            storageKey: "shadowdevs-admin-auth"
         }
     }
 );
 
-const loginBox = document.getElementById("loginBox");
-const dashboard = document.getElementById("dashboard");
-const message = document.getElementById("message");
-const loginButton = document.getElementById("loginButton");
+const $ = id => document.getElementById(id);
 
-const allowedRoles = ["admin", "owner", "moderator"];
+const allowedRoles = [
+    "admin",
+    "owner",
+    "moderator"
+];
 
-document.getElementById("loginForm")
-.addEventListener("submit", async function(event) {
+let busy = false;
 
-    event.preventDefault();
-    message.textContent = "";
-    loginButton.disabled = true;
+function showMessage(text, success = false) {
+
+    $("message").textContent = text;
+
+    $("message").className = success
+        ? "success"
+        : "";
+}
+
+function setBusy(value) {
+
+    busy = value;
+
+    document.querySelectorAll("button, input")
+        .forEach(element => {
+            element.disabled = value;
+        });
+
+    $("loginButton").textContent = value
+        ? "PLEASE WAIT..."
+        : "SECURE LOGIN";
+}
+
+function resetCaptcha() {
+
+    try {
+        window.hcaptcha?.reset();
+    } catch (error) {}
+}
+
+function checkPasskeySupport() {
+
+    if (!window.isSecureContext ||
+        !window.PublicKeyCredential) {
+
+        throw new Error(
+            "Passkeys require HTTPS and a compatible browser."
+        );
+    }
+
+    if (typeof client.auth.signInWithPasskey !== "function" ||
+        typeof client.auth.registerPasskey !== "function") {
+
+        throw new Error("Passkey API is unavailable.");
+    }
+}
+
+function hideDashboard() {
+
+    $("dashboard").hidden = true;
+    $("loginBox").hidden = false;
+
+    $("welcome").textContent = "";
+    $("role").textContent = "";
+}
+
+async function verifyAdmin() {
+
+    const { data, error } =
+        await client.auth.getUser();
+
+    if (error || !data.user) {
+
+        throw new Error(
+            "Unable to verify your account."
+        );
+    }
+
+    const { data: roleData, error: roleError } =
+        await client
+
+            .from("user_roles")
+            .select("role")
+            .eq("user_id", data.user.id)
+            .maybeSingle();
+
+    if (roleError) {
+
+        throw new Error(
+            "Unable to verify permissions."
+        );
+    }
+
+    const role = roleData?.role || "player";
+
+    if (!allowedRoles.includes(role)) {
+
+        throw new Error(
+            "ACCESS DENIED: Administration permissions required."
+        );
+    }
+
+    $("welcome").textContent =
+        "Welcome, " +
+        (
+            data.user.user_metadata?.nickname ||
+            "Administrator"
+        );
+
+    $("role").textContent = role.toUpperCase();
+
+    $("password").value = "";
+
+    $("loginBox").hidden = true;
+    $("dashboard").hidden = false;
+}
+
+async function handleLoginError(error) {
+
+    hideDashboard();
 
     try {
 
-        const email = document.getElementById("email").value;
-        const password = document.getElementById("password").value;
+        await client.auth.signOut({
+            scope: "local"
+        });
 
-        const captchaToken = window.hcaptcha?.getResponse();
+    } catch (logoutError) {}
 
-        if (!captchaToken) {
-            throw new Error("Please complete the CAPTCHA.");
+    showMessage(error.message);
+}
+
+$("loginForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        if (busy) return;
+
+        setBusy(true);
+        showMessage("");
+
+        try {
+
+            const captchaToken =
+                window.hcaptcha?.getResponse();
+
+            if (!captchaToken) {
+
+                throw new Error(
+                    "Please complete the CAPTCHA."
+                );
+            }
+
+            const { error } =
+                await client.auth.signInWithPassword({
+
+                    email: $("email").value.trim(),
+
+                    password: $("password").value,
+
+                    options: {
+                        captchaToken
+                    }
+                });
+
+            if (error) throw error;
+
+            await verifyAdmin();
+
+            showMessage("ACCESS GRANTED", true);
+
+        } catch (error) {
+
+            await handleLoginError(error);
+
+        } finally {
+
+            resetCaptcha();
+            setBusy(false);
         }
+    }
+);
 
-        const { data, error } =
-            await client.auth.signInWithPassword({
-                email,
-                password,
-                options: {
-                    captchaToken
-                }
-            });
+$("passkeyLogin").onclick = async function() {
 
-        if (error) {
-            throw error;
-        }
+    if (busy) return;
 
-        const { data: roleData, error: roleError } =
-            await client
-                .from("user_roles")
-                .select("role")
-                .eq("user_id", data.user.id)
-                .maybeSingle();
+    setBusy(true);
+    showMessage("");
 
-        if (roleError) {
-            throw new Error("Unable to verify permissions.");
-        }
+    try {
 
-        const role = roleData?.role || "player";
+        checkPasskeySupport();
 
-        if (!allowedRoles.includes(role)) {
-            throw new Error(
-                "ACCESS DENIED: Administrator permissions required."
-            );
-        }
+        const { error } =
+            await client.auth.signInWithPasskey();
 
-        document.getElementById("welcome").textContent =
-            "Welcome, " +
-            (data.user.user_metadata?.nickname ||
-             data.user.user_metadata?.username ||
-             "Administrator");
+        if (error) throw error;
 
-        document.getElementById("role").textContent =
-            role.toUpperCase();
+        await verifyAdmin();
 
-        document.getElementById("password").value = "";
-
-        loginBox.hidden = true;
-        dashboard.hidden = false;
+        showMessage(
+            "ACCESS GRANTED — PASSKEY VERIFIED",
+            true
+        );
 
     } catch (error) {
 
-        await client.auth.signOut({ scope: "local" });
-
-        dashboard.hidden = true;
-        loginBox.hidden = false;
-
-        message.textContent = error.message;
+        await handleLoginError(error);
 
     } finally {
 
-        window.hcaptcha?.reset();
-        loginButton.disabled = false;
+        resetCaptcha();
+        setBusy(false);
+    }
+};
 
+$("createPasskey").onclick = async function() {
+
+    if (busy) return;
+
+    setBusy(true);
+    showMessage("");
+
+    try {
+
+        await verifyAdmin();
+
+    } catch (error) {
+
+        await handleLoginError(error);
+        setBusy(false);
+        return;
     }
 
-});
+    try {
 
-document.getElementById("logoutButton")
-.addEventListener("click", async function() {
+        checkPasskeySupport();
 
-    await client.auth.signOut({ scope: "local" });
+        const { error } =
+            await client.auth.registerPasskey();
 
-    dashboard.hidden = true;
-    loginBox.hidden = false;
+        if (error) throw error;
 
-    document.getElementById("loginForm").reset();
-    document.getElementById("welcome").textContent = "";
-    document.getElementById("role").textContent = "";
+        showMessage(
+            "PASSKEY CREATED SUCCESSFULLY!",
+            true
+        );
 
-    message.textContent = "";
+    } catch (error) {
 
-    window.hcaptcha?.reset();
+        showMessage(error.message);
 
-});
+    } finally {
+
+        setBusy(false);
+    }
+};
+
+$("logoutButton").onclick = async function() {
+
+    if (busy) return;
+
+    setBusy(true);
+
+    try {
+
+        const { error } =
+            await client.auth.signOut({
+                scope: "local"
+            });
+
+        if (error) throw error;
+
+        hideDashboard();
+
+        $("loginForm").reset();
+
+        resetCaptcha();
+
+        showMessage(
+            "Successfully signed out.",
+            true
+        );
+
+    } catch (error) {
+
+        hideDashboard();
+
+        showMessage(error.message);
+
+    } finally {
+
+        setBusy(false);
+    }
+};
+
+client.auth.onAuthStateChange(
+    (event, session) => {
+
+        if (event === "SIGNED_OUT" || !session) {
+
+            hideDashboard();
+        }
+    }
+);
 
 </script>
 
